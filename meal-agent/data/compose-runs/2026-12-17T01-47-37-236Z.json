@@ -1,0 +1,119 @@
+{
+ "at": "2026-12-17T01:47:37.236Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 113.53,
+ "usage": {
+  "input_tokens": 12170,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12170,
+    "output_tokens": 15279,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 15279,
+  "output_tokens_details": {
+   "thinking_tokens": 14629
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.1771,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "5일 평균 열량 초과",
+   "5일 평균 탄수화물 범위 밖",
+   "금 같은 재료 반찬: 맑은미역왜된장국·파래무침 (김·해조류)"
+  ],
+  "mealKo": "중식",
+  "week": "1월 1주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "밤콩밥",
+     "쇠고기싸리버섯국",
+     "일식달걀찜",
+     "시금치겉절이",
+     "시래기나물볶음",
+     "돌산갓김치(소)"
+    ],
+    "note": "기름기 적은 달걀찜에 가벼운 국과 나물을 맞춰 한 끼 열량을 낮추고, 시금치 나물로 비타민을 채웠다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "닭고기부추밥",
+     "쑥콩가루국",
+     "달걀참치부침",
+     "참나물무침",
+     "콩나물고추장무침",
+     "깍두기(소)"
+    ],
+    "note": "닭고기부추밥에 달걀참치부침으로 동물성 단백질을 챙기고, 가벼운 나물 두 가지로 열량을 눌렀다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "차조보리밥",
+     "쑥두부된장국",
+     "달걀멸치조림",
+     "도토리묵쑥갓무침",
+     "냉이당근무침",
+     "깍두기"
+    ],
+    "note": "멸치와 달걀로 칼슘과 단백질을 채우고, 담백한 국과 나물로 구성해 열량을 낮췄다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "현미밥",
+     "풋고추호박잎국",
+     "북어코다리무조림",
+     "시금치나물",
+     "파래무침",
+     "석박지"
+    ],
+    "note": "현미밥으로 한 주의 탄수화물 비율을 낮추고, 저지방 생선조림과 나물로 균형을 맞췄다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "고구마밥",
+     "맑은미역왜된장국",
+     "저당 닭강정",
+     "청경채겉절이",
+     "유채겉절이",
+     "쑥갓김치"
+    ],
+    "note": "특식 닭강정이 중심이라 열량이 낮은 고구마밥과 맑은 국, 겉절이로 가볍게 받쳤고, 해조류 반찬은 국 하나로 줄여 재료 겹침을 없앴다."
+   }
+  ]
+ }
+}

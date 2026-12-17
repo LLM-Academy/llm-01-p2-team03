@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-17T01:49:34.735Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 23.077,
+ "usage": {
+  "input_tokens": 11610,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11610,
+    "output_tokens": 2920,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2920,
+  "output_tokens_details": {
+   "thinking_tokens": 2361
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0524,
+ "stop": "end_turn",
+ "input": {
+  "round": 1,
+  "mealKo": "중식",
+  "week": "1월 4주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "완두콩보리밥",
+     "아욱된장국",
+     "가자미소금구이",
+     "깻잎전/가지전",
+     "시금치겉절이",
+     "열무김치(소)"
+    ],
+    "note": "생선구이를 주찬으로 두고 섬유질이 많은 가지전과 푸른 나물을 곁들여 담백하게 구성했다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "감자보리밥",
+     "냉이콩가루국",
+     "오징어꽈리고추조림",
+     "깻잎줄기볶음",
+     "청경채찜",
+     "총각김치"
+    ],
+    "note": "오징어 조림에 가벼운 채소 반찬을 맞춰 열량을 낮추고 식이섬유를 챙겼다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "옥수수찰밥",
+     "시금치된장국",
+     "달걀말이",
+     "바라깻잎볶음",
+     "냉이무침",
+     "오이소박이(소)"
+    ],
+    "note": "달걀 주찬과 나물 반찬으로 부담 없이 어울리는 한식 구성이다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "오곡밥",
+     "쑥무채국",
+     "아귀찜",
+     "참나물무침",
+     "감자곤약조림",
+     "돌산갓김치(소)"
+    ],
+    "note": "해산물 주찬에 산뜻한 나물과 순한 조림을 곁들여 균형을 맞췄다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "감자밥",
+     "콩나물김치국",
+     "저당 닭강정 (특식)",
+     "야채초절이",
+     "달래묵무침",
+     "포기김치(소)"
+    ],
+    "note": "특식 닭강정이 있는 날이라 국과 반찬은 가볍고 새콤하게 하여 느끼함을 덜었다."
+   }
+  ]
+ }
+}

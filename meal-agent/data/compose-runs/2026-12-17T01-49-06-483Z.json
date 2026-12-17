@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-17T01:49:06.483Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 24.673,
+ "usage": {
+  "input_tokens": 11618,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11618,
+    "output_tokens": 3281,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 3281,
+  "output_tokens_details": {
+   "thinking_tokens": 2647
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.056,
+ "stop": "end_turn",
+ "input": {
+  "round": 1,
+  "mealKo": "중식",
+  "week": "1월 3주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "감자보리밥",
+     "냉이콩가루국",
+     "느타리쇠고기볶음",
+     "김무침",
+     "깻잎줄기볶음",
+     "깍두기(소)"
+    ],
+    "note": "소고기 주찬에 식이섬유가 많은 해조류·깻잎 부찬을 곁들이고, 열량이 낮은 감자보리밥으로 균형을 맞춘 날"
+   },
+   {
+    "day": "화",
+    "menu": [
+     "감자밥",
+     "쑥두부된장국",
+     "물파래낙지전",
+     "돌미나리생채",
+     "멸치깻잎볶음",
+     "포기김치(소)"
+    ],
+    "note": "해산물 주찬으로 단백질을 채우고, 칼슘이 많은 멸치 부찬과 담백한 생채로 가볍게 구성한 날"
+   },
+   {
+    "day": "수",
+    "menu": [
+     "검정콩보리밥",
+     "풋고추호박잎국",
+     "대구콩나물찜",
+     "느타리버섯구이",
+     "시금치나물",
+     "총각김치"
+    ],
+    "note": "담백한 생선찜에 버섯구이와 시금치나물을 더해 식이섬유와 비타민을 보강한 날"
+   },
+   {
+    "day": "목",
+    "menu": [
+     "야채보리밥",
+     "건새우시금치된장국",
+     "달걀멸치조림",
+     "느타리야채볶음",
+     "청경채겉절이",
+     "깍두기"
+    ],
+    "note": "달걀·멸치 주찬에 버섯 볶음과 신선한 겉절이를 곁들여 식이섬유와 칼슘을 챙긴 날"
+   },
+   {
+    "day": "금",
+    "menu": [
+     "—",
+     "팽이버섯두부된장국",
+     "저당 로제 마라샹궈 덮밥 (특식)",
+     "브로콜리샐러드",
+     "유채겉절이",
+     "쑥갓김치"
+    ],
+    "note": "특식 덮밥에 맞춰 국과 부찬은 담백하고 산뜻하게 하여 한 끼가 무겁지 않게 한 날"
+   }
+  ]
+ }
+}

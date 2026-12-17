@@ -1,0 +1,251 @@
+{
+  "error": "유행 음식 검색 응답 형식이 맞지 않습니다: Too small: expected array to have >=1 items",
+  "usage": {
+    "calls": 1,
+    "inputTokens": 92870,
+    "outputTokens": 2403,
+    "cacheWriteTokens": 0,
+    "cacheReadTokens": 0,
+    "webSearches": 5
+  },
+  "raw": {
+    "text": "3가지를 고르지 못했습니다. 규칙을 지킨 후보가 없어서 `foods`는 빈 배열로 두었습니다.\n\n- **검색 한도:** 첫 검색 5건 이후 검색 도구가 \"사용 한도 초과\"를 반환해 추가 검색을 할 수 없었습니다. 그래서 한식 식사 메뉴를 더 찾지 못했습니다.\n- **검색된 유행 대부분이 디저트:** 두바이 쫀득 쿠키, 머랭롤, 과일 찹쌀떡, 버터떡, 칸쵸 호빵 등입니다. 이 종류는 규칙상 제외 대상입니다.\n- **식사류는 기간이나 출처가 맞지 않음:** 봄동비빔밥은 3월 기사(2026 대세 먹거리 목록)라 3개월 기준을 넘습니다. 마늘쫑비빔밥은 약 200일 전 글이라 역시 넘습니다.\n- **겨울 길거리 간식 기사 1건:** 12월 9일자 네이트 뉴스에 어묵탕, 호떡, 붕어빵이 카페 메뉴로 들어왔다는 기사가 있었습니다. 다른 사이트에서 같은 유행을 확인하지 못했고, 간식류라 단체급식 특식으로 적합한지도 불확실합니다. 그래서 후보에 넣지 않았습니다.\n\n검색이 다시 되면 어묵탕·호떡 같은 겨울 메뉴와 최근 3개월 안의 식사류(밥, 면, 볶음, 조림)를 다시 찾아 3가지를 채우겠습니다.\n\n```json\n{\"foods\":[]}\n```",
+    "hits": [
+      {
+        "url": "https://v.daum.net/v/20260316060121638",
+        "title": "[Trend&Bravo] 시니어도 궁금한 2026 요즘 유행 음식 5선",
+        "pageAge": "274 days ago"
+      },
+      {
+        "url": "https://bravo.etoday.co.kr/view/atc_view/18785",
+        "title": "[Trend&Bravo] 시니어도 궁금한 2026 요즘 유행 음식 5선 - 브라보마이라이프",
+        "pageAge": "274 days ago"
+      },
+      {
+        "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/08/2026120850264.html",
+        "title": "[Weekly New호텔] 올해의 인기 메뉴부터 겨울 진미까지 … 미식으로 즐기는 연말",
+        "pageAge": "4 days ago"
+      },
+      {
+        "url": "https://kr.trip.com/blog/winter-snacks/",
+        "title": "겨울 간식 추천 BEST 18｜붕어빵·호떡·제철 과일·SNS 인기 디저트 총정리",
+        "pageAge": "19 days ago"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_Oricon_number-one_singles_of_2026",
+        "title": "List of Oricon number-one singles of 2026",
+        "pageAge": null
+      },
+      {
+        "url": "https://codenemo-blog.com/%EB%91%90%EC%AB%80%EC%BF%A0%EB%8A%94-%EB%81%9D%EB%82%AC%EB%8B%A4-%EC%9A%94%EC%A6%98-%EB%82%9C%EB%A6%AC-%EB%82%9C-2026-%EC%9C%A0%ED%96%89-%EB%94%94%EC%A0%80%ED%8A%B8-5%EA%B0%80%EC%A7%80-%EC%B4%9D/",
+        "title": "\"두쫀쿠는 끝났다\" 요즘 난리 난 2026 유행 디저트 5가지 총정리 - 오늘의 라이프노트",
+        "pageAge": "61 days ago"
+      },
+      {
+        "url": "https://m.news.nate.com/view/20261209n00395",
+        "title": "어묵탕부터 호떡까지…카페로 들어온 겨울 길거리 간식 : 네이트 뉴스",
+        "pageAge": "6 days ago"
+      },
+      {
+        "url": "https://thetvdb.com/series/299563-show/episodes/5804513",
+        "title": "겨울방학 맞이 - 간식DAY",
+        "pageAge": null
+      },
+      {
+        "url": "https://www.uber.com/ko-KR/newsroom/uber-eats-2018-year-in-review",
+        "title": "2018년 12월 18일",
+        "pageAge": null
+      },
+      {
+        "url": "https://www.foodbank.co.kr/news/articleView.html?idxno=67253",
+        "title": "2026 외식 트렌드, “자기만족 건강한 한그릇·미식 일상화” - 식품외식경제",
+        "pageAge": "362 days ago"
+      },
+      {
+        "url": "https://bravo.etoday.co.kr/view/atc_view/18785",
+        "title": "[Trend&Bravo] 시니어도 궁금한 2026 요즘 유행 음식 5선 - 브라보마이라이프",
+        "pageAge": "274 days ago"
+      },
+      {
+        "url": "https://cooknchefnews.com/news/view/1065579212502702",
+        "title": "두 번째 맞이하는 새해, 다시한번 상기하는 2026년 국내 외식 트렌드",
+        "pageAge": "298 days ago"
+      },
+      {
+        "url": "https://sistertamgu.com/%EC%9A%94%EC%A6%98-%EC%9D%8C%EC%8B%9D-%ED%8A%B8%EB%A0%8C%EB%93%9C/",
+        "title": "요즘 음식 트렌드 총정리 — 2026년 식탁을 바꾸는 7가지 흐름 - 탐구언니",
+        "pageAge": "259 days ago"
+      },
+      {
+        "url": "https://news.nate.com/view/20260719n11722",
+        "title": "배민이 뽑은 상반기 외식 트렌드 메뉴…아메리카노·햄버거? : 네이트 뉴스",
+        "pageAge": "149 days ago"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+        "title": "2026 is the new 2016",
+        "pageAge": null
+      },
+      {
+        "url": "https://www.nrn.com/supplier-news/2026-foodservice-trends-recap-the-trends-that-defined-the-year",
+        "title": "2026 Foodservice trends recap: The trends that defined the year",
+        "pageAge": "39 days ago"
+      },
+      {
+        "url": "https://pos.toasttab.com/blog/on-the-line/food-trends",
+        "title": "Restaurant Food Trends 2026: Latest Trends Shaping What We Eat",
+        "pageAge": "32 days ago"
+      },
+      {
+        "url": "https://choosemy.food/blog/food-trends-2026.html",
+        "title": "Biggest Food Trends of 2026: What's on the Menu This Year",
+        "pageAge": "348 days ago"
+      },
+      {
+        "url": "https://www.ppss.kr/news/articleView.html?idxno=325255",
+        "title": "두쫀쿠가 올해였다고?...2026년 대한민국을 휩쓴 디저트들 < 음식·맛집 < 생활 문화 < 기사본문 - ㅍㅍㅅㅅ PPSS",
+        "pageAge": "8 days ago"
+      },
+      {
+        "url": "https://dessertradar.com/trend/2026-12",
+        "title": "2026년 12월 유행 디저트 순위 (현재까지)",
+        "pageAge": "12 days ago"
+      },
+      {
+        "url": "https://shinmenu.com/trend/",
+        "title": "신상 트렌드 — 2026년 12월",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+        "title": "2026 is the new 2016",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2026_in_sports",
+        "title": "2026 in sports",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bake_Your_Dream",
+        "title": "Bake Your Dream",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music",
+        "title": "2026 in South Korean music",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_Billboard_Pop_Airplay_number-one_songs_of_2026",
+        "title": "List of Billboard Pop Airplay number-one songs of 2026",
+        "pageAge": null
+      },
+      {
+        "url": "https://www.news-wa.com/article/life/health/2025/12/15/20251215500051",
+        "title": "“벌써 시작됐다”...내년 식탁을 바꿀 ‘이 트렌드 10가지’",
+        "pageAge": "365 days ago"
+      },
+      {
+        "url": "https://m.radiokorea.com/news/article.php?uid=473576",
+        "title": "생활비 줄이려는 소비자들.. SNS서 ‘불경기 레시피’ 열풍[리포트]",
+        "pageAge": "582 days ago"
+      },
+      {
+        "url": "https://www.hankyung.com/article/202607082805H",
+        "title": "\"못 참고 퇴근길에 수박 샀다\"…SNS에서 난리 난 '레시피' [트렌드+]",
+        "pageAge": "160 days ago"
+      },
+      {
+        "url": "https://www.ledesk.co.kr/view.php?uid=15953",
+        "title": "르데스크 - “SNS에 뜨면 가격도 뛴다”…마늘쫑비빔밥 열풍에 식재료값 들썩",
+        "pageAge": "202 days ago"
+      },
+      {
+        "url": "https://egloos.com/lib2000/89",
+        "title": "\"SNS에서 핫한 음식 트렌드, 직접 따라해봤어요! 😊\" - 이글루스",
+        "pageAge": "96 days ago"
+      },
+      {
+        "url": "https://m.10000recipe.com/recipe/list.html?q=%EC%9C%A0%ED%96%89",
+        "title": "요리를 즐겁게~ 만개의레시피",
+        "pageAge": null
+      },
+      {
+        "url": "https://m.10000recipe.com/recipe/list.html?q=12%EC%9B%94",
+        "title": "12월",
+        "pageAge": null
+      },
+      {
+        "url": "https://egloos.com/djdjf/208",
+        "title": "SNS에서 핫한 계절요리들, 직접 만들어본 후기! - 이글루스",
+        "pageAge": "96 days ago"
+      },
+      {
+        "url": "https://news.nate.com/view/20260708n36100",
+        "title": "\"못 참고 퇴근길에 수박 샀다\"…SNS에서 난리 난 '레시피' [트렌드+] : 네이트 뉴스",
+        "pageAge": null
+      },
+      {
+        "url": "https://thetvdb.com/series/299563-show/episodes/5309622",
+        "title": "요리 트렌드 따라잡기 \"밀푀유 나베\"",
+        "pageAge": null
+      },
+      {
+        "url": "https://www.msn.com/ko-kr/news/other/%EB%A8%B9%EC%96%B4%EB%B3%B4%EA%B8%B0%EB%8F%84-%EC%A0%84%EC%97%90-%EC%9C%A0%ED%96%89-%EB%81%9D-%EB%B9%A8%EB%9D%BC%EC%A7%80%EB%8A%94-%EB%A8%B9%EA%B1%B0%EB%A6%AC-%EC%9C%A0%ED%96%89-%EA%B2%BD%EC%A0%9C%EC%BD%98%EC%84%9C%ED%8A%B8-kbs-20261209/vi-AA2jbd2D",
+        "title": "먹어보기도 전에 유행 끝? 빨라지는 먹거리 유행 [경제콘서트] / KBS 2026.12.09",
+        "pageAge": null
+      },
+      {
+        "url": "https://dessertradar.com/trend/2026-12",
+        "title": "2026년 12월 유행 디저트 순위 (현재까지)",
+        "pageAge": "12 days ago"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bake_Your_Dream",
+        "title": "Bake Your Dream",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_Oricon_number-one_singles_of_2026",
+        "title": "List of Oricon number-one singles of 2026",
+        "pageAge": null
+      },
+      {
+        "url": "https://shinmenu.com/trend/",
+        "title": "신상 트렌드 — 2026년 12월",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music",
+        "title": "2026 in South Korean music",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Stars%27_Top_Recipe_at_Fun-Staurant",
+        "title": "Stars%27 Top Recipe at Fun-Staurant",
+        "pageAge": null
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+        "title": "2026 is the new 2016",
+        "pageAge": null
+      },
+      {
+        "url": "https://www.tastingtable.com/2344602/best-food-trends-2026/",
+        "title": "The Best Food Trends Of 2026 - Tasting Table",
+        "pageAge": "0 days ago"
+      }
+    ],
+    "queries": [
+      "요즘 핫한 메뉴 인기 2026 겨울",
+      "외식 트렌드 2026 인기 메뉴 급증",
+      "2026년 12월 유행 음식 트렌드",
+      "최근 SNS 인기 요리 레시피 열풍 12월",
+      "요즘 유행하는 음식 2026 12월"
+    ],
+    "stops": [
+      "end_turn [server_tool_use,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,code_execution_tool_result,server_tool_use,code_execution_tool_result,server_tool_use,code_execution_tool_result,thinking,server_tool_use,code_execution_tool_result,thinking,server_tool_use,code_execution_tool_result,thinking,text,text,text]"
+    ]
+  }
+}

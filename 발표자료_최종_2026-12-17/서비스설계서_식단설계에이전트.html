@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .slide { padding-top: 64px; }
+  .kicker { color: var(--blue); }
+  .foot span.mid { font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: inherit; }
+  .cover h1 { font-size: 72px; font-weight: 800; letter-spacing: -2px; line-height: 1.18; margin-top: 120px; }
+  .cover .yl { display: inline-block; background: var(--yellow); color: #111; font-size: 26px; font-weight: 800; padding: 8px 18px; border-radius: 4px; margin-top: 30px; }
+  .meta { position: absolute; left: 96px; bottom: 92px; display: flex; gap: 0; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; overflow: hidden; }
+  .meta div { padding: 14px 22px; border-right: 1px solid rgba(255,255,255,.25); }
+  .meta div:last-child { border-right: 0; }
+  .meta small { display: block; font-size: 13px; color: #c9d3ff; }
+  .meta b { font-size: 18px; }
+  .sign { position: absolute; right: 96px; top: 64px; border-collapse: collapse; background: #fff; color: #111; font-size: 14px; }
+  .sign td, .sign th { border: 1px solid #b8c0d6; padding: 6px 18px; text-align: center; }
+  .sign th { background: #e8ecf6; font-weight: 700; }
+  .sign td { height: 44px; }
+  table.tb.sm { font-size: 14.5px; } table.tb.sm td, table.tb.sm th { padding: 9px 12px; }
+  .toc2 { list-style: none; }
+  .toc2 li { display: grid; grid-template-columns: 36px 1fr 40px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 700; }
+  .toc2 li span:first-child { color: var(--blue); }
+  .toc2 li span:last-child { color: var(--mute); text-align: right; font-weight: 500; }
+  .box { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .box.b { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .box .lab { font-size: 14px; }
+  .box h3 { font-size: 26px; font-weight: 800; margin-top: 2px; }
+  .box .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .box .chips span { background: #e8ecf6; color: var(--blue-d); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+  .box.b .chips span { background: rgba(255,255,255,.16); color: #fff; display: block; border-radius: 6px; width: 100%; }
+  .num { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; }
+  .scr .shot { height: 214px; }
+  .scr .shot img { height: 100%; object-fit: cover; object-position: top; }
+  .scr .id { font-size: 15px; font-weight: 800; margin-top: 8px; }
+  .scr .id span { color: var(--blue); margin-right: 6px; }
+  .scr .d { font-size: 13px; color: var(--mute); line-height: 1.4; margin-top: 2px; }
+  .ent { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .ent h4 { background: var(--soft); padding: 10px 16px; font-size: 16px; font-weight: 800; }
+  .ent h4 small { font-weight: 500; color: var(--mute); font-size: 13px; margin-left: 6px; }
+  .ent ul { list-style: none; padding: 8px 16px 12px; }
+  .ent li { font-size: 13.5px; padding: 4px 0; border-bottom: 1px dashed #edf0f6; font-family: Consolas, "Noto Sans KR", monospace; }
+  .ent li:last-child { border-bottom: 0; }
+  .ent li em { font-style: normal; color: var(--mute); font-family: "Noto Sans KR", sans-serif; margin-left: 6px; }
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 22px; }
+  .pipe div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--mute); position: relative; }
+  .pipe div b { display: block; font-size: 17px; color: #111; }
+  .pipe div:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translate(50%,-50%); color: var(--blue); font-weight: 800; }
+  .nfr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+  .nfr .card { padding: 16px 18px; }
+  .nfr .id { font-size: 13px; font-weight: 800; color: var(--blue); }
+  .nfr .nm { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .nfr .v { font-size: 14px; color: #374151; margin-top: 8px; line-height: 1.5; }
+  .lv { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+  .lv.h { background: #fde2e2; color: #b42318; } .lv.m { background: #fff1bf; color: #7a5a00; } .lv.l { background: #dbe4ff; color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- 01 표지 -->
+<section class="slide blue cover">
+  <div style="font-size:18px;font-weight:700">대전 1기 · 실전 AX 프로젝트 · 설계도</div>
+  <table class="sign"><tr><th>작성</th><th>검토</th><th>확인</th></tr><tr><td>○○○</td><td>○○○ (조장)</td><td>○○○ (멘토)</td></tr></table>
+  <h1>대전 구내식당<br>식단 설계 에이전트</h1>
+  <div class="yl">서비스 설계서</div>
+  <div style="font-size:20px;margin-top:26px">○조 · 조장 ○○○ · 조원 ○○○ ○○○ ○○○</div>
+  <div class="meta">
+    <div><small>문서 번호</small><b>SD-AX-○○-01</b></div>
+    <div><small>버전</small><b>v1.0 · 최종</b></div>
+    <div><small>작성일</small><b>2026-12-17</b></div>
+    <div><small>작성</small><b>○조</b></div>
+  </div>
+  <div class="foot"><span>서비스 설계서</span><span><b>01</b> / 12</span></div>
+</section>
+
+<!-- 02 문서 정보 -->
+<section class="slide">
+  <div class="kicker">문서 정보</div>
+  <h1 class="t">개정 이력과 목차</h1>
+  <div class="row" style="margin-top:30px;gap:32px;align-items:flex-start">
+    <div style="flex:1.45" class="col">
+      <div class="lab">문서 개정 이력</div>
+      <table class="tb sm">
+        <tr><th>버전</th><th>날짜</th><th>바뀐 내용</th><th>작성</th></tr>
+        <tr><td class="k">v1.0</td><td>12/17</td><td>최초 작성 · 최종 구현(클로드 조합 + 코드 판정) 기준</td><td>○○○</td></tr>
+      </table>
+      <div class="lab" style="margin-top:12px">제품 주요 버전 (meal-agent/기록_버전·실패노트.md)</div>
+      <table class="tb sm">
+        <tr><th>날짜</th><th>바뀐 것</th><th>기록</th></tr>
+        <tr><td class="k">12/09</td><td>첫 MVP: 입력 → 조합 → 검증 → 재조합 → 식단표·리포트, 버전 1~5</td><td>버전 기록</td></tr>
+        <tr><td class="k">12/14</td><td>판정 기준 확정(5일 평균, 한 끼 1/3), 급식 레시피 2,121건으로 메뉴·원가</td><td>버전 기록</td></tr>
+        <tr><td class="k">12/15</td><td>특식 레시피 에이전트, 클로드 첫 실제 호출</td><td>40~45번</td></tr>
+        <tr><td class="k">12/16</td><td>조리 근거 · 유행 찾기 (마무리)</td><td>50~87번</td></tr>
+        <tr><td class="k">12/17</td><td>팀원 화면 v197 + 우리 기준 · 식단 짜기 · 특식</td><td>88~89번</td></tr>
+        <tr><td class="k">12/17</td><td>식단 조합을 클로드로, 다시 짜기, 밥 반복, 속도</td><td>90~95번</td></tr>
+      </table>
+    </div>
+    <div style="flex:1">
+      <div class="lab" style="margin-bottom:8px">목차</div>
+      <ol class="toc2">
+        <li><span>1</span><span>서비스 개요</span><span>03</span></li>
+        <li><span>2</span><span>시스템 아키텍처</span><span>04</span></li>
+        <li><span>3</span><span>에이전트 사용자 흐름도</span><span>05</span></li>
+        <li><span>4</span><span>화면 설계</span><span>06</span></li>
+        <li><span>5</span><span>API · 백엔드 설계</span><span>07</span></li>
+        <li><span>6</span><span>데이터 설계</span><span>08</span></li>
+        <li><span>7</span><span>데이터 흐름도</span><span>09</span></li>
+        <li><span>8</span><span>데이터 수집 경로</span><span>10</span></li>
+        <li><span>9</span><span>출처 자료 목록</span><span>11</span></li>
+        <li><span>10</span><span>비기능 요구사항 · 리스크</span><span>12</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>02</b> / 12</span></div>
+</section>
+
+<!-- 03 개요 -->
+<section class="slide">
+  <div class="kicker">1 · 서비스 개요</div>
+  <h1 class="t">목적 · 사용자 · 범위</h1>
+  <div class="row" style="margin-top:28px">
+    <div class="card b" style="flex:1;min-height:210px"><div class="lab">목적</div><div class="mid" style="margin-top:10px">기준에 맞는 한 주 식단 초안을<br>먼저 만든다</div><div class="small" style="margin-top:10px">AI가 조합하고 코드가 판정한 뒤, 영양사는 확인 · 승인만 한다</div></div>
+    <div class="card" style="flex:1;min-height:210px"><div class="lab">대상 사용자</div><div class="mid" style="margin-top:10px">대전 산업체<br>구내식당 영양사</div><div class="small" style="margin-top:10px">주 · 월 단위 식단 작성, 고객사 제출용 보고서</div></div>
+    <div class="card" style="flex:1;min-height:210px"><div class="lab">판정 기준 (12/14 정함)</div>
+      <div style="font-size:19px;font-weight:800;margin-top:10px;line-height:1.55">5일 평균 영양 기준 밖 0<br>요일 규칙 · 하루 식재료비 위반 0<br><span style="font-size:15px;font-weight:600;color:var(--mute)">나트륨은 숫자만 표시(문제로 세지 않음)</span></div></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="card" style="flex:1.4"><div class="lab">포함</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:10px;font-size:16px;line-height:1.5">
+        <div><b class="mono">FR-01</b> 기본 설정 · 조건 입력</div><div><b class="mono">FR-05</b> 특식(저장된 레시피) · 승인</div>
+        <div><b class="mono">FR-02</b> 후보 추리기 (코드)</div><div><b class="mono">FR-06</b> 바꾸기 · 잠그기 · 확정</div>
+        <div><b class="mono">FR-03</b> 한 주 조합 (클로드)</div><div><b class="mono">FR-07</b> 리포트 · 엑셀 · 월 보기</div>
+        <div><b class="mono">FR-04</b> 판정 · 다시 짜기</div><div></div>
+      </div></div>
+    <div class="card g" style="flex:1"><div class="lab">제외</div>
+      <div style="margin-top:10px;font-size:16px;line-height:1.7">치료 · 건강 효과 주장<br>발주 · 결제, 업체 납품 단가 자동 수집<br>특식 유행 "새로 찾기"의 화면 연결 (유료)<br>조건 문장 · 채팅의 실제 AI (지금은 모의)</div></div>
+  </div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>03</b> / 12</span></div>
+</section>
+
+<!-- 04 아키텍처 -->
+<section class="slide">
+  <div class="kicker">2 · 시스템 아키텍처</div>
+  <h1 class="t">전체 구성도</h1>
+  <div class="tr" style="top:104px"><span class="pill"><i>1~5</i>7. 데이터 흐름과 같은 번호</span></div>
+  <svg width="1440" height="810" style="position:absolute;left:0;top:0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2144dd"/></marker>
+      <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a93a6"/></marker>
+    </defs>
+    <line x1="268" y1="282" x2="336" y2="282" stroke="#2144dd" stroke-width="3" marker-end="url(#ab)"/>
+    <line x1="336" y1="350" x2="268" y2="350" stroke="#2144dd" stroke-width="3" marker-end="url(#ab)"/>
+    <line x1="612" y1="282" x2="680" y2="282" stroke="#2144dd" stroke-width="3" marker-end="url(#ab)"/>
+    <line x1="680" y1="350" x2="612" y2="350" stroke="#8a93a6" stroke-width="2" marker-end="url(#ag)"/>
+    <line x1="956" y1="282" x2="1024" y2="282" stroke="#2144dd" stroke-width="3" marker-end="url(#ab)"/>
+    <line x1="1024" y1="350" x2="956" y2="350" stroke="#8a93a6" stroke-width="2" marker-end="url(#ag)"/>
+    <line x1="820" y1="428" x2="820" y2="512" stroke="#2144dd" stroke-width="3" marker-end="url(#ab)" marker-start="url(#ab)"/>
+    <line x1="470" y1="428" x2="470" y2="512" stroke="#8a93a6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+    <line x1="290" y1="620" x2="342" y2="620" stroke="#8a93a6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+    <text x="646" y="372" font-size="13" fill="#5b6475" text-anchor="middle">결과</text>
+    <text x="990" y="372" font-size="13" fill="#5b6475" text-anchor="middle">식단</text>
+    <text x="480" y="476" font-size="13" fill="#5b6475">메뉴 · 기준 읽기 · 조건 저장</text>
+  </svg>
+  <div class="num" style="left:287px;top:244px">1</div><div class="num" style="left:287px;top:362px">5</div>
+  <div class="num" style="left:631px;top:244px">2</div><div class="num" style="left:975px;top:244px">3</div>
+  <div class="num" style="left:834px;top:455px">4</div>
+  <div class="box" style="left:96px;top:236px;width:172px;height:160px;text-align:center;padding-top:46px"><h3>사용자</h3><div class="small">영양사</div></div>
+  <div class="box" style="left:340px;top:212px;width:272px;height:216px"><div class="lab">화면 (브라우저)</div><h3>식단 설계 화면</h3>
+    <div class="chips"><span>팀원 화면 v197</span><span>our-engine.js 판정·코드 조합</span><span>our-ai.js</span><span>our-special.js</span></div></div>
+  <div class="box" style="left:684px;top:212px;width:272px;height:216px"><div class="lab">서버</div><h3>Next.js API</h3>
+    <div class="chips"><span>Next.js 16</span><span>API 3개</span><span>키는 서버에만</span><span>모의 모드 MOCK_LLM=1</span></div></div>
+  <div class="box b" style="left:1028px;top:190px;width:316px;height:262px"><div class="lab">AI 에이전트</div><h3>식단 조합 · 클로드</h3>
+    <div class="chips"><span>claude-sonnet-5-5 · effort medium</span><span>구조화 출력 (요일별 6칸 + 구성 의도)</span><span>지시문 · 후보 이름 안에서만</span></div></div>
+  <div class="box" style="left:346px;top:512px;width:998px;height:196px;background:#e8ecf6;border-color:#e8ecf6">
+    <div class="lab">데이터 · 자료 (DB 없이 파일 · 브라우저 저장소)</div>
+    <div class="row" style="margin-top:12px;gap:12px">
+      <div class="card" style="flex:1;padding:14px 16px"><b>our-data.js</b><div class="small">메뉴 1,493개 · 기준 · 가격 · 특식 3가지</div></div>
+      <div class="card" style="flex:1;padding:14px 16px"><b>브라우저 저장소</b><div class="small">기본 설정 · 조건 · 확정 기록</div></div>
+      <div class="card" style="flex:1;padding:14px 16px"><b>data/special-runs</b><div class="small">특식 레시피 · 승인 기록(approvals.jsonl)</div></div>
+      <div class="card" style="flex:1;padding:14px 16px"><b>data/compose-runs</b><div class="small">클로드 호출 기록 · 사용량 · 요금</div></div>
+    </div>
+  </div>
+  <div class="box" style="left:96px;top:540px;width:194px;height:168px;border-style:dashed;padding:14px 14px">
+    <div class="lab">특식 레시피 에이전트</div><div class="small" style="margin-top:6px;font-size:13px">스크립트로 실행(유료) · 클로드 · 웹 검색 · 네이버 검색량 · 화면 미연결 → 결과를 special-runs에 저장</div></div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>04</b> / 12</span></div>
+</section>
+
+<!-- 05 사용자 흐름도 -->
+<section class="slide">
+  <div class="kicker">3 · 에이전트 사용자 흐름도</div>
+  <h1 class="t">영양사 · 코드 · 클로드의 처리 순서</h1>
+  <div class="tr" style="top:104px"><span class="pill y">사람 확인</span><span class="pill">◇ 갈림길</span><span class="pill b">AI</span></div>
+  <svg width="1248" height="520" style="position:absolute;left:96px;top:196px" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+    <defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2144dd"/></marker></defs>
+    <rect x="0" y="0" width="1248" height="160" rx="10" fill="#ffffff" stroke="#d6dae5"/>
+    <rect x="0" y="176" width="1248" height="160" rx="10" fill="#ffffff" stroke="#d6dae5"/>
+    <rect x="0" y="352" width="1248" height="160" rx="10" fill="#ffffff" stroke="#d6dae5"/>
+    <rect x="0" y="0" width="96" height="160" rx="10" fill="#e8ecf6"/><text x="48" y="86" text-anchor="middle" font-size="17" font-weight="800">영양사</text>
+    <rect x="0" y="176" width="96" height="160" rx="10" fill="#e8ecf6"/><text x="48" y="262" text-anchor="middle" font-size="17" font-weight="800">코드</text>
+    <rect x="0" y="352" width="96" height="160" rx="10" fill="#dbe4ff"/><text x="48" y="438" text-anchor="middle" font-size="17" font-weight="800" fill="#2144dd">클로드</text>
+    <!-- 영양사 줄 -->
+    <circle cx="136" cy="80" r="16" fill="#111827"/><text x="136" y="118" text-anchor="middle" font-size="13" fill="#5b6475">시작</text>
+    <rect x="174" y="52" width="140" height="56" rx="10" fill="#fff" stroke="#d6dae5"/><text x="244" y="76" text-anchor="middle" font-size="15" font-weight="700">기본 설정</text><text x="244" y="96" text-anchor="middle" font-size="15" font-weight="700">조건 입력</text>
+    <rect x="770" y="52" width="140" height="56" rx="10" fill="#ffd54a"/><text x="840" y="76" text-anchor="middle" font-size="15" font-weight="700">식단 검토</text><text x="840" y="96" text-anchor="middle" font-size="13">바꾸기 · 잠그기</text>
+    <rect x="940" y="52" width="140" height="56" rx="10" fill="#ffd54a"/><text x="1010" y="76" text-anchor="middle" font-size="15" font-weight="700">특식 승인</text><text x="1010" y="96" text-anchor="middle" font-size="13">조리 가능 확인</text>
+    <rect x="1110" y="52" width="110" height="56" rx="10" fill="#fff" stroke="#d6dae5"/><text x="1165" y="76" text-anchor="middle" font-size="15" font-weight="700">확정</text><text x="1165" y="96" text-anchor="middle" font-size="13">리포트 · 엑셀</text>
+    <!-- 코드 줄 -->
+    <rect x="174" y="228" width="140" height="56" rx="10" fill="#fff" stroke="#d6dae5"/><text x="244" y="252" text-anchor="middle" font-size="15" font-weight="700">후보 추리기</text><text x="244" y="272" text-anchor="middle" font-size="13">역할별 147개</text>
+    <polygon points="560,206 640,256 560,306 480,256" fill="#fff" stroke="#2144dd" stroke-width="2"/><text x="560" y="252" text-anchor="middle" font-size="14" font-weight="700">기준</text><text x="560" y="270" text-anchor="middle" font-size="14" font-weight="700">안?</text>
+    <rect x="690" y="228" width="160" height="56" rx="10" fill="#fff" stroke="#d6dae5"/><text x="770" y="252" text-anchor="middle" font-size="15" font-weight="700">문제 요일 보정</text><text x="770" y="272" text-anchor="middle" font-size="13">코드 조합 · 주황 점선</text>
+    <!-- 클로드 줄 -->
+    <rect x="330" y="404" width="150" height="56" rx="10" fill="#2144dd"/><text x="405" y="428" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">한 주 조합</text><text x="405" y="448" text-anchor="middle" font-size="13" fill="#dfe5ff">후보 이름 안에서</text>
+    <rect x="530" y="404" width="160" height="56" rx="10" fill="#2144dd"/><text x="610" y="428" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">다시 짜기 1회</text><text x="610" y="448" text-anchor="middle" font-size="13" fill="#dfe5ff">문제 · 5일 평균 받음</text>
+    <!-- 화살표 -->
+    <line x1="152" y1="80" x2="170" y2="80" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <line x1="244" y1="108" x2="244" y2="224" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <path d="M314,256 L405,256 L405,400" fill="none" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <path d="M480,432 L510,432 L510,330 L540,296" fill="none" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <path d="M600,282 L640,330 L640,400" fill="none" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <text x="648" y="356" font-size="13" font-weight="700" fill="#b42318">아니오 · 1회차</text>
+    <path d="M690,404 L690,370 L585,370 L572,302" fill="none" stroke="#8a93a6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m)"/>
+    <line x1="640" y1="256" x2="686" y2="256" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <text x="664" y="214" font-size="12.5" font-weight="700" fill="#b42318">아니오 · 2회차 뒤</text>
+    <path d="M560,206 L560,80 L766,80" fill="none" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <text x="570" y="140" font-size="13" font-weight="700" fill="#2144dd">예</text>
+    <path d="M770,228 L770,190 L840,190 L840,112" fill="none" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <line x1="910" y1="80" x2="936" y2="80" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <line x1="1080" y1="80" x2="1106" y2="80" stroke="#2144dd" stroke-width="2.5" marker-end="url(#m)"/>
+    <circle cx="1165" cy="132" r="10" fill="none" stroke="#111827" stroke-width="3"/><circle cx="1165" cy="132" r="5" fill="#111827"/><text x="1185" y="137" font-size="13" fill="#5b6475">끝</text>
+    <line x1="1165" y1="108" x2="1165" y2="120" stroke="#2144dd" stroke-width="2.5"/>
+  </svg>
+  <div class="note">모의 모드(3100)에서는 클로드 줄 대신 코드가 한 주를 조합합니다. 클로드 호출이 실패하면 코드 조합으로 대신하고, 자동으로 다시 부르지 않습니다. 2회차가 실패해도 더 부르지 않습니다.</div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>05</b> / 12</span></div>
+</section>
+
+<!-- 06 화면 설계 -->
+<section class="slide">
+  <div class="kicker">4 · 화면 설계 (프론트엔드)</div>
+  <h1 class="t">화면 목록과 구성</h1>
+  <div class="tr" style="top:104px"><span class="pill"><i>화면</i>팀원 MVP v197 (빌드 스크립트가 필요한 줄만 바꿈)</span></div>
+  <div class="grid3 scr" style="margin-top:22px">
+    <div><div class="shot"><img src="img/base.png" alt=""></div><div class="id"><span class="mono">SCR-01</span>기본 설정</div><div class="d">사업장 · 끼니 · 요일 · 식사 대상 · 비용 → 한 끼 목표 자동 계산 · 브라우저에 저장</div></div>
+    <div><div class="shot"><img src="img/cond.png" alt=""></div><div class="id"><span class="mono">SCR-02</span>조건 입력</div><div class="d">생성 기간 · 휴무 · 조건 문장(모의 규칙으로 읽음)</div></div>
+    <div><div class="shot"><img src="img/week.png" alt=""></div><div class="id"><span class="mono">SCR-03</span>주별 식단표 · 확인할 것 · 특식</div><div class="d"><span class="mono">POST /api/mvp-compose</span> · <span class="mono">GET·POST /api/special</span></div></div>
+    <div><div class="shot"><img src="img/month.png" alt=""></div><div class="id"><span class="mono">SCR-04</span>월 전체</div><div class="d">주차별 요일 메뉴 · 열량 · 나트륨 · 통과 여부</div></div>
+    <div><div class="shot"><img src="img/report.png" alt=""></div><div class="id"><span class="mono">SCR-05</span>고객사 제출용 리포트</div><div class="d">급식 운영 보고서 · 인쇄 · PDF 저장 · 엑셀로 받기</div></div>
+    <div><div class="shot"><img src="img/basis.png" alt=""></div><div class="id"><span class="mono">SCR-06</span>계산 근거 · 한계</div><div class="d">자료 출처 · 판정 규칙 · 기준값 출처</div></div>
+  </div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>06</b> / 12</span></div>
+</section>
+
+<!-- 07 API -->
+<section class="slide">
+  <div class="kicker">5 · API · 백엔드 설계</div>
+  <h1 class="t">API 명세와 서버 구조</h1>
+  <div class="tr" style="top:104px"><span class="pill"><i>기술</i>Next.js 16 · Anthropic SDK</span><span class="pill"><i>DB</i>없음 (파일)</span><span class="pill"><i>키 관리</i>.env.local · 서버에서만</span></div>
+  <table class="tb" style="margin-top:26px">
+    <tr><th style="width:90px">방식</th><th style="width:250px">주소 · ID</th><th>하는 일</th><th style="width:330px">비고</th></tr>
+    <tr><td class="k">POST</td><td><span class="mono">/api/mvp-compose</span><br><span class="small">API-01</span></td><td>후보 · 기준 · 규칙 · 고정 칸을 받아 클로드가 한 주를 고름. <span class="mono">revise</span>가 있으면 직전 식단 · 문제 · 5일 평균을 주고 다시 짬</td><td>모의 모드면 <span class="mono">{mock:true}</span>만 돌려줌 · 후보 600개 넘으면 거부 · 호출마다 <span class="mono">data/compose-runs</span>에 기록</td></tr>
+    <tr><td class="k">GET</td><td><span class="mono">/api/special</span><br><span class="small">API-02</span></td><td>저장된 특식 레시피(재료 · 양 · 조리 단계 · 검사 결과)와 승인 기록</td><td>정해 둔 파일 목록에서만 읽음 (화면이 준 경로로 열지 않음)</td></tr>
+    <tr><td class="k">POST</td><td><span class="mono">/api/special</span><br><span class="small">API-03</span></td><td>특식 승인 · 반려 기록을 <span class="mono">approvals.jsonl</span>에 한 줄 추가</td><td>승인은 "조리 가능 확인"이 있어야 하고, 코드 검사를 통과한 후보만 가능</td></tr>
+  </table>
+  <div class="row" style="margin-top:22px;align-items:stretch">
+    <div class="card" style="flex:1"><div class="lab">요청 받기 · 라우터</div><div class="mono" style="margin-top:8px;font-size:14px;line-height:1.7">app/api/mvp-compose/route.ts<br>app/api/special/route.ts</div></div>
+    <div class="arrow">→</div>
+    <div class="card b" style="flex:1"><div class="lab">AI 부르기</div><div style="margin-top:8px;font-size:14px;line-height:1.7">claude-sonnet-5-5 · effort medium<br>구조화 출력(zod) · max_tokens 16000</div></div>
+    <div class="arrow">→</div>
+    <div class="card" style="flex:1"><div class="lab">읽고 쓰기</div><div class="mono" style="margin-top:8px;font-size:14px;line-height:1.7">data/compose-runs/*.json<br>data/special-runs/*.json · approvals.jsonl</div></div>
+  </div>
+  <div class="note">이전 화면(v5)용 API <span class="mono">/api/generate · /api/swap · /api/foods · /api/prices</span>는 남아 있지만 첫 화면(/)은 쓰지 않습니다. 특식 레시피 · 유행 찾기는 <span class="mono">scripts/run-special.mts · run-trends.mts</span>로 따로 실행합니다(유료).</div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>07</b> / 12</span></div>
+</section>
+
+<!-- 08 데이터 설계 -->
+<section class="slide">
+  <div class="kicker">6 · 데이터 설계</div>
+  <h1 class="t">파일 · 저장소 정의</h1>
+  <div class="tr" style="top:104px"><span class="pill"><i>DB</i>없음 · JSON 파일 + 브라우저 저장소</span></div>
+  <div class="grid3" style="margin-top:24px;gap:14px">
+    <div class="ent"><h4>RAW 메뉴<small>our-data.js · 1,493개</small></h4><ul>
+      <li>이름 · 열량 · 나트륨<em>1인분</em></li><li>당류 · 탄수화물 · 식이섬유</li><li>단백질 종류 · 주재료[ ]</li><li>단백질 · 지방 · 포화지방 g</li><li>비타민 A · 티아민 · 리보플라빈 · 비타민 C · 칼슘 · 철</li></ul></div>
+    <div class="ent"><h4>CD · PRICE · KDRI<small>our-data.js</small></h4><ul>
+      <li>CD: 1인 원가(원) · 레시피 이름</li><li>PRICE: 주재료 23종 단가<em>KAMIS 대전</em></li><li>FRUIT: 과일 11종</li><li>KDRI · MICRO: 2025 섭취기준 값</li><li>SPECIALS: 특식 3가지</li></ul></div>
+    <div class="ent"><h4>브라우저 저장소<small>localStorage</small></h4><ul>
+      <li>slm4-base<em>기본 설정 저장 여부</em></li><li>slm4-cond<em>조건</em></li><li>slm4-history<em>확정 기록, 최근 40개</em></li><li>slm4-custom<em>추가한 메뉴</em></li><li>slm4-q<em>조건 문장</em></li></ul></div>
+    <div class="ent"><h4>special-runs/*.json<small>특식 레시피 실행</small></h4><ul>
+      <li>model · seconds · usage</li><li>candidates[ ].candidate<em>재료 · 양 · 조리 단계</em></li><li>candidates[ ].result<em>pass · checks · needsReview</em></li><li>passed · meetsGoal</li></ul></div>
+    <div class="ent"><h4>approvals.jsonl<small>특식 승인 기록</small></h4><ul>
+      <li>at · run · no · dishName</li><li>decision<em>승인 / 반려</em></li><li>cookableChecked<em>조리 가능 확인</em></li><li>needsReview · checkPass · memo · via</li></ul></div>
+    <div class="ent"><h4>compose-runs/*.json<small>클로드 호출 기록</small></h4><ul>
+      <li>at · model · seconds</li><li>usage · costUsd<em>요금표 기준 계산</em></li><li>input<em>round · issues · week · days · cand 수</em></li><li>out<em>요일별 6칸 · 구성 의도</em></li></ul></div>
+  </div>
+  <div class="note">관계: 확정 기록(slm4-history) → 다음 주 반복 검사 · 클로드에 주는 '앞 주' 목록. 승인 기록의 run · no → 특식 실행 파일의 후보 번호.</div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>08</b> / 12</span></div>
+</section>
+
+<!-- 09 데이터 흐름 -->
+<section class="slide">
+  <div class="kicker">7 · 데이터 흐름도</div>
+  <h1 class="t">번호별로 오가는 데이터</h1>
+  <div class="tr" style="top:104px"><span class="pill"><i>1~5</i>2. 아키텍처의 화살표</span></div>
+  <table class="tb" style="margin-top:26px">
+    <tr><th style="width:60px">번호</th><th style="width:200px">어디서 → 어디로</th><th style="width:240px">오가는 내용</th><th>예시</th></tr>
+    <tr><td class="k">1</td><td>영양사 → 화면</td><td>기본 설정 · 조건</td><td>중식 · 식단가 6,500원 × 식재료비 55% · 남성 60% (화면 기본값), 기간 예: 2027년 1월</td></tr>
+    <tr><td class="k">2</td><td>화면 → 서버</td><td>조합 요청</td><td><span class="mono">POST /api/mvp-compose {days, T, rep, past, fixed, avoid, prefer, cand(147) …}</span></td></tr>
+    <tr><td class="k">3</td><td>서버 → 클로드 → 서버</td><td>지시문 + 후보 표 / 식단</td><td>후보 이름 · 역할 · 주재료 · 영양 14항목 · 1인 원가 → 요일별 6칸 + 구성 의도 (2회차는 직전 식단 · 문제 · 5일 평균 추가)</td></tr>
+    <tr><td class="k">4</td><td>서버 ↔ 파일</td><td>기록 저장 · 레시피 읽기</td><td>호출 사용량 · 요금 → <span class="mono">compose-runs</span> · 특식 후보 읽기 · 승인 한 줄 → <span class="mono">approvals.jsonl</span></td></tr>
+    <tr><td class="k">5</td><td>화면 → 영양사</td><td>판정이 붙은 식단</td><td>5일 평균 표 · 문제 요일 · 클로드가 고른 칸 / 코드가 고친 칸(주황 점선) · 호출 수 · 요금 · 특식 상자</td></tr>
+  </table>
+  <div class="note">판정(영양 계산 · 규칙 · 식재료비)은 화면의 코드(our-engine.js)가 합니다. 클로드는 숫자를 쓰지 않고 이름만 고르며, 후보에 없는 이름은 코드가 받아들이지 않습니다.</div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>09</b> / 12</span></div>
+</section>
+
+<!-- 10 수집 경로 -->
+<section class="slide">
+  <div class="kicker">8 · 데이터 수집 경로</div>
+  <h1 class="t">모으고 가공해서 화면에 넣기까지</h1>
+  <div class="tr" style="top:104px"><span class="pill y">개인정보 없음</span></div>
+  <div class="pipe">
+    <div><b>수집</b>내려받기 · API · 라벨 읽기</div>
+    <div><b>짝짓기</b>레시피 재료 ↔ 성분표 1,053종</div>
+    <div><b>1인분 계산</b>재료량 × 100 g 성분값</div>
+    <div><b>묶기</b>scripts → our-data.js</div>
+    <div><b>화면</b>판정 · 조합 · 특식</div>
+  </div>
+  <table class="tb sm" style="margin-top:18px">
+    <tr><th>ID</th><th>자료</th><th>수집 방법</th><th>가공</th><th>저장 위치</th><th>날짜</th></tr>
+    <tr><td class="k">S-01</td><td>급식 레시피 (일반산업체 2,121건)</td><td>재치영양사 yori.co.kr 내려받기</td><td>메뉴 이름 정리 · 1인 원가</td><td class="mono">RAW · CD</td><td>12/14 받음</td></tr>
+    <tr><td class="k">S-02</td><td>식품영양성분 표준데이터</td><td>공공데이터포털 15100065 · 15100064</td><td>원재료 100 g 값, 가공식품은 제품 중앙값</td><td class="mono">RAW · yori_ingredients.json</td><td>12/14 반영</td></tr>
+    <tr><td class="k">S-03</td><td>KAMIS 대전 소매 가격</td><td>공공데이터포털 15156057 API</td><td>주재료 23종 · 과일 11종</td><td class="mono">PRICE · FRUIT</td><td>조사일 12/9 (오렌지 12/2)</td></tr>
+    <tr><td class="k">S-04</td><td>2025 한국인 영양소 섭취기준</td><td>보건복지부 · 한국영양학회 원문 PDF</td><td>30~49세 값, 한 끼 1/3</td><td class="mono">KDRI · MICRO</td><td>12/09 · 12/14 확인</td></tr>
+    <tr><td class="k">S-05</td><td>학교급식법 시행규칙 [별표 3]</td><td>국가법령정보센터</td><td>5일 평균 · 열량 ±10% 규칙을 빌려 씀</td><td>판정 코드</td><td>12/14 확인</td></tr>
+    <tr><td class="k">S-06</td><td>CJ 저당 제품 9종</td><td>SSG.COM 상품 라벨 사진을 사람이 읽음</td><td>100 g당 표시값</td><td class="mono">cj_low_sugar.json</td><td>12/15 확인</td></tr>
+    <tr><td class="k">S-07</td><td>유행 확인 자료</td><td>클로드 웹 검색 · 네이버 검색어 트렌드</td><td>기사 · 검색량</td><td class="mono">data/trend-runs</td><td>12/16 (화면 미연결)</td></tr>
+  </table>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>10</b> / 12</span></div>
+</section>
+
+<!-- 11 출처 -->
+<section class="slide">
+  <div class="kicker">9 · 출처 자료 목록</div>
+  <h1 class="t">자료와 도구의 출처</h1>
+  <table class="tb sm" style="margin-top:24px">
+    <tr><th>ID</th><th>자료</th><th>출처 · 제공처</th><th>쓰는 곳</th></tr>
+    <tr><td class="k">S-01</td><td>급식 레시피 (일반산업체)</td><td>재치영양사 yori.co.kr</td><td>메뉴 1,493개 · 1인 원가 · 특식 참고 레시피 1,849건</td></tr>
+    <tr><td class="k">S-02</td><td>식품영양성분 표준데이터</td><td>식품의약품안전처 · 공공데이터포털 15100065(원재료성) · 15100064(통합)</td><td>메뉴 · 특식 영양값</td></tr>
+    <tr><td class="k">S-03</td><td>대전 소매 조사 가격</td><td>한국농수산식품유통공사 KAMIS · 공공데이터포털 15156057</td><td>주재료 단가 · 과일</td></tr>
+    <tr><td class="k">S-04</td><td>2025 한국인 영양소 섭취기준</td><td>보건복지부 · 한국영양학회 (요약표 · 요약본)</td><td>열량 · 비율 · 비타민 · 무기질 기준</td></tr>
+    <tr><td class="k">S-05</td><td>학교급식법 시행규칙 [별표 3]</td><td>국가법령정보센터 law.go.kr</td><td>5일 평균 판정 · 열량 ±10%</td></tr>
+    <tr><td class="k">S-06</td><td>CJ 저당 제품 라벨</td><td>SSG.COM 상품 페이지 (제품 라벨 사진)</td><td>특식 당 양념 교체</td></tr>
+    <tr><td class="k">S-07</td><td>유행 기사 · 검색량</td><td>클로드 웹 검색 결과 · 네이버 검색어 트렌드(NAVER API HUB)</td><td>특식 유행 판정 (화면 미연결)</td></tr>
+    <tr><td class="k">S-08</td><td>대전 인허가 (위탁급식 · 집단급식소)</td><td>행정안전부 인허가 데이터 (12/11 받음)</td><td>문제 정의 근거 (305곳 · 297곳)</td></tr>
+    <tr><td class="k">S-09</td><td>영양사 공개 글 · 논문 초록</td><td>공개 커뮤니티 · 블로그 186행 · 논문 10편 (12/09)</td><td>문제 정의 · 화면 항목 (가설의 근거)</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px;gap:8px;flex-wrap:wrap;align-items:center">
+    <b style="font-size:15px;margin-right:4px">활용 도구</b>
+    <span class="pill">Next.js 16 · React 19</span><span class="pill">Anthropic SDK · claude-sonnet-5-5</span><span class="pill">zod 4</span><span class="pill">Node.js · Python (성분 계산 스크립트)</span><span class="pill">팀원 MVP 화면 v197</span><span class="pill">Chrome (화면 확인)</span>
+  </div>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>11</b> / 12</span></div>
+</section>
+
+<!-- 12 비기능 · 리스크 -->
+<section class="slide">
+  <div class="kicker">10 · 비기능 요구사항 · 리스크</div>
+  <h1 class="t">지켜야 할 기준과 대응</h1>
+  <div class="nfr">
+    <div class="card"><div class="id">NFR-01</div><div class="nm">응답 시간</div><div class="v">모의 모드 4주 0.36초<br>실제 모드 1주 약 70초 (측정)</div></div>
+    <div class="card"><div class="id">NFR-02</div><div class="nm">비용</div><div class="v">1주 약 $0.05~0.13 (측정)<br>최대 2회 호출, 실패해도 자동 재호출 없음</div></div>
+    <div class="card"><div class="id">NFR-03</div><div class="nm">키 관리</div><div class="v">.env.local · 서버에서만<br>화면 코드 · 저장소에 넣지 않음</div></div>
+    <div class="card"><div class="id">NFR-04</div><div class="nm">기록</div><div class="v">호출마다 사용량 · 요금 저장<br>특식 승인은 한 줄씩 추가</div></div>
+  </div>
+  <table class="tb sm" style="margin-top:18px">
+    <tr><th style="width:330px">리스크</th><th style="width:90px">영향</th><th>대응</th></tr>
+    <tr><td class="k">메뉴끼리 맛이 어울리지 않음</td><td><span class="lv h">높음</span></td><td>코드가 판정 못 함 → 영양사가 검토 · 바꾸기 뒤에 확정</td></tr>
+    <tr><td class="k">클로드가 역할에 맞지 않는 메뉴를 넣음</td><td><span class="lv m">중간</span></td><td>코드가 판정해 문제를 돌려주고 1회 더, 남으면 코드가 그 요일 보정 (90 · 91번)</td></tr>
+    <tr><td class="k">앞 주를 바꾸면 뒤 주에 반복 위반</td><td><span class="lv m">중간</span></td><td>알려진 문제 (팀원 화면 원래 동작) · 다음 계획: 뒤 주 다시 판정</td></tr>
+    <tr><td class="k">특식 날 · 일부 날 나트륨이 높음</td><td><span class="lv m">중간</span></td><td>숫자를 그대로 보여 줌(문제로 세지 않음) · 코드 조합 점수에는 나트륨을 남겨 낮추는 쪽으로</td></tr>
+    <tr><td class="k">직장 급식에 법정 영양 기준 없음</td><td><span class="lv l">낮음</span></td><td>식품위생법 · 시행규칙 원문 확인(12/14) → 학교급식법 별표 3 · 2025 섭취기준을 빌려 쓰고 화면 근거에 적음</td></tr>
+    <tr><td class="k">특식 당류 감소율 허점</td><td><span class="lv l">낮음</span></td><td>다시 쓸 때 다른 재료를 줄여 통과할 수 있음 → 기록하고 영양사 확인 (43번)</td></tr>
+  </table>
+  <div class="foot"><span>서비스 설계서 · 대전 구내식당 식단 설계 에이전트</span><span class="mid">SD-AX-○○-01 v1.0</span><span><b>12</b> / 12</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+ "at": "2026-12-17T01:37:54.598Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 11.986,
+ "usage": {
+  "input_tokens": 12568,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12568,
+    "output_tokens": 1556,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1556,
+  "output_tokens_details": {
+   "thinking_tokens": 1013
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0407,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "금 부찬1: '청경채굴소스볶음'은(는) 이 칸 역할의 후보가 아니거나 비어 있음",
+   "5일 평균 탄수화물 범위 밖"
+  ],
+  "mealKo": "중식",
+  "week": "1월 2주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "오곡밥",
+     "아욱된장국",
+     "쇠고기굴소스볶음",
+     "깻잎전/가지전",
+     "느타리버섯구이",
+     "쑥갓김치"
+    ],
+    "note": "주찬을 지방이 있는 소고기 볶음으로 바꿔 탄수화물 비중을 낮추고 동물성 단백질을 유지했다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "율무밥",
+     "냉이콩가루국",
+     "삼치양념구이",
+     "김무침",
+     "시금치나물",
+     "포기김치"
+    ],
+    "note": "저지방 생선찜 대신 구이로 바꿔 지방을 보충하고 밥 위주의 탄수화물 쏠림을 줄였다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "공기밥",
+     "풋고추호박잎국",
+     "갈치소금구이",
+     "청경채찜",
+     "느타리야채볶음",
+     "깍두기(소)"
+    ],
+    "note": "기존 구성이 균형이 좋아 그대로 둔다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "야채보리밥",
+     "시금치조개살국",
+     "북어채볶음",
+     "냉이나물",
+     "상추달래무침",
+     "돌산갓김치(소)"
+    ],
+    "note": "기존 구성이 균형이 좋아 그대로 둔다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "검정콩밥",
+     "팽이버섯두부된장국",
+     "저당 간장찜닭 (특식)",
+     "마늘야채전",
+     "시금치들깨무침",
+     "파김치(소)"
+    ],
+    "note": "부찬1을 부찬 후보인 마늘야채전으로 바꿔 찜닭 특식과 어울리게 하고 지방을 보충했다."
+   }
+  ]
+ }
+}

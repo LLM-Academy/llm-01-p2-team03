@@ -1,0 +1,2605 @@
+{
+  "startedAt": "2026-12-16T05:18:50.134Z",
+  "seconds": 171,
+  "model": "claude-sonnet-5-5",
+  "refCount": 1849,
+  "queries": [
+    "요즘 유행 식사 메뉴 밥 면 요리 SNS 화제 2026년 11월",
+    "편의점 신메뉴 인기 도시락 12월 2026",
+    "2026 겨울 외식 트렌드 인기 메뉴 유행",
+    "2026년 12월 요즘 유행하는 음식 트렌드",
+    "외식업계 신메뉴 출시 겨울 2026 12월"
+  ],
+  "hits": [
+    {
+      "url": "https://bravo.etoday.co.kr/view/atc_view/18785",
+      "title": "[Trend&Bravo] 시니어도 궁금한 2026 요즘 유행 음식 5선 - 브라보마이라이프",
+      "pageAge": "275 days ago"
+    },
+    {
+      "url": "https://v.daum.net/v/20260316060121638",
+      "title": "[Trend&Bravo] 시니어도 궁금한 2026 요즘 유행 음식 5선",
+      "pageAge": "275 days ago"
+    },
+    {
+      "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202611260091",
+      "title": "\"과일찹쌀떡 벌써 끝났다\"…SNS서 난리난 새 디저트",
+      "pageAge": "19 days ago"
+    },
+    {
+      "url": "https://github.com/blue0120xxx/sajumenu/pull/23",
+      "title": "🍽️ 이번 주 트렌드 메뉴 추가 (2026-11-07) by blue0120xxx · Pull Request #23 · blue0120xxx/sajumenu · GitHub",
+      "pageAge": null
+    },
+    {
+      "url": "https://view.asiae.co.kr/article/2026112610155605952",
+      "title": "\"이번엔 또 뭐야?\" 오픈런 시작됐다…SNS서 난리난 '천국의 맛' 디저트",
+      "pageAge": "19 days ago"
+    },
+    {
+      "url": "https://winwin-avengers.com/2026-%EA%B5%AD%EB%82%B4-%EC%9D%8C%EC%8B%9D-%EC%9C%A0%ED%96%89-%ED%8A%B8%EB%A0%8C%EB%93%9C%EC%99%80-%EB%A7%88%EC%BC%80%ED%8C%85-%EC%A0%84%EB%9E%B5-%EB%91%90%EC%AB%80%EC%BF%A0%EB%B4%84%EB%8F%99/",
+      "title": "2026 국내 음식 유행 트렌드와 마케팅 전략 (두쫀쿠&봄동비빔밥) • 상생어벤져스 - 온라인마케팅 및 영상&디자인",
+      "pageAge": "286 days ago"
+    },
+    {
+      "url": "https://yzrecipe.com/timeline/",
+      "title": "2026년 유행 음식 연대기 — 요즘레시피",
+      "pageAge": null
+    },
+    {
+      "url": "https://blog.ai.dmomo.co.kr/trend/39156",
+      "title": "컵라면 트렌드 2026, 먹방부터 용기 재활용까지 한눈에 보기 - IT AI Totality",
+      "pageAge": "5 days ago"
+    },
+    {
+      "url": "https://thetvdb.com/series/299563-show/episodes/5309622",
+      "title": "요리 트렌드 따라잡기 \"밀푀유 나베\"",
+      "pageAge": null
+    },
+    {
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950050.html",
+      "title": "외식 대신 집에서 … 편의점업계, 연말 홈파티 수요 잡는다",
+      "pageAge": "6 days ago"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qnfUB6qWn1I",
+      "title": "상다리 휘청 도시락, 크리스마스 플래터, 국중박 빵 12월 둘째 주 편의점 신제품 리뷰 - YouTube",
+      "pageAge": "3 days ago"
+    },
+    {
+      "url": "https://xn--vf4b15j1pa468argc.com/",
+      "title": "편의점행사 - 2026년 12월 편의점 행사상품 매일 업데이트, 1+1, 2+1, 할인 정보",
+      "pageAge": "7 days ago"
+    },
+    {
+      "url": "https://www.plus-read.com/new",
+      "title": "편의점 신상 총정리 (2026년 12월) — CU·GS25·세븐일레븐",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.plus-read.com/cu/new/c/dosirak",
+      "title": "CU 신상 도시락 (2026년 12월)",
+      "pageAge": null
+    },
+    {
+      "url": "https://garosero.net/3487",
+      "title": "CU 편의점 도시락 추천 신상품 인기 메뉴 가격",
+      "pageAge": "105 days ago"
+    },
+    {
+      "url": "https://m.news.nate.com/view/20261202n10271",
+      "title": "'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부 : 네이트 뉴스",
+      "pageAge": "14 days ago"
+    },
+    {
+      "url": "https://www.uber.com/ko-KR/newsroom/uber-eats-2018-year-in-review",
+      "title": "2018년 12월 18일",
+      "pageAge": null
+    },
+    {
+      "url": "https://thetvdb.com/series/299563-show/episodes/5309612",
+      "title": "thetvdb.com",
+      "pageAge": null
+    },
+    {
+      "url": "https://v.daum.net/v/20260316060121638",
+      "title": "[Trend&Bravo] 시니어도 궁금한 2026 요즘 유행 음식 5선",
+      "pageAge": "275 days ago"
+    },
+    {
+      "url": "https://www.segye.com/newsView/20261216503435",
+      "title": "새해엔 떡국, 여름엔 반계탕…176만 그릇에 드러난 외식 소비의 변화",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://www.segye.com/newsView/20261216506546",
+      "title": "겨울엔 굴국밥, 여름엔 반계탕…데이터로 본 국밥 소비 트렌드",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/08/2026120850264.html",
+      "title": "[Weekly New호텔] 올해의 인기 메뉴부터 겨울 진미까지 … 미식으로 즐기는 연말",
+      "pageAge": "4 days ago"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Oricon_number-one_singles_of_2026",
+      "title": "List of Oricon number-one singles of 2026",
+      "pageAge": null
+    },
+    {
+      "url": "https://cjnews.cj.net/%EC%97%B0%EB%A7%90%EB%AA%A8%EC%9E%84%EC%9D%84-%ED%92%8D%EC%84%B1%ED%95%98%EA%B2%8C-%EB%B9%95%EC%8A%A4-%EA%B2%A8%EC%9A%B8-%EC%8B%A0%EB%A9%94%EB%89%B4-%EC%B6%9C%EC%8B%9C/",
+      "title": "“연말모임을 풍성하게” 빕스, 겨울 신메뉴 출시…수도권에 그릴다이닝 매장 추가 개점",
+      "pageAge": "20 days ago"
+    },
+    {
+      "url": "https://dessertradar.com/trend/2026-12",
+      "title": "2026년 12월 유행 디저트 순위 (현재까지)",
+      "pageAge": "13 days ago"
+    },
+    {
+      "url": "http://www.popcornnews.net/news/articleView.html?idxno=142599",
+      "title": "식품·외식업계, 겨울 입맛 공략 나선다...이색 신제품·시즌 메뉴 잇따라 출시 < 유통·건설 < 상생경제 < 기사본문 - 팝콘뉴스",
+      "pageAge": "13 days ago"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+      "title": "2026 is the new 2016",
+      "pageAge": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+      "title": "2026 is the new 2016",
+      "pageAge": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music",
+      "title": "2026 in South Korean music",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.tastingtable.com/2344602/best-food-trends-2026/",
+      "title": "The Best Food Trends Of 2026 - Tasting Table",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://www.yahoo.com/lifestyle/food-drink/articles/best-food-trends-2026-102000674.html",
+      "title": "The Best Food Trends Of 2026",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://www.yahoo.com/lifestyle/food-drink/articles/best-worst-restaurant-trends-2026-193720569.html",
+      "title": "The Best and Worst Restaurant Trends of 2026",
+      "pageAge": "5 days ago"
+    },
+    {
+      "url": "https://sunset.com/food-wine/outdated-food-trends-2027",
+      "title": "The Food Trends Chefs Are Ready to Leave Behind in 2026 - Sunset Magazine",
+      "pageAge": "1 days ago"
+    },
+    {
+      "url": "https://tastewise.io/foodtrends",
+      "title": "Food Trends - Current, Rising, Falling (December 2026)",
+      "pageAge": "92 days ago"
+    },
+    {
+      "url": "https://www.creators.com/special-sections/christmas-2026/423561",
+      "title": "Today's Christmas Food Trends",
+      "pageAge": "92 days ago"
+    },
+    {
+      "url": "https://tastewise.io/blog/christmas-food-trends-for-foodservice",
+      "title": "Christmas Food Trends 2026: Foodservice And Shelf Data",
+      "pageAge": "21 days ago"
+    },
+    {
+      "url": "https://www.viva100.com/article/20261123500714",
+      "title": "빕스, 겨울 신메뉴로 연말 외식 수요 공략… 그릴다이닝 매장 확대 - 브릿지경제",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5088156",
+      "title": "빕스, 겨울 신메뉴 출시…그릴다이닝 매장 8곳으로 확대 < 식품외식 < 생활유통 < 기사본문 - 신아일보",
+      "pageAge": "17 days ago"
+    },
+    {
+      "url": "https://www.newscj.com/news/articleView.html?idxno=3448651",
+      "title": "[요즘신상] 설향 딸기 디저트에 연말 케이크까지… 카페·외식업계, 이색 겨울 메뉴 출시 < 유통 < 경제 < 기사본문 - 여론조사에 강한 신문- 천지일보",
+      "pageAge": "30 days ago"
+    },
+    {
+      "url": "https://www.koreapost.co.kr/news/articleView.html?idxno=90249",
+      "title": "[신제품 출시] 식품·외식업계, 겨울 신제품 출시 잇따라…딸기 디저트부터 건강식까지 < 산업 < 기사본문 - 코리아포스트 한글판",
+      "pageAge": "25 days ago"
+    },
+    {
+      "url": "https://www.asiatime.co.kr/article/20261210500076",
+      "title": "외식업계, 연말 특수 잡는다…'시즌 한정·패키지' 선봬",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.asiatime.co.kr/article/20261204500084",
+      "title": "“크리스마스 분위기 즐기자”…외식업계, 연말 모임 수요 공략",
+      "pageAge": null
+    },
+    {
+      "url": "https://news.jkn.co.kr/post/1145828",
+      "title": "식품·외식업계 겨울 한정판 출시…주류·치킨 신메뉴 : 기업·산업 : 재경일보",
+      "pageAge": "11 days ago"
+    },
+    {
+      "url": "https://news.jkn.co.kr/post/1111588",
+      "title": "식품·외식업계 겨울 한정 신제품 출시…연말 마케팅 본격화 : 기업·산업 : 재경일보",
+      "pageAge": "25 days ago"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Oricon_number-one_singles_of_2026",
+      "title": "List of Oricon number-one singles of 2026",
+      "pageAge": null
+    }
+  ],
+  "candidates": [
+    {
+      "food": {
+        "name": "제육덮밥",
+        "reason": "편의점들이 고물가 속 직장인 점심을 겨냥해 한돈제육덮밥을 신제품으로 내놨고, 제육불고기·불백 도시락 신상품도 잇따라 올라와 있다.",
+        "keywords": [
+          "돼지고기",
+          "고추장",
+          "불고기양념",
+          "양파",
+          "밥"
+        ],
+        "feature": "덮밥 형태의 제육 메뉴",
+        "sources": [
+          {
+            "url": "https://m.news.nate.com/view/20261202n10271",
+            "title": "'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부 : 네이트 뉴스"
+          },
+          {
+            "url": "https://www.plus-read.com/new",
+            "title": "편의점 신상 총정리 (2026년 12월) — CU·GS25·세븐일레븐"
+          }
+        ]
+      },
+      "refs": [
+        "제육김치덮밥/달걀후라이",
+        "낙지덮밥",
+        "낙지야채덮밥",
+        "오징어김치덮밥",
+        "오징어덮밥"
+      ],
+      "candidate": {
+        "dishName": "제육덮밥",
+        "foodName": "제육덮밥",
+        "baseRecipe": "낙지야채덮밥",
+        "cookType": "밥",
+        "reason": "편의점들이 고물가 속 직장인 점심을 겨냥해 한돈제육덮밥을 신제품으로 내놨고, 제육불고기·불백 도시락 신상품도 잇따라 올라와 있다.",
+        "feature": "덮밥 형태의 제육 메뉴",
+        "featureItems": [
+          "돼지고기,등심(불고기용)"
+        ],
+        "sources": [
+          {
+            "url": "https://m.news.nate.com/view/20261202n10271",
+            "title": "'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부 : 네이트 뉴스"
+          },
+          {
+            "url": "https://www.plus-read.com/new",
+            "title": "편의점 신상 총정리 (2026년 12월) — CU·GS25·세븐일레븐"
+          }
+        ],
+        "regular": [
+          {
+            "name": "쌀,일반미",
+            "grams": 110
+          },
+          {
+            "name": "돼지고기,등심(불고기용)",
+            "grams": 50
+          },
+          {
+            "name": "피양파",
+            "grams": 30
+          },
+          {
+            "name": "양배추",
+            "grams": 30
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 20
+          },
+          {
+            "name": "대파",
+            "grams": 5
+          },
+          {
+            "name": "깐마늘(소)",
+            "grams": 2
+          },
+          {
+            "name": "풋고추,재래종",
+            "grams": 5
+          },
+          {
+            "name": "백설탕",
+            "grams": 2
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 5
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 2
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 8
+          },
+          {
+            "name": "실속고추장,삼원",
+            "grams": 13
+          }
+        ],
+        "lowSugar": [
+          {
+            "name": "쌀,일반미",
+            "grams": 110
+          },
+          {
+            "name": "돼지고기,등심(불고기용)",
+            "grams": 50
+          },
+          {
+            "name": "피양파",
+            "grams": 30
+          },
+          {
+            "name": "양배추",
+            "grams": 30
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 20
+          },
+          {
+            "name": "대파",
+            "grams": 5
+          },
+          {
+            "name": "깐마늘(소)",
+            "grams": 2
+          },
+          {
+            "name": "풋고추,재래종",
+            "grams": 5
+          },
+          {
+            "name": "백설 알룰로스 700g (액상)",
+            "grams": 2
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 5
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 2
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 8
+          },
+          {
+            "name": "해찬들 저당 고추장 500g",
+            "grams": 13
+          }
+        ],
+        "stepTargets": [
+          {
+            "regular": [
+              "쌀,일반미"
+            ],
+            "lowSugar": [
+              "쌀,일반미"
+            ],
+            "uses": [],
+            "action": "씻어 30분 이상 불린 뒤 물을 빼고 밥물을 따로 재어 밥을 짓는다",
+            "tool": "취반기",
+            "heat": "해당 없음",
+            "makes": "지은 밥"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [],
+            "action": "따로 씻고 칼과 도마도 따로 쓰며 익힌 음식이 익히지 않은 재료와 닿지 않게 한다",
+            "tool": "칼·도마",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [
+              "깐당근,씻은당근",
+              "피양파",
+              "양배추",
+              "풋고추,재래종",
+              "대파"
+            ],
+            "lowSugar": [
+              "깐당근,씻은당근",
+              "피양파",
+              "양배추",
+              "풋고추,재래종",
+              "대파"
+            ],
+            "uses": [],
+            "action": "썬다",
+            "tool": "칼·도마",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [
+              "백설탕",
+              "왜간장,진간장,삼원",
+              "향이진한참기름, 동원",
+              "실속고추장,삼원",
+              "깐마늘(소)"
+            ],
+            "lowSugar": [
+              "백설 알룰로스 700g (액상)",
+              "왜간장,진간장,삼원",
+              "향이진한참기름, 동원",
+              "해찬들 저당 고추장 500g",
+              "깐마늘(소)"
+            ],
+            "uses": [],
+            "action": "섞는다",
+            "tool": "대형 볼",
+            "heat": "해당 없음",
+            "makes": "양념장"
+          },
+          {
+            "regular": [
+              "돼지고기,등심(불고기용)"
+            ],
+            "lowSugar": [
+              "돼지고기,등심(불고기용)"
+            ],
+            "uses": [
+              "양념장"
+            ],
+            "action": "밑간한다",
+            "tool": "대형 볼",
+            "heat": "해당 없음",
+            "makes": "밑간한 고기"
+          },
+          {
+            "regular": [
+              "식용유, 대두유, 동원"
+            ],
+            "lowSugar": [
+              "식용유, 대두유, 동원"
+            ],
+            "uses": [
+              "밑간한 고기"
+            ],
+            "action": "볶는다",
+            "tool": "대형 팬",
+            "heat": "센 불",
+            "makes": "익힌 고기"
+          },
+          {
+            "regular": [
+              "돼지고기,등심(불고기용)"
+            ],
+            "lowSugar": [
+              "돼지고기,등심(불고기용)"
+            ],
+            "uses": [
+              "익힌 고기"
+            ],
+            "action": "가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다",
+            "tool": "없음",
+            "heat": "해당 없음",
+            "makes": "익힌 고기"
+          },
+          {
+            "regular": [
+              "깐당근,씻은당근",
+              "피양파",
+              "식용유, 대두유, 동원"
+            ],
+            "lowSugar": [
+              "깐당근,씻은당근",
+              "피양파",
+              "식용유, 대두유, 동원"
+            ],
+            "uses": [],
+            "action": "먼저 나누어 볶는다",
+            "tool": "대형 팬",
+            "heat": "중불",
+            "makes": "볶은 채소"
+          },
+          {
+            "regular": [
+              "양배추",
+              "풋고추,재래종",
+              "대파"
+            ],
+            "lowSugar": [
+              "양배추",
+              "풋고추,재래종",
+              "대파"
+            ],
+            "uses": [
+              "볶은 채소",
+              "익힌 고기"
+            ],
+            "action": "나중에 나누어 볶는다",
+            "tool": "대형 팬",
+            "heat": "센 불",
+            "makes": "볶은 고기와 채소"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "지은 밥",
+              "볶은 고기와 채소"
+            ],
+            "action": "얹는다",
+            "tool": "배식 용기",
+            "heat": "해당 없음",
+            "makes": "완성한 음식"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "완성한 음식"
+            ],
+            "action": "60°C 이상으로 보온한다",
+            "tool": "보온고",
+            "heat": "해당 없음",
+            "makes": "완성한 음식"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "완성한 음식"
+            ],
+            "action": "배식한다",
+            "tool": "배식 용기",
+            "heat": "해당 없음",
+            "makes": "없음"
+          }
+        ],
+        "stepAmounts": [
+          {
+            "regular": [
+              {
+                "name": "쌀,일반미",
+                "grams": 110
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "쌀,일반미",
+                "grams": 110
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "깐당근,씻은당근",
+                "grams": 20
+              },
+              {
+                "name": "피양파",
+                "grams": 30
+              },
+              {
+                "name": "양배추",
+                "grams": 30
+              },
+              {
+                "name": "풋고추,재래종",
+                "grams": 5
+              },
+              {
+                "name": "대파",
+                "grams": 5
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "깐당근,씻은당근",
+                "grams": 20
+              },
+              {
+                "name": "피양파",
+                "grams": 30
+              },
+              {
+                "name": "양배추",
+                "grams": 30
+              },
+              {
+                "name": "풋고추,재래종",
+                "grams": 5
+              },
+              {
+                "name": "대파",
+                "grams": 5
+              }
+            ]
+          },
+          {
+            "regular": [
+              {
+                "name": "백설탕",
+                "grams": 2
+              },
+              {
+                "name": "왜간장,진간장,삼원",
+                "grams": 5
+              },
+              {
+                "name": "향이진한참기름, 동원",
+                "grams": 2
+              },
+              {
+                "name": "실속고추장,삼원",
+                "grams": 13
+              },
+              {
+                "name": "깐마늘(소)",
+                "grams": 2
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "백설 알룰로스 700g (액상)",
+                "grams": 2
+              },
+              {
+                "name": "왜간장,진간장,삼원",
+                "grams": 5
+              },
+              {
+                "name": "향이진한참기름, 동원",
+                "grams": 2
+              },
+              {
+                "name": "해찬들 저당 고추장 500g",
+                "grams": 13
+              },
+              {
+                "name": "깐마늘(소)",
+                "grams": 2
+              }
+            ]
+          },
+          {
+            "regular": [
+              {
+                "name": "돼지고기,등심(불고기용)",
+                "grams": 50
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "돼지고기,등심(불고기용)",
+                "grams": 50
+              }
+            ]
+          },
+          {
+            "regular": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 5
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 5
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 3
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 3
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          }
+        ],
+        "steps": [
+          "[1인 계량 · 일반 쌀,일반미 110g / 저당 쌀,일반미 110g] (취반기) 쌀,일반미 — 씻어 30분 이상 불린 뒤 물을 빼고 밥물을 따로 재어 밥을 짓는다. → 지은 밥",
+          "(칼·도마) 따로 씻고 칼과 도마도 따로 쓰며 익힌 음식이 익히지 않은 재료와 닿지 않게 한다.",
+          "[1인 계량 · 일반 깐당근,씻은당근 20g, 피양파 30g, 양배추 30g, 풋고추,재래종 5g, 대파 5g / 저당 깐당근,씻은당근 20g, 피양파 30g, 양배추 30g, 풋고추,재래종 5g, 대파 5g] (칼·도마) 깐당근,씻은당근, 피양파, 양배추, 풋고추,재래종, 대파 — 썬다.",
+          "[1인 계량 · 일반 백설탕 2g, 왜간장,진간장,삼원 5g, 향이진한참기름, 동원 2g, 실속고추장,삼원 13g, 깐마늘(소) 2g / 저당 백설 알룰로스 700g (액상) 2g, 왜간장,진간장,삼원 5g, 향이진한참기름, 동원 2g, 해찬들 저당 고추장 500g 13g, 깐마늘(소) 2g] (대형 볼) 일반 백설탕, 왜간장,진간장,삼원, 향이진한참기름, 동원, 실속고추장,삼원, 깐마늘(소) / 저당 백설 알룰로스 700g (액상), 왜간장,진간장,삼원, 향이진한참기름, 동원, 해찬들 저당 고추장 500g, 깐마늘(소) — 섞는다. → 양념장",
+          "[1인 계량 · 일반 돼지고기,등심(불고기용) 50g / 저당 돼지고기,등심(불고기용) 50g] (대형 볼) 양념장, 돼지고기,등심(불고기용) — 밑간한다. → 밑간한 고기",
+          "[1인 계량 · 일반 식용유, 대두유, 동원 5g / 저당 식용유, 대두유, 동원 5g] (대형 팬 · 센 불) 밑간한 고기, 식용유, 대두유, 동원 — 볶는다. → 익힌 고기",
+          "익힌 고기, 돼지고기,등심(불고기용) — 가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다. → 익힌 고기",
+          "[1인 계량 · 일반 식용유, 대두유, 동원 3g / 저당 식용유, 대두유, 동원 3g] (대형 팬 · 중불) 깐당근,씻은당근, 피양파, 식용유, 대두유, 동원 — 먼저 나누어 볶는다. → 볶은 채소",
+          "(대형 팬 · 센 불) 볶은 채소, 익힌 고기, 양배추, 풋고추,재래종, 대파 — 나중에 나누어 볶는다. → 볶은 고기와 채소",
+          "(배식 용기) 지은 밥, 볶은 고기와 채소 — 얹는다. → 완성한 음식",
+          "(보온고) 완성한 음식 — 60°C 이상으로 보온한다. → 완성한 음식",
+          "(배식 용기) 완성한 음식 — 배식한다."
+        ],
+        "equipment": [
+          "취반기",
+          "대형 볼",
+          "대형 팬",
+          "칼·도마",
+          "온도계",
+          "보온고",
+          "배식 용기"
+        ],
+        "note": "알레르기 표시를 확인한다. 배식 전에 보온·보냉 상태를 확인한다."
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "sources",
+            "label": "출처 2곳 이상 (최근 3개월)",
+            "status": "확인 필요",
+            "detail": "사이트 2곳(nate.com, plus-read.com) · 게시일 확인된 곳 1곳 · 나머지는 검색 결과에 게시일이 없어 사람이 확인해야 함"
+          },
+          {
+            "id": "trend",
+            "label": "출처 제목에 음식 이름이 있음 (표시만)",
+            "status": "확인 필요",
+            "detail": "제목에 음식 낱말(제육덮밥)이 있는 출처 0곳 / 인정된 출처 2곳 · 이 음식을 다룬 글인지 사람이 확인해야 함"
+          },
+          {
+            "id": "catalog",
+            "label": "재료가 목록 안",
+            "status": "통과",
+            "detail": "일반 13가지 · 저당 13가지"
+          },
+          {
+            "id": "grams",
+            "label": "1인 재료량이 급식 범위 안",
+            "status": "통과",
+            "detail": "한 접시 일반 282 g · 저당 282 g"
+          },
+          {
+            "id": "cj",
+            "label": "당 양념을 CJ 저당 제품으로 교체",
+            "status": "통과",
+            "detail": "쓴 제품: 백설 알룰로스 700g (액상), 해찬들 저당 고추장 500g"
+          },
+          {
+            "id": "seasoning",
+            "label": "일반 레시피의 당 양념이 급식에서 쓰는 양 안",
+            "status": "통과",
+            "detail": "백설탕 2 g ≤ 3 g · 비슷한 급식 레시피 최대(오징어김치덮밥) / 실속고추장,삼원 13 g ≤ 15 g · 비슷한 급식 레시피 최대(낙지덮밥)"
+          },
+          {
+            "id": "base",
+            "label": "급식 레시피 1건을 바탕으로 씀",
+            "status": "통과",
+            "detail": "바탕: 낙지야채덮밥(밥) · 고른 조리 유형: 밥 · 일반 레시피 재료 13가지 중 12가지가 바탕 레시피에 있음(92%) · 조리 가능 여부는 승인 때 사람이 확인"
+          },
+          {
+            "id": "copy",
+            "label": "바탕 급식 레시피와 다른 점이 있음",
+            "status": "통과",
+            "detail": "새로 넣었거나 양이 다른 재료: 돼지고기,등심(불고기용)"
+          },
+          {
+            "id": "feature",
+            "label": "유행 특징이 재료에 들어감",
+            "status": "통과",
+            "detail": "특징: 덮밥 형태의 제육 메뉴 · 두 판 모두에 있는 재료: 돼지고기,등심(불고기용)"
+          },
+          {
+            "id": "same",
+            "label": "당 양념 외 재료는 두 레시피가 같음",
+            "status": "통과",
+            "detail": "같음"
+          },
+          {
+            "id": "sugar",
+            "label": "일반 레시피(AI 작성) 대비 당류 25% 이상 감소",
+            "status": "통과",
+            "detail": "1인분 당류 9.1 g → 4.6 g (50.2% 감소) · 줄어든 양: 백설탕 → 백설 알룰로스 700g (액상) 2 g, 실속고추장,삼원 → 해찬들 저당 고추장 500g 2.6 g"
+          },
+          {
+            "id": "step-amounts",
+            "label": "단계별 재료와 계량 합계",
+            "status": "통과",
+            "detail": "두 판 모두 재료표와 일치"
+          },
+          {
+            "id": "core-temp",
+            "label": "고기·달걀·조개류 중심온도 확인 단계",
+            "status": "통과",
+            "detail": "필요한 확인 단계가 있거나 해당 재료가 없음"
+          },
+          {
+            "id": "oil",
+            "label": "볶고 튀기고 부칠 기름이 재료표에 있음",
+            "status": "통과",
+            "detail": "있거나 필요 없음"
+          },
+          {
+            "id": "served",
+            "label": "모든 재료가 배식하는 음식까지 이어짐",
+            "status": "통과",
+            "detail": "이어짐"
+          },
+          {
+            "id": "wording",
+            "label": "혈당·건강 효과 문구 없음",
+            "status": "통과",
+            "detail": "없음"
+          },
+          {
+            "id": "sodium",
+            "label": "나트륨 (표시만)",
+            "status": "확인 필요",
+            "detail": "1인분 572 mg → 686 mg (늘어남)"
+          },
+          {
+            "id": "price",
+            "label": "재료 단가 (표시만)",
+            "status": "판정 불가",
+            "detail": "일반 660원 · 저당 판정 불가 (가격 없는 재료: 백설 알룰로스 700g (액상), 해찬들 저당 고추장 500g · 나머지 합 618원 · CJ 제품을 소매가로 치면 약 1054원, 급식 납품 단가 아님)"
+          }
+        ],
+        "pass": true,
+        "regular": {
+          "grams": 282,
+          "kcal": 688.095,
+          "sodiumMg": 572.0699999999999,
+          "sugarG": 9.1411,
+          "priceWon": 660.1674000000002,
+          "pricePartialWon": 660.1674000000002,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": []
+        },
+        "lowSugar": {
+          "grams": 282,
+          "kcal": 669.9540000000001,
+          "sodiumMg": 686.06,
+          "sugarG": 4.5531,
+          "priceWon": null,
+          "pricePartialWon": 618.4374,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": [
+            "백설 알룰로스 700g (액상)",
+            "해찬들 저당 고추장 500g"
+          ]
+        },
+        "sugarCutPct": 50.2,
+        "swaps": [
+          {
+            "from": "백설탕",
+            "to": "백설 알룰로스 700g (액상)"
+          },
+          {
+            "from": "실속고추장,삼원",
+            "to": "해찬들 저당 고추장 500g"
+          }
+        ],
+        "cutBy": [
+          {
+            "from": "백설탕",
+            "to": "백설 알룰로스 700g (액상)",
+            "cutG": 2
+          },
+          {
+            "from": "실속고추장,삼원",
+            "to": "해찬들 저당 고추장 500g",
+            "cutG": 2.6
+          }
+        ],
+        "needsReview": 3
+      }
+    },
+    {
+      "food": {
+        "name": "함박스테이크 도시락",
+        "reason": "GS25가 도시락 출시 후 2주간 함박스테이크를 추가로 주는 행사를 열었고, CU도 12월 신상 도시락과 파스타에 함박 메뉴를 내놨다.",
+        "keywords": [
+          "다진 고기",
+          "양파",
+          "케첩",
+          "데미글라스소스",
+          "밥"
+        ],
+        "feature": "도시락에 함박스테이크를 얹거나 토마토파스타에 함박을 곁들인 모양",
+        "sources": [
+          {
+            "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950050.html",
+            "title": "외식 대신 집에서 … 편의점업계, 연말 홈파티 수요 잡는다"
+          },
+          {
+            "url": "https://www.plus-read.com/cu/new/c/dosirak",
+            "title": "CU 신상 도시락 (2026년 12월)"
+          }
+        ]
+      },
+      "refs": [
+        "닭고기스테이크/야채",
+        "샤리아핀스테이크",
+        "한방스테이크",
+        "햄버거스테이크",
+        "쇠고기카레볶음밥"
+      ],
+      "candidate": {
+        "dishName": "함박스테이크 토마토파스타 도시락",
+        "foodName": "함박스테이크 도시락",
+        "baseRecipe": "햄버거스테이크",
+        "cookType": "튀김,구이",
+        "reason": "GS25가 도시락 출시 후 2주간 함박스테이크를 추가로 주는 행사를 열었고, CU도 12월 신상 도시락과 파스타에 함박 메뉴를 내놨다.",
+        "feature": "도시락에 함박스테이크를 얹거나 토마토파스타에 함박을 곁들인 모양",
+        "featureItems": [
+          "스파게티면",
+          "스파게티소스"
+        ],
+        "sources": [
+          {
+            "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950050.html",
+            "title": "외식 대신 집에서 … 편의점업계, 연말 홈파티 수요 잡는다"
+          },
+          {
+            "url": "https://www.plus-read.com/cu/new/c/dosirak",
+            "title": "CU 신상 도시락 (2026년 12월)"
+          }
+        ],
+        "regular": [
+          {
+            "name": "돼지민찌,돈민찌",
+            "grams": 40
+          },
+          {
+            "name": "수입쇠고기민찌",
+            "grams": 40
+          },
+          {
+            "name": "빵가루 마른것, 동원",
+            "grams": 20
+          },
+          {
+            "name": "계란,대란,달걀",
+            "grams": 10
+          },
+          {
+            "name": "재렴,가는소금",
+            "grams": 2
+          },
+          {
+            "name": "피양파",
+            "grams": 30
+          },
+          {
+            "name": "깐마늘(소)",
+            "grams": 2
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 20
+          },
+          {
+            "name": "청피망",
+            "grams": 10
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 15
+          },
+          {
+            "name": "토마토케첩,오뚜기(식당용)",
+            "grams": 12
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 5
+          },
+          {
+            "name": "백설탕,삼양",
+            "grams": 3
+          },
+          {
+            "name": "버터",
+            "grams": 5
+          },
+          {
+            "name": "스파게티면",
+            "grams": 50
+          },
+          {
+            "name": "스파게티소스",
+            "grams": 40
+          }
+        ],
+        "lowSugar": [
+          {
+            "name": "돼지민찌,돈민찌",
+            "grams": 40
+          },
+          {
+            "name": "수입쇠고기민찌",
+            "grams": 40
+          },
+          {
+            "name": "빵가루 마른것, 동원",
+            "grams": 20
+          },
+          {
+            "name": "계란,대란,달걀",
+            "grams": 10
+          },
+          {
+            "name": "재렴,가는소금",
+            "grams": 2
+          },
+          {
+            "name": "피양파",
+            "grams": 30
+          },
+          {
+            "name": "깐마늘(소)",
+            "grams": 2
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 20
+          },
+          {
+            "name": "청피망",
+            "grams": 10
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 15
+          },
+          {
+            "name": "토마토케첩,오뚜기(식당용)",
+            "grams": 12
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 5
+          },
+          {
+            "name": "백설 알룰로스 700g (액상)",
+            "grams": 3
+          },
+          {
+            "name": "버터",
+            "grams": 5
+          },
+          {
+            "name": "스파게티면",
+            "grams": 50
+          },
+          {
+            "name": "스파게티소스",
+            "grams": 40
+          }
+        ],
+        "stepTargets": [
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [],
+            "action": "따로 씻고 칼과 도마도 따로 쓰며 익힌 음식이 익히지 않은 재료와 닿지 않게 한다",
+            "tool": "칼·도마",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [
+              "피양파",
+              "깐당근,씻은당근",
+              "청피망",
+              "깐마늘(소)"
+            ],
+            "lowSugar": [
+              "피양파",
+              "깐당근,씻은당근",
+              "청피망",
+              "깐마늘(소)"
+            ],
+            "uses": [],
+            "action": "씻는다",
+            "tool": "칼·도마",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [
+              "피양파",
+              "깐마늘(소)"
+            ],
+            "lowSugar": [
+              "피양파",
+              "깐마늘(소)"
+            ],
+            "uses": [],
+            "action": "다진다",
+            "tool": "칼·도마",
+            "heat": "해당 없음",
+            "makes": "속재료"
+          },
+          {
+            "regular": [
+              "깐당근,씻은당근",
+              "청피망"
+            ],
+            "lowSugar": [
+              "깐당근,씻은당근",
+              "청피망"
+            ],
+            "uses": [],
+            "action": "썬다",
+            "tool": "칼·도마",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [
+              "돼지민찌,돈민찌",
+              "수입쇠고기민찌",
+              "빵가루 마른것, 동원",
+              "계란,대란,달걀",
+              "재렴,가는소금"
+            ],
+            "lowSugar": [
+              "돼지민찌,돈민찌",
+              "수입쇠고기민찌",
+              "빵가루 마른것, 동원",
+              "계란,대란,달걀",
+              "재렴,가는소금"
+            ],
+            "uses": [
+              "속재료"
+            ],
+            "action": "섞는다",
+            "tool": "대형 볼",
+            "heat": "해당 없음",
+            "makes": "반죽"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "반죽"
+            ],
+            "action": "모양을 빚는다",
+            "tool": "대형 볼",
+            "heat": "해당 없음",
+            "makes": "밑간한 고기"
+          },
+          {
+            "regular": [
+              "식용유, 대두유, 동원"
+            ],
+            "lowSugar": [
+              "식용유, 대두유, 동원"
+            ],
+            "uses": [
+              "밑간한 고기"
+            ],
+            "action": "굽는다",
+            "tool": "철판",
+            "heat": "중불",
+            "makes": "익힌 고기"
+          },
+          {
+            "regular": [
+              "돼지민찌,돈민찌",
+              "수입쇠고기민찌",
+              "계란,대란,달걀"
+            ],
+            "lowSugar": [
+              "돼지민찌,돈민찌",
+              "수입쇠고기민찌",
+              "계란,대란,달걀"
+            ],
+            "uses": [
+              "익힌 고기"
+            ],
+            "action": "가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다",
+            "tool": "없음",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [
+              "깐당근,씻은당근",
+              "식용유, 대두유, 동원"
+            ],
+            "lowSugar": [
+              "깐당근,씻은당근",
+              "식용유, 대두유, 동원"
+            ],
+            "uses": [],
+            "action": "먼저 나누어 볶는다",
+            "tool": "대형 팬",
+            "heat": "중불",
+            "makes": "볶은 채소"
+          },
+          {
+            "regular": [
+              "청피망"
+            ],
+            "lowSugar": [
+              "청피망"
+            ],
+            "uses": [
+              "볶은 채소"
+            ],
+            "action": "나중에 나누어 볶는다",
+            "tool": "대형 팬",
+            "heat": "중불",
+            "makes": "볶은 채소"
+          },
+          {
+            "regular": [
+              "스파게티면"
+            ],
+            "lowSugar": [
+              "스파게티면"
+            ],
+            "uses": [],
+            "action": "끓는 넉넉한 물에 나눠 넣고 저으며 삶되 10분을 넘기지 않고 조금 일찍 익힘을 확인한다",
+            "tool": "대형 솥",
+            "heat": "센 불",
+            "makes": "삶은 면"
+          },
+          {
+            "regular": [
+              "스파게티소스"
+            ],
+            "lowSugar": [
+              "스파게티소스"
+            ],
+            "uses": [
+              "삶은 면"
+            ],
+            "action": "섞는다",
+            "tool": "대형 팬",
+            "heat": "약불",
+            "makes": "삶은 면"
+          },
+          {
+            "regular": [
+              "토마토케첩,오뚜기(식당용)",
+              "왜간장,진간장,삼원",
+              "백설탕,삼양",
+              "버터"
+            ],
+            "lowSugar": [
+              "토마토케첩,오뚜기(식당용)",
+              "왜간장,진간장,삼원",
+              "백설 알룰로스 700g (액상)",
+              "버터"
+            ],
+            "uses": [],
+            "action": "끓인다",
+            "tool": "대형 솥",
+            "heat": "약불",
+            "makes": "양념장"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "익힌 고기",
+              "볶은 채소",
+              "삶은 면"
+            ],
+            "action": "따로 담는다",
+            "tool": "배식 용기",
+            "heat": "해당 없음",
+            "makes": "완성한 음식"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "완성한 음식"
+            ],
+            "action": "60°C 이상으로 보온한다",
+            "tool": "보온고",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [],
+            "action": "온도를 관리하지 않으면 조리 뒤 2시간 안에 배식을 마친다",
+            "tool": "없음",
+            "heat": "해당 없음",
+            "makes": "없음"
+          },
+          {
+            "regular": [],
+            "lowSugar": [],
+            "uses": [
+              "완성한 음식",
+              "양념장"
+            ],
+            "action": "배식한다",
+            "tool": "배식 용기",
+            "heat": "해당 없음",
+            "makes": "없음"
+          }
+        ],
+        "stepAmounts": [
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "피양파",
+                "grams": 30
+              },
+              {
+                "name": "깐당근,씻은당근",
+                "grams": 20
+              },
+              {
+                "name": "청피망",
+                "grams": 10
+              },
+              {
+                "name": "깐마늘(소)",
+                "grams": 2
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "피양파",
+                "grams": 30
+              },
+              {
+                "name": "깐당근,씻은당근",
+                "grams": 20
+              },
+              {
+                "name": "청피망",
+                "grams": 10
+              },
+              {
+                "name": "깐마늘(소)",
+                "grams": 2
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "돼지민찌,돈민찌",
+                "grams": 40
+              },
+              {
+                "name": "수입쇠고기민찌",
+                "grams": 40
+              },
+              {
+                "name": "빵가루 마른것, 동원",
+                "grams": 20
+              },
+              {
+                "name": "계란,대란,달걀",
+                "grams": 10
+              },
+              {
+                "name": "재렴,가는소금",
+                "grams": 2
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "돼지민찌,돈민찌",
+                "grams": 40
+              },
+              {
+                "name": "수입쇠고기민찌",
+                "grams": 40
+              },
+              {
+                "name": "빵가루 마른것, 동원",
+                "grams": 20
+              },
+              {
+                "name": "계란,대란,달걀",
+                "grams": 10
+              },
+              {
+                "name": "재렴,가는소금",
+                "grams": 2
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 10
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 10
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 5
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "식용유, 대두유, 동원",
+                "grams": 5
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [
+              {
+                "name": "스파게티면",
+                "grams": 50
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "스파게티면",
+                "grams": 50
+              }
+            ]
+          },
+          {
+            "regular": [
+              {
+                "name": "스파게티소스",
+                "grams": 40
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "스파게티소스",
+                "grams": 40
+              }
+            ]
+          },
+          {
+            "regular": [
+              {
+                "name": "토마토케첩,오뚜기(식당용)",
+                "grams": 12
+              },
+              {
+                "name": "왜간장,진간장,삼원",
+                "grams": 5
+              },
+              {
+                "name": "백설탕,삼양",
+                "grams": 3
+              },
+              {
+                "name": "버터",
+                "grams": 5
+              }
+            ],
+            "lowSugar": [
+              {
+                "name": "토마토케첩,오뚜기(식당용)",
+                "grams": 12
+              },
+              {
+                "name": "왜간장,진간장,삼원",
+                "grams": 5
+              },
+              {
+                "name": "백설 알룰로스 700g (액상)",
+                "grams": 3
+              },
+              {
+                "name": "버터",
+                "grams": 5
+              }
+            ]
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          },
+          {
+            "regular": [],
+            "lowSugar": []
+          }
+        ],
+        "steps": [
+          "(칼·도마) 따로 씻고 칼과 도마도 따로 쓰며 익힌 음식이 익히지 않은 재료와 닿지 않게 한다.",
+          "[1인 계량 · 일반 피양파 30g, 깐당근,씻은당근 20g, 청피망 10g, 깐마늘(소) 2g / 저당 피양파 30g, 깐당근,씻은당근 20g, 청피망 10g, 깐마늘(소) 2g] (칼·도마) 피양파, 깐당근,씻은당근, 청피망, 깐마늘(소) — 씻는다.",
+          "(칼·도마) 피양파, 깐마늘(소) — 다진다. → 속재료",
+          "(칼·도마) 깐당근,씻은당근, 청피망 — 썬다.",
+          "[1인 계량 · 일반 돼지민찌,돈민찌 40g, 수입쇠고기민찌 40g, 빵가루 마른것, 동원 20g, 계란,대란,달걀 10g, 재렴,가는소금 2g / 저당 돼지민찌,돈민찌 40g, 수입쇠고기민찌 40g, 빵가루 마른것, 동원 20g, 계란,대란,달걀 10g, 재렴,가는소금 2g] (대형 볼) 속재료, 돼지민찌,돈민찌, 수입쇠고기민찌, 빵가루 마른것, 동원, 계란,대란,달걀, 재렴,가는소금 — 섞는다. → 반죽",
+          "(대형 볼) 반죽 — 모양을 빚는다. → 밑간한 고기",
+          "[1인 계량 · 일반 식용유, 대두유, 동원 10g / 저당 식용유, 대두유, 동원 10g] (철판 · 중불) 밑간한 고기, 식용유, 대두유, 동원 — 굽는다. → 익힌 고기",
+          "익힌 고기, 돼지민찌,돈민찌, 수입쇠고기민찌, 계란,대란,달걀 — 가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다.",
+          "[1인 계량 · 일반 식용유, 대두유, 동원 5g / 저당 식용유, 대두유, 동원 5g] (대형 팬 · 중불) 깐당근,씻은당근, 식용유, 대두유, 동원 — 먼저 나누어 볶는다. → 볶은 채소",
+          "(대형 팬 · 중불) 볶은 채소, 청피망 — 나중에 나누어 볶는다. → 볶은 채소",
+          "[1인 계량 · 일반 스파게티면 50g / 저당 스파게티면 50g] (대형 솥 · 센 불) 스파게티면 — 끓는 넉넉한 물에 나눠 넣고 저으며 삶되 10분을 넘기지 않고 조금 일찍 익힘을 확인한다. → 삶은 면",
+          "[1인 계량 · 일반 스파게티소스 40g / 저당 스파게티소스 40g] (대형 팬 · 약불) 삶은 면, 스파게티소스 — 섞는다. → 삶은 면",
+          "[1인 계량 · 일반 토마토케첩,오뚜기(식당용) 12g, 왜간장,진간장,삼원 5g, 백설탕,삼양 3g, 버터 5g / 저당 토마토케첩,오뚜기(식당용) 12g, 왜간장,진간장,삼원 5g, 백설 알룰로스 700g (액상) 3g, 버터 5g] (대형 솥 · 약불) 일반 토마토케첩,오뚜기(식당용), 왜간장,진간장,삼원, 백설탕,삼양, 버터 / 저당 토마토케첩,오뚜기(식당용), 왜간장,진간장,삼원, 백설 알룰로스 700g (액상), 버터 — 끓인다. → 양념장",
+          "(배식 용기) 익힌 고기, 볶은 채소, 삶은 면 — 따로 담는다. → 완성한 음식",
+          "(보온고) 완성한 음식 — 60°C 이상으로 보온한다.",
+          "온도를 관리하지 않으면 조리 뒤 2시간 안에 배식을 마친다.",
+          "(배식 용기) 완성한 음식, 양념장 — 배식한다."
+        ],
+        "equipment": [
+          "칼·도마",
+          "대형 볼",
+          "철판",
+          "대형 팬",
+          "대형 솥",
+          "온도계",
+          "보온고",
+          "배식 용기"
+        ],
+        "note": "알레르기 표시를 확인한다. 배식 전에 보온·보냉 상태를 확인한다."
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "sources",
+            "label": "출처 2곳 이상 (최근 3개월)",
+            "status": "확인 필요",
+            "detail": "사이트 2곳(newdaily.co.kr, plus-read.com) · 게시일 확인된 곳 1곳 · 나머지는 검색 결과에 게시일이 없어 사람이 확인해야 함"
+          },
+          {
+            "id": "trend",
+            "label": "출처 제목에 음식 이름이 있음 (표시만)",
+            "status": "확인 필요",
+            "detail": "제목에 음식 낱말(함박스테이크, 도시락)이 있는 출처 1곳 / 인정된 출처 2곳 · 이 음식을 다룬 글인지 사람이 확인해야 함"
+          },
+          {
+            "id": "catalog",
+            "label": "재료가 목록 안",
+            "status": "통과",
+            "detail": "일반 16가지 · 저당 16가지"
+          },
+          {
+            "id": "grams",
+            "label": "1인 재료량이 급식 범위 안",
+            "status": "통과",
+            "detail": "한 접시 일반 304 g · 저당 304 g"
+          },
+          {
+            "id": "cj",
+            "label": "당 양념을 CJ 저당 제품으로 교체",
+            "status": "통과",
+            "detail": "쓴 제품: 백설 알룰로스 700g (액상)"
+          },
+          {
+            "id": "seasoning",
+            "label": "일반 레시피의 당 양념이 급식에서 쓰는 양 안",
+            "status": "통과",
+            "detail": "백설탕,삼양 3 g ≤ 20 g · 비슷한 5건에 없어 \"튀김,구이\" 유형 급식 레시피 76건 중 최대(양념치킨)"
+          },
+          {
+            "id": "base",
+            "label": "급식 레시피 1건을 바탕으로 씀",
+            "status": "통과",
+            "detail": "바탕: 햄버거스테이크(튀김,구이) · 고른 조리 유형: 튀김,구이 · 일반 레시피 재료 16가지 중 7가지가 바탕 레시피에 있음(44%) · 조리 가능 여부는 승인 때 사람이 확인"
+          },
+          {
+            "id": "copy",
+            "label": "바탕 급식 레시피와 다른 점이 있음",
+            "status": "통과",
+            "detail": "새로 넣었거나 양이 다른 재료: 빵가루 마른것, 동원, 계란,대란,달걀, 깐마늘(소), 깐당근,씻은당근, 청피망, 토마토케첩,오뚜기(식당용), 왜간장,진간장,삼원, 백설탕,삼양, 스파게티면, 스파게티소스"
+          },
+          {
+            "id": "feature",
+            "label": "유행 특징이 재료에 들어감",
+            "status": "통과",
+            "detail": "특징: 도시락에 함박스테이크를 얹거나 토마토파스타에 함박을 곁들인 모양 · 두 판 모두에 있는 재료: 스파게티면, 스파게티소스"
+          },
+          {
+            "id": "same",
+            "label": "당 양념 외 재료는 두 레시피가 같음",
+            "status": "통과",
+            "detail": "같음"
+          },
+          {
+            "id": "sugar",
+            "label": "일반 레시피(AI 작성) 대비 당류 25% 이상 감소",
+            "status": "불통과",
+            "detail": "1인분 당류 12.5 g → 9.5 g (23.8% 감소) · 줄어든 양: 백설탕,삼양 → 백설 알룰로스 700g (액상) 3 g"
+          },
+          {
+            "id": "step-amounts",
+            "label": "단계별 재료와 계량 합계",
+            "status": "통과",
+            "detail": "두 판 모두 재료표와 일치"
+          },
+          {
+            "id": "core-temp",
+            "label": "고기·달걀·조개류 중심온도 확인 단계",
+            "status": "통과",
+            "detail": "필요한 확인 단계가 있거나 해당 재료가 없음"
+          },
+          {
+            "id": "oil",
+            "label": "볶고 튀기고 부칠 기름이 재료표에 있음",
+            "status": "통과",
+            "detail": "있거나 필요 없음"
+          },
+          {
+            "id": "served",
+            "label": "모든 재료가 배식하는 음식까지 이어짐",
+            "status": "통과",
+            "detail": "이어짐"
+          },
+          {
+            "id": "wording",
+            "label": "혈당·건강 효과 문구 없음",
+            "status": "통과",
+            "detail": "없음"
+          },
+          {
+            "id": "sodium",
+            "label": "나트륨 (표시만)",
+            "status": "통과",
+            "detail": "1인분 1380 mg → 1380 mg"
+          },
+          {
+            "id": "price",
+            "label": "재료 단가 (표시만)",
+            "status": "판정 불가",
+            "detail": "일반 1006원 · 저당 판정 불가 (가격 없는 재료: 백설 알룰로스 700g (액상) · 나머지 합 1003원 · CJ 제품을 소매가로 치면 약 1038원, 급식 납품 단가 아님)"
+          }
+        ],
+        "pass": false,
+        "regular": {
+          "grams": 304,
+          "kcal": 672.74,
+          "sodiumMg": 1380.1700000000003,
+          "sugarG": 12.509799999999998,
+          "priceWon": 1005.6272000000001,
+          "pricePartialWon": 1005.6272000000001,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": []
+        },
+        "lowSugar": {
+          "grams": 304,
+          "kcal": 661.2260000000001,
+          "sodiumMg": 1380.1400000000003,
+          "sugarG": 9.5278,
+          "priceWon": null,
+          "pricePartialWon": 1002.6671000000001,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": [
+            "백설 알룰로스 700g (액상)"
+          ]
+        },
+        "sugarCutPct": 23.8,
+        "swaps": [
+          {
+            "from": "백설탕,삼양",
+            "to": "백설 알룰로스 700g (액상)"
+          }
+        ],
+        "cutBy": [
+          {
+            "from": "백설탕,삼양",
+            "to": "백설 알룰로스 700g (액상)",
+            "cutG": 3
+          }
+        ],
+        "needsReview": 2
+      },
+      "firstTry": {
+        "candidate": {
+          "dishName": "함박스테이크 토마토파스타 도시락",
+          "foodName": "함박스테이크 도시락",
+          "baseRecipe": "햄버거스테이크",
+          "cookType": "튀김,구이",
+          "reason": "GS25가 도시락 출시 후 2주간 함박스테이크를 추가로 주는 행사를 열었고, CU도 12월 신상 도시락과 파스타에 함박 메뉴를 내놨다.",
+          "feature": "도시락에 함박스테이크를 얹거나 토마토파스타에 함박을 곁들인 모양",
+          "featureItems": [
+            "스파게티면",
+            "스파게티소스"
+          ],
+          "sources": [
+            {
+              "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950050.html",
+              "title": "외식 대신 집에서 … 편의점업계, 연말 홈파티 수요 잡는다"
+            },
+            {
+              "url": "https://www.plus-read.com/cu/new/c/dosirak",
+              "title": "CU 신상 도시락 (2026년 12월)"
+            }
+          ],
+          "regular": [
+            {
+              "name": "돼지민찌,돈민찌",
+              "grams": 40
+            },
+            {
+              "name": "수입쇠고기민찌",
+              "grams": 40
+            },
+            {
+              "name": "빵가루 마른것, 동원",
+              "grams": 20
+            },
+            {
+              "name": "계란,대란,달걀",
+              "grams": 10
+            },
+            {
+              "name": "재렴,가는소금",
+              "grams": 2
+            },
+            {
+              "name": "피양파",
+              "grams": 30
+            },
+            {
+              "name": "깐마늘(소)",
+              "grams": 2
+            },
+            {
+              "name": "깐당근,씻은당근",
+              "grams": 20
+            },
+            {
+              "name": "청피망",
+              "grams": 10
+            },
+            {
+              "name": "식용유, 대두유, 동원",
+              "grams": 15
+            },
+            {
+              "name": "토마토케첩,오뚜기(식당용)",
+              "grams": 12
+            },
+            {
+              "name": "왜간장,진간장,삼원",
+              "grams": 5
+            },
+            {
+              "name": "백설탕,삼양",
+              "grams": 3
+            },
+            {
+              "name": "버터",
+              "grams": 5
+            },
+            {
+              "name": "스파게티면",
+              "grams": 50
+            },
+            {
+              "name": "스파게티소스",
+              "grams": 40
+            }
+          ],
+          "lowSugar": [
+            {
+              "name": "돼지민찌,돈민찌",
+              "grams": 40
+            },
+            {
+              "name": "수입쇠고기민찌",
+              "grams": 40
+            },
+            {
+              "name": "빵가루 마른것, 동원",
+              "grams": 20
+            },
+            {
+              "name": "계란,대란,달걀",
+              "grams": 10
+            },
+            {
+              "name": "재렴,가는소금",
+              "grams": 2
+            },
+            {
+              "name": "피양파",
+              "grams": 30
+            },
+            {
+              "name": "깐마늘(소)",
+              "grams": 2
+            },
+            {
+              "name": "깐당근,씻은당근",
+              "grams": 20
+            },
+            {
+              "name": "청피망",
+              "grams": 10
+            },
+            {
+              "name": "식용유, 대두유, 동원",
+              "grams": 15
+            },
+            {
+              "name": "토마토케첩,오뚜기(식당용)",
+              "grams": 12
+            },
+            {
+              "name": "왜간장,진간장,삼원",
+              "grams": 5
+            },
+            {
+              "name": "백설 알룰로스 700g (액상)",
+              "grams": 3
+            },
+            {
+              "name": "버터",
+              "grams": 5
+            },
+            {
+              "name": "스파게티면",
+              "grams": 50
+            },
+            {
+              "name": "스파게티소스",
+              "grams": 40
+            }
+          ],
+          "stepTargets": [
+            {
+              "regular": [],
+              "lowSugar": [],
+              "uses": [],
+              "action": "따로 씻고 칼과 도마도 따로 쓰며 익힌 음식이 익히지 않은 재료와 닿지 않게 한다",
+              "tool": "칼·도마",
+              "heat": "해당 없음",
+              "makes": "없음"
+            },
+            {
+              "regular": [
+                "피양파",
+                "깐당근,씻은당근",
+                "청피망",
+                "깐마늘(소)"
+              ],
+              "lowSugar": [
+                "피양파",
+                "깐당근,씻은당근",
+                "청피망",
+                "깐마늘(소)"
+              ],
+              "uses": [],
+              "action": "씻는다",
+              "tool": "칼·도마",
+              "heat": "해당 없음",
+              "makes": "없음"
+            },
+            {
+              "regular": [
+                "피양파",
+                "깐마늘(소)"
+              ],
+              "lowSugar": [
+                "피양파",
+                "깐마늘(소)"
+              ],
+              "uses": [],
+              "action": "다진다",
+              "tool": "칼·도마",
+              "heat": "해당 없음",
+              "makes": "속재료"
+            },
+            {
+              "regular": [
+                "깐당근,씻은당근",
+                "청피망"
+              ],
+              "lowSugar": [
+                "깐당근,씻은당근",
+                "청피망"
+              ],
+              "uses": [],
+              "action": "썬다",
+              "tool": "칼·도마",
+              "heat": "해당 없음",
+              "makes": "없음"
+            },
+            {
+              "regular": [
+                "돼지민찌,돈민찌",
+                "수입쇠고기민찌",
+                "빵가루 마른것, 동원",
+                "계란,대란,달걀",
+                "재렴,가는소금"
+              ],
+              "lowSugar": [
+                "돼지민찌,돈민찌",
+                "수입쇠고기민찌",
+                "빵가루 마른것, 동원",
+                "계란,대란,달걀",
+                "재렴,가는소금"
+              ],
+              "uses": [
+                "속재료"
+              ],
+              "action": "섞는다",
+              "tool": "대형 볼",
+              "heat": "해당 없음",
+              "makes": "반죽"
+            },
+            {
+              "regular": [],
+              "lowSugar": [],
+              "uses": [
+                "반죽"
+              ],
+              "action": "모양을 빚는다",
+              "tool": "대형 볼",
+              "heat": "해당 없음",
+              "makes": "밑간한 고기"
+            },
+            {
+              "regular": [
+                "식용유, 대두유, 동원"
+              ],
+              "lowSugar": [
+                "식용유, 대두유, 동원"
+              ],
+              "uses": [
+                "밑간한 고기"
+              ],
+              "action": "굽는다",
+              "tool": "철판",
+              "heat": "중불",
+              "makes": "익힌 고기"
+            },
+            {
+              "regular": [
+                "돼지민찌,돈민찌",
+                "수입쇠고기민찌",
+                "계란,대란,달걀"
+              ],
+              "lowSugar": [
+                "돼지민찌,돈민찌",
+                "수입쇠고기민찌",
+                "계란,대란,달걀"
+              ],
+              "uses": [
+                "익힌 고기"
+              ],
+              "action": "가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다",
+              "tool": "없음",
+              "heat": "해당 없음",
+              "makes": "없음"
+            },
+            {
+              "regular": [
+                "깐당근,씻은당근",
+                "식용유, 대두유, 동원"
+              ],
+              "lowSugar": [
+                "깐당근,씻은당근",
+                "식용유, 대두유, 동원"
+              ],
+              "uses": [],
+              "action": "먼저 나누어 볶는다",
+              "tool": "대형 팬",
+              "heat": "중불",
+              "makes": "볶은 채소"
+            },
+            {
+              "regular": [
+                "청피망"
+              ],
+              "lowSugar": [
+                "청피망"
+              ],
+              "uses": [
+                "볶은 채소"
+              ],
+              "action": "나중에 나누어 볶는다",
+              "tool": "대형 팬",
+              "heat": "중불",
+              "makes": "볶은 채소"
+            },
+            {
+              "regular": [
+                "스파게티면"
+              ],
+              "lowSugar": [
+                "스파게티면"
+              ],
+              "uses": [],
+              "action": "끓는 넉넉한 물에 나눠 넣고 저으며 삶되 10분을 넘기지 않고 조금 일찍 익힘을 확인한다",
+              "tool": "대형 솥",
+              "heat": "센 불",
+              "makes": "삶은 면"
+            },
+            {
+              "regular": [
+                "스파게티소스"
+              ],
+              "lowSugar": [
+                "스파게티소스"
+              ],
+              "uses": [
+                "삶은 면"
+              ],
+              "action": "섞는다",
+              "tool": "대형 팬",
+              "heat": "약불",
+              "makes": "삶은 면"
+            },
+            {
+              "regular": [
+                "토마토케첩,오뚜기(식당용)",
+                "왜간장,진간장,삼원",
+                "백설탕,삼양",
+                "버터"
+              ],
+              "lowSugar": [
+                "토마토케첩,오뚜기(식당용)",
+                "왜간장,진간장,삼원",
+                "백설 알룰로스 700g (액상)",
+                "버터"
+              ],
+              "uses": [],
+              "action": "끓인다",
+              "tool": "대형 솥",
+              "heat": "약불",
+              "makes": "양념장"
+            },
+            {
+              "regular": [],
+              "lowSugar": [],
+              "uses": [
+                "익힌 고기",
+                "볶은 채소",
+                "삶은 면"
+              ],
+              "action": "따로 담는다",
+              "tool": "배식 용기",
+              "heat": "해당 없음",
+              "makes": "완성한 음식"
+            },
+            {
+              "regular": [],
+              "lowSugar": [],
+              "uses": [
+                "완성한 음식"
+              ],
+              "action": "60°C 이상으로 보온한다",
+              "tool": "보온고",
+              "heat": "해당 없음",
+              "makes": "없음"
+            },
+            {
+              "regular": [],
+              "lowSugar": [],
+              "uses": [],
+              "action": "온도를 관리하지 않으면 조리 뒤 2시간 안에 배식을 마친다",
+              "tool": "없음",
+              "heat": "해당 없음",
+              "makes": "없음"
+            },
+            {
+              "regular": [],
+              "lowSugar": [],
+              "uses": [
+                "완성한 음식",
+                "양념장"
+              ],
+              "action": "배식한다",
+              "tool": "배식 용기",
+              "heat": "해당 없음",
+              "makes": "없음"
+            }
+          ],
+          "stepAmounts": [
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [
+                {
+                  "name": "피양파",
+                  "grams": 30
+                },
+                {
+                  "name": "깐당근,씻은당근",
+                  "grams": 20
+                },
+                {
+                  "name": "청피망",
+                  "grams": 10
+                },
+                {
+                  "name": "깐마늘(소)",
+                  "grams": 2
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "피양파",
+                  "grams": 30
+                },
+                {
+                  "name": "깐당근,씻은당근",
+                  "grams": 20
+                },
+                {
+                  "name": "청피망",
+                  "grams": 10
+                },
+                {
+                  "name": "깐마늘(소)",
+                  "grams": 2
+                }
+              ]
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [
+                {
+                  "name": "돼지민찌,돈민찌",
+                  "grams": 40
+                },
+                {
+                  "name": "수입쇠고기민찌",
+                  "grams": 40
+                },
+                {
+                  "name": "빵가루 마른것, 동원",
+                  "grams": 20
+                },
+                {
+                  "name": "계란,대란,달걀",
+                  "grams": 10
+                },
+                {
+                  "name": "재렴,가는소금",
+                  "grams": 2
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "돼지민찌,돈민찌",
+                  "grams": 40
+                },
+                {
+                  "name": "수입쇠고기민찌",
+                  "grams": 40
+                },
+                {
+                  "name": "빵가루 마른것, 동원",
+                  "grams": 20
+                },
+                {
+                  "name": "계란,대란,달걀",
+                  "grams": 10
+                },
+                {
+                  "name": "재렴,가는소금",
+                  "grams": 2
+                }
+              ]
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [
+                {
+                  "name": "식용유, 대두유, 동원",
+                  "grams": 10
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "식용유, 대두유, 동원",
+                  "grams": 10
+                }
+              ]
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [
+                {
+                  "name": "식용유, 대두유, 동원",
+                  "grams": 5
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "식용유, 대두유, 동원",
+                  "grams": 5
+                }
+              ]
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [
+                {
+                  "name": "스파게티면",
+                  "grams": 50
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "스파게티면",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "regular": [
+                {
+                  "name": "스파게티소스",
+                  "grams": 40
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "스파게티소스",
+                  "grams": 40
+                }
+              ]
+            },
+            {
+              "regular": [
+                {
+                  "name": "토마토케첩,오뚜기(식당용)",
+                  "grams": 12
+                },
+                {
+                  "name": "왜간장,진간장,삼원",
+                  "grams": 5
+                },
+                {
+                  "name": "백설탕,삼양",
+                  "grams": 3
+                },
+                {
+                  "name": "버터",
+                  "grams": 5
+                }
+              ],
+              "lowSugar": [
+                {
+                  "name": "토마토케첩,오뚜기(식당용)",
+                  "grams": 12
+                },
+                {
+                  "name": "왜간장,진간장,삼원",
+                  "grams": 5
+                },
+                {
+                  "name": "백설 알룰로스 700g (액상)",
+                  "grams": 3
+                },
+                {
+                  "name": "버터",
+                  "grams": 5
+                }
+              ]
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            },
+            {
+              "regular": [],
+              "lowSugar": []
+            }
+          ],
+          "steps": [
+            "(칼·도마) 따로 씻고 칼과 도마도 따로 쓰며 익힌 음식이 익히지 않은 재료와 닿지 않게 한다.",
+            "[1인 계량 · 일반 피양파 30g, 깐당근,씻은당근 20g, 청피망 10g, 깐마늘(소) 2g / 저당 피양파 30g, 깐당근,씻은당근 20g, 청피망 10g, 깐마늘(소) 2g] (칼·도마) 피양파, 깐당근,씻은당근, 청피망, 깐마늘(소) — 씻는다.",
+            "(칼·도마) 피양파, 깐마늘(소) — 다진다. → 속재료",
+            "(칼·도마) 깐당근,씻은당근, 청피망 — 썬다.",
+            "[1인 계량 · 일반 돼지민찌,돈민찌 40g, 수입쇠고기민찌 40g, 빵가루 마른것, 동원 20g, 계란,대란,달걀 10g, 재렴,가는소금 2g / 저당 돼지민찌,돈민찌 40g, 수입쇠고기민찌 40g, 빵가루 마른것, 동원 20g, 계란,대란,달걀 10g, 재렴,가는소금 2g] (대형 볼) 속재료, 돼지민찌,돈민찌, 수입쇠고기민찌, 빵가루 마른것, 동원, 계란,대란,달걀, 재렴,가는소금 — 섞는다. → 반죽",
+            "(대형 볼) 반죽 — 모양을 빚는다. → 밑간한 고기",
+            "[1인 계량 · 일반 식용유, 대두유, 동원 10g / 저당 식용유, 대두유, 동원 10g] (철판 · 중불) 밑간한 고기, 식용유, 대두유, 동원 — 굽는다. → 익힌 고기",
+            "익힌 고기, 돼지민찌,돈민찌, 수입쇠고기민찌, 계란,대란,달걀 — 가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다.",
+            "[1인 계량 · 일반 식용유, 대두유, 동원 5g / 저당 식용유, 대두유, 동원 5g] (대형 팬 · 중불) 깐당근,씻은당근, 식용유, 대두유, 동원 — 먼저 나누어 볶는다. → 볶은 채소",
+            "(대형 팬 · 중불) 볶은 채소, 청피망 — 나중에 나누어 볶는다. → 볶은 채소",
+            "[1인 계량 · 일반 스파게티면 50g / 저당 스파게티면 50g] (대형 솥 · 센 불) 스파게티면 — 끓는 넉넉한 물에 나눠 넣고 저으며 삶되 10분을 넘기지 않고 조금 일찍 익힘을 확인한다. → 삶은 면",
+            "[1인 계량 · 일반 스파게티소스 40g / 저당 스파게티소스 40g] (대형 팬 · 약불) 삶은 면, 스파게티소스 — 섞는다. → 삶은 면",
+            "[1인 계량 · 일반 토마토케첩,오뚜기(식당용) 12g, 왜간장,진간장,삼원 5g, 백설탕,삼양 3g, 버터 5g / 저당 토마토케첩,오뚜기(식당용) 12g, 왜간장,진간장,삼원 5g, 백설 알룰로스 700g (액상) 3g, 버터 5g] (대형 솥 · 약불) 일반 토마토케첩,오뚜기(식당용), 왜간장,진간장,삼원, 백설탕,삼양, 버터 / 저당 토마토케첩,오뚜기(식당용), 왜간장,진간장,삼원, 백설 알룰로스 700g (액상), 버터 — 끓인다. → 양념장",
+            "(배식 용기) 익힌 고기, 볶은 채소, 삶은 면 — 따로 담는다. → 완성한 음식",
+            "(보온고) 완성한 음식 — 60°C 이상으로 보온한다.",
+            "온도를 관리하지 않으면 조리 뒤 2시간 안에 배식을 마친다.",
+            "(배식 용기) 완성한 음식, 양념장 — 배식한다."
+          ],
+          "equipment": [
+            "칼·도마",
+            "대형 볼",
+            "철판",
+            "대형 팬",
+            "대형 솥",
+            "온도계",
+            "보온고",
+            "배식 용기"
+          ],
+          "note": "알레르기 표시를 확인한다. 배식 전에 보온·보냉 상태를 확인한다."
+        },
+        "result": {
+          "checks": [
+            {
+              "id": "sources",
+              "label": "출처 2곳 이상 (최근 3개월)",
+              "status": "확인 필요",
+              "detail": "사이트 2곳(newdaily.co.kr, plus-read.com) · 게시일 확인된 곳 1곳 · 나머지는 검색 결과에 게시일이 없어 사람이 확인해야 함"
+            },
+            {
+              "id": "trend",
+              "label": "출처 제목에 음식 이름이 있음 (표시만)",
+              "status": "확인 필요",
+              "detail": "제목에 음식 낱말(함박스테이크, 도시락)이 있는 출처 1곳 / 인정된 출처 2곳 · 이 음식을 다룬 글인지 사람이 확인해야 함"
+            },
+            {
+              "id": "catalog",
+              "label": "재료가 목록 안",
+              "status": "통과",
+              "detail": "일반 16가지 · 저당 16가지"
+            },
+            {
+              "id": "grams",
+              "label": "1인 재료량이 급식 범위 안",
+              "status": "통과",
+              "detail": "한 접시 일반 304 g · 저당 304 g"
+            },
+            {
+              "id": "cj",
+              "label": "당 양념을 CJ 저당 제품으로 교체",
+              "status": "통과",
+              "detail": "쓴 제품: 백설 알룰로스 700g (액상)"
+            },
+            {
+              "id": "seasoning",
+              "label": "일반 레시피의 당 양념이 급식에서 쓰는 양 안",
+              "status": "통과",
+              "detail": "백설탕,삼양 3 g ≤ 20 g · 비슷한 5건에 없어 \"튀김,구이\" 유형 급식 레시피 76건 중 최대(양념치킨)"
+            },
+            {
+              "id": "base",
+              "label": "급식 레시피 1건을 바탕으로 씀",
+              "status": "통과",
+              "detail": "바탕: 햄버거스테이크(튀김,구이) · 고른 조리 유형: 튀김,구이 · 일반 레시피 재료 16가지 중 7가지가 바탕 레시피에 있음(44%) · 조리 가능 여부는 승인 때 사람이 확인"
+            },
+            {
+              "id": "copy",
+              "label": "바탕 급식 레시피와 다른 점이 있음",
+              "status": "통과",
+              "detail": "새로 넣었거나 양이 다른 재료: 빵가루 마른것, 동원, 계란,대란,달걀, 깐마늘(소), 깐당근,씻은당근, 청피망, 토마토케첩,오뚜기(식당용), 왜간장,진간장,삼원, 백설탕,삼양, 스파게티면, 스파게티소스"
+            },
+            {
+              "id": "feature",
+              "label": "유행 특징이 재료에 들어감",
+              "status": "통과",
+              "detail": "특징: 도시락에 함박스테이크를 얹거나 토마토파스타에 함박을 곁들인 모양 · 두 판 모두에 있는 재료: 스파게티면, 스파게티소스"
+            },
+            {
+              "id": "same",
+              "label": "당 양념 외 재료는 두 레시피가 같음",
+              "status": "통과",
+              "detail": "같음"
+            },
+            {
+              "id": "sugar",
+              "label": "일반 레시피(AI 작성) 대비 당류 25% 이상 감소",
+              "status": "불통과",
+              "detail": "1인분 당류 12.5 g → 9.5 g (23.8% 감소) · 줄어든 양: 백설탕,삼양 → 백설 알룰로스 700g (액상) 3 g"
+            },
+            {
+              "id": "step-amounts",
+              "label": "단계별 재료와 계량 합계",
+              "status": "통과",
+              "detail": "두 판 모두 재료표와 일치"
+            },
+            {
+              "id": "core-temp",
+              "label": "고기·달걀·조개류 중심온도 확인 단계",
+              "status": "통과",
+              "detail": "필요한 확인 단계가 있거나 해당 재료가 없음"
+            },
+            {
+              "id": "oil",
+              "label": "볶고 튀기고 부칠 기름이 재료표에 있음",
+              "status": "통과",
+              "detail": "있거나 필요 없음"
+            },
+            {
+              "id": "served",
+              "label": "모든 재료가 배식하는 음식까지 이어짐",
+              "status": "통과",
+              "detail": "이어짐"
+            },
+            {
+              "id": "wording",
+              "label": "혈당·건강 효과 문구 없음",
+              "status": "통과",
+              "detail": "없음"
+            },
+            {
+              "id": "sodium",
+              "label": "나트륨 (표시만)",
+              "status": "통과",
+              "detail": "1인분 1380 mg → 1380 mg"
+            },
+            {
+              "id": "price",
+              "label": "재료 단가 (표시만)",
+              "status": "판정 불가",
+              "detail": "일반 1006원 · 저당 판정 불가 (가격 없는 재료: 백설 알룰로스 700g (액상) · 나머지 합 1003원 · CJ 제품을 소매가로 치면 약 1038원, 급식 납품 단가 아님)"
+            }
+          ],
+          "pass": false,
+          "regular": {
+            "grams": 304,
+            "kcal": 672.74,
+            "sodiumMg": 1380.1700000000003,
+            "sugarG": 12.509799999999998,
+            "priceWon": 1005.6272000000001,
+            "pricePartialWon": 1005.6272000000001,
+            "noValue": [],
+            "noSugar": [],
+            "noPrice": []
+          },
+          "lowSugar": {
+            "grams": 304,
+            "kcal": 661.2260000000001,
+            "sodiumMg": 1380.1400000000003,
+            "sugarG": 9.5278,
+            "priceWon": null,
+            "pricePartialWon": 1002.6671000000001,
+            "noValue": [],
+            "noSugar": [],
+            "noPrice": [
+              "백설 알룰로스 700g (액상)"
+            ]
+          },
+          "sugarCutPct": 23.8,
+          "swaps": [
+            {
+              "from": "백설탕,삼양",
+              "to": "백설 알룰로스 700g (액상)"
+            }
+          ],
+          "cutBy": [
+            {
+              "from": "백설탕,삼양",
+              "to": "백설 알룰로스 700g (액상)",
+              "cutG": 3
+            }
+          ],
+          "needsReview": 2
+        }
+      }
+    }
+  ],
+  "passed": 1,
+  "meetsGoal": false,
+  "usage": {
+    "calls": 4,
+    "inputTokens": 104466,
+    "outputTokens": 33013,
+    "cacheWriteTokens": 47894,
+    "cacheReadTokens": 23947,
+    "webSearches": 5
+  },
+  "raw": {
+    "searchText": "검색은 5번 모두 썼고, 조건을 다 채운 음식은 2가지뿐입니다. 서로 다른 사이트 출처 2개가 확인되고 당 양념도 쓰는 음식만 골랐습니다. 두 음식 모두 외식·편의점 신제품 기사와 신상품 목록에서 확인한 흐름이라, 뚜렷한 대유행이라기보다 최근 신메뉴 경향에 가깝습니다. 3가지를 채우려고 근거가 약한 음식을 넣지는 않았습니다.\n\n- 탈락한 음식:\n  - 굴튀김은 출처가 2곳이지만 당 양념을 쓰는 음식인지 확인되지 않았습니다.\n  - 볶음너구리와 마라샹궈는 출처가 1곳뿐이었습니다.\n  - 닭강정, 떡강정, 순대강정은 서로 다른 사이트 2곳에서 최근 글이 확인되지 않았습니다.\n  - 두쫀쿠, 과일 찹쌀떡, 머랭롤, 버터떡은 후식이라 뺐습니다.\n- 제육덮밥: 세븐일레븐의 한돈제육덮밥은 3개월 안의 신제품 기사에 나옵니다. 제육불고기와 불백 도시락은 신상품 목록에 올라 있습니다.\n- 함박스테이크: GS25는 도시락에 함박스테이크를 추가로 얹어 줍니다. CU 신상 도시락에도 함박 메뉴가 있습니다.\n\n```json\n{\"foods\":[{\"name\":\"제육덮밥\",\"reason\":\"편의점들이 고물가 속 직장인 점심을 겨냥해 한돈제육덮밥을 신제품으로 내놨고, 제육불고기·불백 도시락 신상품도 잇따라 올라와 있다.\",\"keywords\":[\"돼지고기\",\"고추장\",\"불고기양념\",\"양파\",\"밥\"],\"feature\":\"덮밥 형태의 제육 메뉴\",\"sources\":[{\"url\":\"https://m.news.nate.com/view/20261202n10271\",\"title\":\"'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부 : 네이트 뉴스\"},{\"url\":\"https://www.plus-read.com/new\",\"title\":\"편의점 신상 총정리 (2026년 12월) — CU·GS25·세븐일레븐\"}]},{\"name\":\"함박스테이크 도시락\",\"reason\":\"GS25가 도시락 출시 후 2주간 함박스테이크를 추가로 주는 행사를 열었고, CU도 12월 신상 도시락과 파스타에 함박 메뉴를 내놨다.\",\"keywords\":[\"다진 고기\",\"양파\",\"케첩\",\"데미글라스소스\",\"밥\"],\"feature\":\"도시락에 함박스테이크를 얹거나 토마토파스타에 함박을 곁들인 모양\",\"sources\":[{\"url\":\"https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950050.html\",\"title\":\"외식 대신 집에서 … 편의점업계, 연말 홈파티 수요 잡는다\"},{\"url\":\"https://www.plus-read.com/cu/new/c/dosirak\",\"title\":\"CU 신상 도시락 (2026년 12월)\"}]}]}\n```",
+    "searchStops": [
+      "end_turn [server_tool_use,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,code_execution_tool_result,thinking,server_tool_use,code_execution_tool_result,server_tool_use,code_execution_tool_result,thinking,server_tool_use,code_execution_tool_result,thinking,server_tool_use,code_execution_tool_result,thinking,text]"
+    ]
+  }
+}

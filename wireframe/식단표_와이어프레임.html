@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>와이어프레임 · 구내식당 주간 점심 식단표</title>
+<style>
+  :root {
+    --ink:#222; --muted:#777; --line:#cfcfcf; --soft:#f3f3f3; --bg:#e9e9e9;
+    --primary:#4d7c0f;           /* MVP 주색(연두). 주 버튼에만 씀 */
+    --ok:#5f9a2a; --ok-soft:#eef6e6;
+    --warn:#b4232a; --warn-soft:#fbeaea;
+    --mark:#2d5bd7;              /* 와이어프레임 설명 번호 */
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.5 "Pretendard","Malgun Gothic",system-ui,sans-serif; }
+  .page { max-width:1320px; margin:0 auto; padding:24px 20px 60px; }
+  .doc-title { font-size:20px; font-weight:700; margin:0 0 2px; }
+  .doc-sub { color:var(--muted); margin:0 0 18px; }
+  .frame-label { font-weight:700; font-size:14px; margin:26px 0 8px; }
+  .frame { background:#fff; border:1px solid #bbb; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+
+  /* 설명 번호 */
+  .mk { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
+        background:var(--mark); color:#fff; font-size:11px; font-weight:700; flex:none; vertical-align:middle; }
+
+  /* 버튼: 주 버튼(영역당 하나) / 보조 / 텍스트 */
+  .btn { display:inline-flex; align-items:center; gap:6px; border-radius:7px; padding:6px 12px; font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:default; white-space:nowrap; }
+  .btn.primary { background:var(--primary); border-color:var(--primary); color:#fff; font-weight:700; }
+  .btn.text { border:0; background:none; color:#444; text-decoration:underline; padding:6px 4px; }
+  .btn.icon { padding:6px 9px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+  .seg span { padding:5px 11px; border-right:1px solid var(--line); }
+  .seg span:last-child { border-right:0; }
+  .seg .on { background:var(--soft); font-weight:700; }
+  .chk::before { content:"☐ "; }
+  .chk.on::before { content:"☑ "; }
+
+  /* 앱 상단 */
+  .appbar { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-bottom:1px solid var(--line); }
+  .appbar b { font-size:15px; }
+  .cond { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 16px; background:var(--soft); border-bottom:1px solid var(--line); color:#555; }
+  .cond .pill { background:#fff; border:1px solid var(--line); border-radius:99px; padding:1px 9px; }
+  .cond .grow { flex:1; }
+
+  .tabs { display:flex; gap:2px; padding:0 16px; border-bottom:1px solid var(--line); }
+  .tabs span { padding:9px 14px; color:var(--muted); }
+  .tabs .on { color:var(--ink); font-weight:700; border-bottom:2px solid var(--ink); }
+
+  /* ① 도구줄 */
+  .toolbar { display:flex; align-items:center; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .toolbar .grow { flex:1; }
+  .range { display:inline-flex; align-items:center; gap:4px; font-weight:700; }
+
+  /* ⑥ 문제 요약 카드 */
+  .summary { display:flex; gap:16px; align-items:stretch; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .sum-big { flex:1; border:2px solid var(--warn); background:var(--warn-soft); border-radius:9px; padding:10px 14px; }
+  .sum-big .t { color:var(--warn); font-size:20px; font-weight:800; }
+  .sum-big .d { margin-top:2px; }
+  .sum-big .d b { color:var(--warn); }
+  .sum-small { display:flex; flex-direction:column; justify-content:center; gap:6px; min-width:360px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--line); border-radius:99px; padding:2px 10px; background:#fff; }
+  .chip.warn { border-color:var(--warn); color:var(--warn); font-weight:700; }
+  .chip b { font-weight:800; }
+
+  .filters { display:flex; align-items:center; gap:14px; padding:8px 16px; color:#555; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+
+  /* 본문: 표 + 오른쪽 패널 */
+  .body { display:flex; align-items:flex-start; }
+  .table-wrap { flex:1; padding:12px 16px 16px; position:relative; min-width:0; }
+  table { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+  th, td { border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px; vertical-align:top; }
+  tr > :first-child { border-left:1px solid var(--line); }
+  thead th { border-top:1px solid var(--line); background:var(--soft); text-align:left; }
+  col.role { width:96px; } col.total { width:118px; }
+  .day { display:flex; align-items:center; gap:6px; font-size:14px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--warn); display:inline-block; }
+  .day-check { font-weight:400; color:#555; font-size:12px; margin-top:3px; }
+  th.bad { background:var(--warn-soft); }
+  .nut td { font-variant-numeric:tabular-nums; color:#444; background:#fafafa; font-size:12px; }
+  .nut td.lab { color:var(--muted); }
+  .nut td.over { color:var(--warn); background:var(--warn-soft); font-weight:700; }
+  .nut td .std { color:var(--muted); font-weight:400; }
+  .event td { background:#fffbe8; }
+  .event .tag { display:inline-block; border:1px dashed #c9a800; border-radius:6px; padding:1px 8px; }
+  .group td { background:#ededed; font-weight:700; padding:4px 8px; }
+  .group td .caret { color:#888; margin-right:6px; }
+  td.role-cell { color:var(--muted); }
+  td.total { background:#fafafa; font-size:12px; color:#555; }
+
+  /* 메뉴 칸 상태 (Deputy·Connecteam 방식) */
+  .card { border:1px solid var(--line); border-left:4px solid var(--ok); border-radius:6px; padding:5px 7px; background:var(--ok-soft); min-height:40px; }
+  .card .n { font-weight:700; }
+  .card .s { color:var(--muted); font-size:11px; }
+  .card.bad { border-color:var(--warn); border-left-color:var(--warn); background:var(--warn-soft); }
+  .card.bad .s { color:var(--warn); }
+  .card.off { border:1px dashed #aaa; border-left:4px dashed #aaa; background:#f6f6f6; color:#999; }
+  .card.sel { outline:3px solid var(--mark); outline-offset:1px; }
+
+  /* 칸 클릭 시 작은 메뉴 */
+  .ctx { position:absolute; width:178px; background:#fff; border:1px solid #bbb; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.15); padding:4px 0; z-index:3; }
+  .ctx div { padding:7px 12px; }
+  .ctx .strong { font-weight:700; color:var(--mark); border-top:1px solid var(--line); display:flex; justify-content:space-between; }
+
+  /* ⑤ 오른쪽 패널 */
+  .side { width:330px; flex:none; border-left:1px solid var(--line); background:#fcfcfc; align-self:stretch; display:flex; flex-direction:column; }
+  .side-h { padding:12px 14px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-start; }
+  .side-h .t { font-weight:800; font-size:14px; }
+  .side-h .d { color:var(--muted); font-size:12px; }
+  .side-b { padding:10px 14px; display:flex; flex-direction:column; gap:7px; flex:1; }
+  .opt { border:1px solid var(--line); border-radius:8px; padding:7px 10px; background:#fff; display:flex; justify-content:space-between; gap:8px; }
+  .opt .n { font-weight:700; }
+  .opt .s { font-size:11px; color:var(--muted); }
+  .opt.rec { border:2px solid var(--ok); }
+  .opt.rec .badge { background:var(--ok); color:#fff; }
+  .opt.pick { outline:3px solid var(--mark); outline-offset:1px; }
+  .opt.no .badge { background:#ddd; color:#555; }
+  .opt.dis { opacity:.45; }
+  .opt.dis .badge { background:#eee; color:#777; }
+  .badge { font-size:11px; border-radius:99px; padding:1px 8px; height:fit-content; white-space:nowrap; font-weight:700; }
+  .side-f { padding:10px 14px; border-top:1px solid var(--line); display:flex; gap:8px; justify-content:flex-end; }
+  .group-h { font-size:11px; color:var(--muted); margin-top:4px; }
+
+  /* 확정 후 화면 */
+  .done-wrap { display:flex; }
+  .done-left { flex:1; padding:14px 16px; color:#999; }
+  .ghostgrid { display:grid; grid-template-columns:96px repeat(5,1fr) 118px; gap:6px; }
+  .ghostgrid div { height:30px; background:#f1f1f1; border-radius:5px; }
+  .done-side { width:330px; border-left:1px solid var(--line); padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .done-side .t { font-size:16px; font-weight:800; }
+  .done-side ul { margin:0; padding-left:18px; }
+  .stack { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+  .stack .btn { justify-content:center; }
+
+  /* 설명 목록 */
+  .legend { margin-top:22px; background:#fff; border:1px solid #bbb; border-radius:10px; padding:14px 18px; }
+  .legend h2 { font-size:15px; margin:0 0 10px; }
+  .legend table { table-layout:auto; }
+  .legend td, .legend th { padding:7px 8px; font-size:13px; }
+  .legend th { background:var(--soft); }
+  .note { color:var(--muted); font-size:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="doc-title">와이어프레임 · 구내식당 주간 점심 식단표</p>
+  <p class="doc-sub">참고 사이트 대응표(①~⑦)를 MVP 화면에 적용한 저해상도 시안입니다. 메뉴 이름과 숫자는 자리 표시용 예시이며, 실제 계산값이 아닙니다. 파란 번호는 아래 설명표와 연결됩니다.</p>
+
+  <!-- ============ 화면 A ============ -->
+  <div class="frame-label">화면 A · 식단표 (수요일 국을 '대체 찾기'로 바꾸는 중)</div>
+  <div class="frame">
+    <div class="appbar"><b>구내식당 주간 점심 식단 설계</b><span style="color:var(--muted)">대전 ○○ 산업체 구내식당</span></div>
+
+    <div class="cond">
+      <span>조건</span>
+      <span class="pill">남 60% · 여 40%</span><span class="pill">식단가 0,000원 · 식재료비 00%</span>
+      <span class="pill">반복 금지 3일</span><span class="pill">매끼 단백질: 동물성</span>
+      <span class="pill">뺀 메뉴 2개</span>
+      <span class="grow"></span>
+      <span class="btn">조건 수정</span>
+      <span class="btn">다시 만들기</span>
+    </div>
+
+    <div class="tabs"><span class="on">식단표</span><span>고객사 제출용 리포트</span><span>계산 근거·한계</span></div>
+
+    <!-- ① -->
+    <div class="toolbar">
+      <span class="mk">1</span>
+      <span class="btn icon">◀</span><span class="range">2026. 12. 14(월) ~ 12. 18(금)</span><span class="btn icon">▶</span>
+      <span class="seg"><span class="on">주</span><span>월</span></span>
+      <span class="grow"></span>
+      <span class="btn text">최근 확정 취소</span>
+      <span class="btn">인쇄</span>
+      <span class="btn primary" style="opacity:.45">확정</span>
+      <span style="color:var(--muted);font-size:12px">어울림 확인 3/5 · 5일 모두 확인해야 누를 수 있음</span>
+    </div>
+
+    <!-- ⑥ -->
+    <div class="summary">
+      <span class="mk">6</span>
+      <div class="sum-big">
+        <div class="t">확인 필요 2일</div>
+        <div class="d"><b>수</b> 나트륨 초과 · <b>금</b> 당류 비율 초과</div>
+      </div>
+      <div class="sum-small">
+        <div class="chips">
+          <span class="chip">반복 위반 <b>0</b></span>
+          <span class="chip">단백질 없음 <b>0</b></span>
+          <span class="chip">같은 재료 반찬 <b>0</b></span>
+          <span class="chip">식재료비 한도 <b>이내</b></span>
+        </div>
+        <div class="chips"><span class="chip">지난주와 겹침 <b>2개</b></span><span class="chip">바꿀 메뉴 표시 <b>1개</b></span></div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <span>걸러 보기</span>
+      <span class="seg"><span class="on">전체 요일</span><span>확인 필요한 요일만</span></span>
+      <span class="chk">탄수화물 비율</span><span class="chk on">주재료</span><span class="chk">주재료 단가</span><span class="chk">구성 의도</span>
+      <span>특식 요일 <span class="btn" style="padding:2px 8px">금 ▾</span></span>
+    </div>
+
+    <div class="body">
+      <div class="table-wrap">
+        <table>
+          <colgroup><col class="role"><col><col><col><col><col><col class="total"></colgroup>
+          <!-- ② 요일 머리 -->
+          <thead>
+            <tr>
+              <th><span class="mk">2</span></th>
+              <th><div class="day">월</div><div class="day-check chk on">어울림 확인</div></th>
+              <th><div class="day">화</div><div class="day-check chk on">어울림 확인</div></th>
+              <th class="bad"><div class="day">수 <span class="dot"></span></div><div class="day-check chk">어울림 확인</div></th>
+              <th><div class="day">목</div><div class="day-check chk on">어울림 확인</div></th>
+              <th class="bad"><div class="day">금 <span class="dot"></span></div><div class="day-check chk">어울림 확인</div></th>
+              <th>주간 합계·평균</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="nut"><td class="lab">열량</td><td>000 kcal</td><td>000 kcal</td><td>000 kcal</td><td>000 kcal</td><td>000 kcal</td><td>평균 000</td></tr>
+            <tr class="nut"><td class="lab">나트륨</td><td>000 mg</td><td>000 mg</td><td class="over">0,000 mg <span class="std">/ 기준 000</span></td><td>000 mg</td><td>000 mg</td><td>평균 000</td></tr>
+            <tr class="nut"><td class="lab">당류 비율</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td class="over">00% <span class="std">/ 기준 00%</span></td><td>평균 0%</td></tr>
+            <tr class="nut"><td class="lab">식이섬유</td><td>0 g</td><td>0 g</td><td>0 g</td><td>0 g</td><td>0 g</td><td>평균 0</td></tr>
+
+            <!-- ③ 특식 줄 + 역할 구역 -->
+            <tr class="event"><td class="role-cell"><span class="mk">3</span> 특식</td><td></td><td></td><td></td><td></td><td><span class="tag">특식 요일</span></td><td></td></tr>
+
+            <tr class="group"><td colspan="7"><span class="caret">▾</span>밥</td></tr>
+            <tr><td class="role-cell">밥</td>
+              <td><div class="card"><div class="n">잡곡밥</div></div></td>
+              <td><div class="card"><div class="n">흰쌀밥</div></div></td>
+              <td><div class="card"><div class="n">보리밥</div></div></td>
+              <td><div class="card"><div class="n">잡곡밥</div></div></td>
+              <td><div class="card"><div class="n">볶음밥</div><div class="s">특식</div></div></td>
+              <td class="total">-</td></tr>
+
+            <tr class="group"><td colspan="7"><span class="caret">▾</span>국</td></tr>
+            <tr><td class="role-cell">국 <span class="mk">4</span></td>
+              <td><div class="card"><div class="n">미역국</div><div class="s">미역</div></div></td>
+              <td><div class="card"><div class="n">콩나물국</div><div class="s">콩나물</div></div></td>
+              <td style="position:relative"><div class="card bad sel"><div class="n">된장찌개</div><div class="s">나트륨 높음 · 바꿀 메뉴</div></div>
+                <div class="ctx" style="left:40px; top:54px">
+                  <div>메뉴 정보</div>
+                  <div>최근 사용 이력</div>
+                  <div class="strong">대체 찾기 <span>▸</span></div>
+                </div>
+              </td>
+              <td><div class="card"><div class="n">어묵국</div><div class="s">어묵</div></div></td>
+              <td><div class="card"><div class="n">맑은국</div><div class="s">무</div></div></td>
+              <td class="total">재료 재사용 0</td></tr>
+
+            <tr class="group"><td colspan="7"><span class="caret">▾</span>주찬</td></tr>
+            <tr><td class="role-cell">주찬</td>
+              <td><div class="card"><div class="n">제육볶음</div><div class="s">돼지고기 · 지난주 겹침</div></div></td>
+              <td><div class="card"><div class="n">고등어구이</div><div class="s">고등어</div></div></td>
+              <td><div class="card"><div class="n">닭갈비</div><div class="s">닭고기</div></div></td>
+              <td><div class="card"><div class="n">두부조림</div><div class="s">두부</div></div></td>
+              <td><div class="card bad"><div class="n">탕수육</div><div class="s">당류 높음</div></div></td>
+              <td class="total">돼지고기 2회</td></tr>
+
+            <tr class="group"><td colspan="7"><span class="caret">▾</span>부찬 (2)</td></tr>
+            <tr><td class="role-cell">부찬 1</td>
+              <td><div class="card"><div class="n">시금치나물</div></div></td>
+              <td><div class="card"><div class="n">감자조림</div></div></td>
+              <td><div class="card"><div class="n">숙주나물</div></div></td>
+              <td><div class="card"><div class="n">계란말이</div></div></td>
+              <td><div class="card"><div class="n">단무지무침</div></div></td>
+              <td class="total"></td></tr>
+            <tr><td class="role-cell">부찬 2</td>
+              <td><div class="card"><div class="n">계란찜</div></div></td>
+              <td><div class="card"><div class="n">오이무침</div></div></td>
+              <td><div class="card"><div class="n">김구이</div></div></td>
+              <td><div class="card off"><div class="n">메추리알조림</div><div class="s">뺀 메뉴 (재고 없음)</div></div></td>
+              <td><div class="card"><div class="n">양배추샐러드</div></div></td>
+              <td class="total"></td></tr>
+
+            <tr class="group"><td colspan="7"><span class="caret">▸</span>김치 <span style="font-weight:400;color:var(--muted)">(접힘)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ⑤ 오른쪽 패널 -->
+      <aside class="side">
+        <div class="side-h">
+          <div><div class="t"><span class="mk">5</span> 대체 메뉴 찾기</div><div class="d">수요일 · 국 · 된장찌개 대신 넣을 메뉴<br>한 주 전체를 다시 검증해 문제 적은 순으로 보여 줍니다</div></div>
+          <span class="btn icon">✕</span>
+        </div>
+        <div class="side-b">
+          <div class="group-h">추천 (문제 0개)</div>
+          <div class="opt rec pick"><div><div class="n">북엇국</div><div class="s">나트륨 기준 안 · 반복 없음</div></div><span class="badge">추천</span></div>
+          <div class="opt rec"><div><div class="n">감잣국</div><div class="s">나트륨 기준 안 · 반복 없음</div></div><span class="badge">추천</span></div>
+          <div class="opt rec"><div><div class="n">아욱국</div><div class="s">나트륨 기준 안 · 반복 없음</div></div><span class="badge">추천</span></div>
+          <div class="group-h">문제 1개</div>
+          <div class="opt no"><div><div class="n">순두부찌개</div><div class="s">나트륨 기준 초과 유지</div></div><span class="badge">문제 1</span></div>
+          <div class="opt no"><div><div class="n">배추된장국</div><div class="s">주재료 된장 재사용</div></div><span class="badge">문제 1</span></div>
+          <div class="group-h">넣을 수 없음</div>
+          <div class="opt dis"><div><div class="n">미역국</div><div class="s">3일 안 반복 (월)</div></div><span class="badge">불가</span></div>
+          <div class="note">어울림(조리법·맛 조화)은 코드가 판단하지 않습니다. 고르는 것은 영양사입니다.</div>
+        </div>
+        <div class="side-f"><span class="btn">닫기</span><span class="btn primary">북엇국으로 바꾸기</span></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============ 화면 B ============ -->
+  <div class="frame-label">화면 B · 확정한 뒤</div>
+  <div class="frame">
+    <div class="toolbar">
+      <span class="btn icon">◀</span><span class="range">2026. 12. 14(월) ~ 12. 18(금)</span><span class="btn icon">▶</span>
+      <span class="seg"><span class="on">주</span><span>월</span></span>
+      <span class="grow"></span>
+      <span class="btn text">최근 확정 취소</span><span class="btn">인쇄</span>
+      <span class="chip" style="border-color:var(--ok);color:var(--ok);font-weight:700">확정됨</span>
+    </div>
+    <div class="done-wrap">
+      <div class="done-left">
+        <div class="ghostgrid">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+        <p style="margin:10px 0 0">(확정된 식단표 · 읽기 전용)</p>
+      </div>
+      <aside class="done-side">
+        <div class="t"><span class="mk">7</span> 이번 주 식단을 확정했습니다</div>
+        <ul>
+          <li>어울림 확인 5 / 5일</li>
+          <li>바꾼 메뉴 <b>1개</b> / 30개 <span style="color:var(--muted)">(전→후 기록 저장)</span></li>
+          <li>남은 확인 필요 0일</li>
+        </ul>
+        <div class="note" style="margin-top:0">바꾼 메뉴 수는 MVP '확인할 숫자 2'로 기록됩니다.</div>
+        <div class="stack">
+          <span class="btn primary">완료</span>
+          <span class="btn">다음 주 식단 만들기</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 설명표 -->
+  <div class="legend">
+    <h2>번호별 설명과 참고한 곳</h2>
+    <table>
+      <thead><tr><th>번호</th><th>자리</th><th>무엇을</th><th>참고</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mk">1</span></td><td>맨 위 도구줄</td><td>날짜 이동 ◀▶, 주/월 전환, 오른쪽 끝에 <b>주 버튼 하나 = 확정</b>. 5일 모두 '어울림 확인' 전에는 비활성</td><td>RotaCloud, Homebase / 주 버튼 하나: Atlassian · Ant Design · Primer</td></tr>
+        <tr><td><span class="mk">2</span></td><td>요일 머리</td><td>요일 바로 아래에 그날 영양 합계 줄. 기준 넘은 칸은 빨강, 문제 요일 이름 옆에 빨간 점</td><td>That Clean Life, Connecteam / 빨간 점: Shiftbase</td></tr>
+        <tr><td><span class="mk">3</span></td><td>표의 행</td><td>맨 위 특식 줄, 밥·국·주찬·부찬·김치를 접히는 구역으로, 오른쪽에 주간 합계·평균 열</td><td>Shiftbase</td></tr>
+        <tr><td><span class="mk">4</span></td><td>메뉴 칸</td><td>정상 = 초록 왼쪽 띠, 기준 문제 = 빨강, 뺀 메뉴 = 회색 점선. 칸을 누르면 작은 메뉴(정보 / 이력 / 대체 찾기)</td><td>Deputy, Connecteam</td></tr>
+        <tr><td><span class="mk">5</span></td><td>대체 찾기 패널</td><td>오른쪽 패널에 후보를 추천 / 문제 1개 / 불가로 묶어 보여 주고, 아래에 주 버튼 하나</td><td>Deputy</td></tr>
+        <tr><td><span class="mk">6</span></td><td>문제 요약</td><td>'확인 필요 n일'과 이유를 <b>크게</b>, 나머지 판정과 '지난주 겹침'은 작은 칩으로 (MVP 결정 사항)</td><td>Shiftbase 하단 상태 줄을 위로 올림</td></tr>
+        <tr><td><span class="mk">7</span></td><td>확정 후</td><td>오른쪽 패널에 결과 요약 + 완료(주) / 다음 주 식단 만들기(보조)</td><td>Homebase</td></tr>
+      </tbody>
+    </table>
+    <p class="note">이 시안은 참고 화면과 MVP 설계서(meal-agent/mvp.md)를 맞대어 만든 제안입니다. 실제 영양사 사용 확인을 거치지 않았습니다.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+ "at": "2026-12-17T02:16:55.449Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 15.076,
+ "usage": {
+  "input_tokens": 12549,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12549,
+    "output_tokens": 1837,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1837,
+  "output_tokens_details": {
+   "thinking_tokens": 1291
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0435,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "5일 평균 탄수화물 범위 밖"
+  ],
+  "mealKo": "중식",
+  "week": "1월 2주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "현미밥",
+     "아욱된장국",
+     "대구미더덕찜",
+     "느타리버섯구이",
+     "시금치나물",
+     "오이소박이(소)"
+    ],
+    "note": "현미밥과 생선찜 중심으로 곡류와 단백질을 고르게 맞춘 구성"
+   },
+   {
+    "day": "화",
+    "menu": [
+     "차조보리밥",
+     "쑥무채국",
+     "닭살샐러드",
+     "김무침",
+     "유채겉절이",
+     "쑥갓김치"
+    ],
+    "note": "담백한 닭고기 반찬에 나물류를 곁들인 가벼운 구성"
+   },
+   {
+    "day": "수",
+    "menu": [
+     "팥밥",
+     "쑥콩가루국",
+     "쇠고기양송이볶음",
+     "바라깻잎볶음",
+     "참나물무침",
+     "포기김치(소)"
+    ],
+    "note": "소고기 볶음에 나물 반찬을 더한 균형 잡힌 구성"
+   },
+   {
+    "day": "목",
+    "menu": [
+     "강낭콩보리밥",
+     "건새우시금치된장국",
+     "달걀멸치조림",
+     "청경채찜",
+     "깻잎전/가지전",
+     "백김치(소)"
+    ],
+    "note": "달걀과 멸치로 칼슘을 챙기고 채소 반찬을 곁들인 구성"
+   },
+   {
+    "day": "금",
+    "menu": [
+     "김치쌈밥",
+     "맑은두부된장국",
+     "저당 간장찜닭 (특식)",
+     "시금치겉절이",
+     "냉이당근무침",
+     "깍두기(소)"
+    ],
+    "note": "특식 찜닭 날에 밥을 김치쌈밥으로 바꿔 한 주 탄수화물 비중을 낮추고 맑은 국으로 가볍게 맞춘 구성"
+   }
+  ]
+ }
+}

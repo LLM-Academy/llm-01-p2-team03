@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-17T01:38:24.679Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 29.886,
+ "usage": {
+  "input_tokens": 11660,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11660,
+    "output_tokens": 3785,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 3785,
+  "output_tokens_details": {
+   "thinking_tokens": 3201
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0612,
+ "stop": "end_turn",
+ "input": {
+  "round": 1,
+  "mealKo": "중식",
+  "week": "1월 3주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "강낭콩보리밥",
+     "건새우아욱된장국",
+     "달걀멸치조림",
+     "시금치겉절이",
+     "청경채겉절이",
+     "오이소박이(소)"
+    ],
+    "note": "담백한 멸치 달걀 조림에 겉절이 두 가지를 곁들여 가볍고 산뜻하게 시작하는 구성"
+   },
+   {
+    "day": "화",
+    "menu": [
+     "녹두밥",
+     "쑥무채국",
+     "쇠고기꽈리고추볶음",
+     "참나물무침",
+     "냉이당근무침",
+     "부추깍두기"
+    ],
+    "note": "소고기 볶음을 중심으로 봄나물 반찬을 두 가지 곁들여 균형을 맞춘 구성"
+   },
+   {
+    "day": "수",
+    "menu": [
+     "고구마밥",
+     "시금치된장국",
+     "가자미감자조림",
+     "유채겉절이",
+     "깻잎지",
+     "총각김치"
+    ],
+    "note": "생선 조림에 나물류를 곁들이고 국은 가볍게 해 부담을 줄인 구성"
+   },
+   {
+    "day": "목",
+    "menu": [
+     "현미밥",
+     "양송이두부왜된장국",
+     "두부돈육조림",
+     "시금치들깨무침",
+     "파래무침",
+     "고들빼기김치(소)"
+    ],
+    "note": "현미밥으로 식이섬유를 채우고 맑은 국과 두부 돼지고기 조림으로 담백하게 맞춘 구성"
+   },
+   {
+    "day": "금",
+    "menu": [
+     "—",
+     "건새우미역국",
+     "저당 로제 마라샹궈 덮밥 (특식)",
+     "도라지강정",
+     "달래묵무침",
+     "고들빼기김치"
+    ],
+    "note": "특식 덮밥에 맑은 미역국과 산뜻한 곁들임 반찬을 두어 얼큰한 맛을 정리해 주는 구성"
+   }
+  ]
+ }
+}

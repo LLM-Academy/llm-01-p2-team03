@@ -1,0 +1,117 @@
+{
+ "at": "2026-12-17T02:16:20.963Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 12.756,
+ "usage": {
+  "input_tokens": 12066,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12066,
+    "output_tokens": 1495,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1495,
+  "output_tokens_details": {
+   "thinking_tokens": 948
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0391,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "5일 평균 열량 초과"
+  ],
+  "mealKo": "중식",
+  "week": "1월 1주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "공기밥",
+     "아욱된장국",
+     "달걀멸치조림",
+     "느타리버섯구이",
+     "김무침",
+     "쑥갓김치"
+    ],
+    "note": "현미밥을 공기밥으로 바꿔 하루 열량을 낮추고 나머지 구성은 그대로 두었다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "차조밥",
+     "시금치된장국",
+     "소불고기",
+     "바라깻잎볶음",
+     "비름나물",
+     "포기김치"
+    ],
+    "note": "공기밥은 월요일로 옮기고 차조밥을 쓰며, 열량 높은 연근튀김을 가벼운 깻잎볶음으로 바꿔 주 평균 열량을 낮췄다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "율무밥",
+     "냉이콩가루국",
+     "가자미소금구이",
+     "느타리야채볶음",
+     "청경채겉절이",
+     "깍두기(소)"
+    ],
+    "note": "기존 구성을 유지해 담백한 생선구이와 나물 위주로 균형을 맞췄다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "오곡밥",
+     "쑥두부된장국",
+     "대구콩나물찜",
+     "깻잎줄기볶음",
+     "파래무침",
+     "고들빼기김치(소)"
+    ],
+    "note": "기존 구성을 유지해 생선찜과 나물 반찬으로 가볍게 구성했다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "녹두밥",
+     "시금치조개살국",
+     "저당 닭강정",
+     "숙주나물",
+     "돌미나리생채",
+     "열무김치(소)"
+    ],
+    "note": "특식 닭강정을 고정하고 곁들임은 산뜻한 나물류로 유지했다."
+   }
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "at": "2026-12-17T01:49:38.901Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 4.017,
+ "usage": {
+  "input_tokens": 12590,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12590,
+    "output_tokens": 494,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 494,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0301,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "5일 평균 탄수화물 범위 밖",
+   "금 같은 재료 반찬: 콩나물김치국·포기김치(소) (김치)"
+  ],
+  "mealKo": "중식",
+  "week": "1월 4주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "완두콩보리밥",
+     "아욱된장국",
+     "가자미소금구이",
+     "깻잎전/가지전",
+     "시금치겉절이",
+     "열무김치(소)"
+    ],
+    "note": "생선구이에 나물과 전을 곁들인 담백한 구성"
+   },
+   {
+    "day": "화",
+    "menu": [
+     "감자보리밥",
+     "냉이콩가루국",
+     "오징어꽈리고추조림",
+     "깻잎줄기볶음",
+     "청경채찜",
+     "총각김치"
+    ],
+    "note": "해산물 조림 중심에 나물 반찬으로 가볍게 맞춘 구성"
+   },
+   {
+    "day": "수",
+    "menu": [
+     "옥수수찰밥",
+     "시금치된장국",
+     "달걀말이",
+     "바라깻잎볶음",
+     "냉이무침",
+     "오이소박이(소)"
+    ],
+    "note": "달걀 반찬과 나물을 곁들인 익숙한 가정식 구성"
+   },
+   {
+    "day": "목",
+    "menu": [
+     "오곡밥",
+     "쑥무채국",
+     "아귀찜",
+     "참나물무침",
+     "감자곤약조림",
+     "돌산갓김치(소)"
+    ],
+    "note": "생선찜에 산뜻한 나물을 더한 구성"
+   },
+   {
+    "day": "금",
+    "menu": [
+     "현미밥",
+     "아욱고추장국",
+     "저당 닭강정 (특식)",
+     "야채초절이",
+     "김무침",
+     "부추깍두기"
+    ],
+    "note": "특식 닭강정에 곡물밥과 가벼운 국, 식이섬유 반찬을 더해 탄수화물 비율을 낮춘 구성"
+   }
+  ]
+ }
+}

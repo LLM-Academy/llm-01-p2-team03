@@ -1,0 +1,113 @@
+{
+ "at": "2026-12-16T15:26:08.288Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 20.1,
+ "usage": {
+  "input_tokens": 11108,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11108,
+    "output_tokens": 2542,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2542,
+  "output_tokens_details": {
+   "thinking_tokens": 1988
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0476,
+ "stop": "end_turn",
+ "input": {
+  "mealKo": "중식",
+  "week": "1월 1주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "야채보리밥",
+     "아욱된장국",
+     "느타리쇠고기볶음",
+     "김무침",
+     "시금치나물",
+     "고들빼기김치(소)"
+    ],
+    "note": "소고기 볶음을 중심으로 해조류와 나물을 곁들여 식이섬유와 비타민을 채운 구성"
+   },
+   {
+    "day": "화",
+    "menu": [
+     "오곡밥",
+     "시금치된장국",
+     "대구콩나물찜",
+     "느타리버섯구이",
+     "청경채겉절이",
+     "막김치"
+    ],
+    "note": "담백한 생선찜에 버섯구이와 겉절이를 더해 열량을 가볍게 맞춘 구성"
+   },
+   {
+    "day": "수",
+    "menu": [
+     "야채보리밥",
+     "쑥콩가루국",
+     "달걀멸치조림",
+     "파래무침",
+     "참나물무침",
+     "부추깍두기"
+    ],
+    "note": "계란과 멸치로 동물성 단백질과 칼슘을 챙기고 나물 위주로 가볍게 맞춘 구성"
+   },
+   {
+    "day": "목",
+    "menu": [
+     "오곡밥",
+     "맑은콩나물국",
+     "닭데리야끼구이",
+     "청경채굴소스볶음",
+     "시금치겉절이",
+     "석박지"
+    ],
+    "note": "저지방 닭구이에 섬유질 많은 볶음을 곁들이고 맑은 국으로 국물 부담을 줄인 구성"
+   },
+   {
+    "day": "금",
+    "menu": [
+     "오곡밥",
+     "근대고추장국",
+     "저당 닭강정",
+     "느타리야채볶음",
+     "—",
+     "백김치"
+    ],
+    "note": "특식 닭강정이 주인공이라 국과 김치를 담백하게 하고 부찬을 하나만 두어 과하지 않게 한 구성"
+   }
+  ]
+ }
+}

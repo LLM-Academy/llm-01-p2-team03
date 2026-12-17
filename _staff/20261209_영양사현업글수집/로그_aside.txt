@@ -1,0 +1,2248 @@
+Aside isn't running. Opening it in the background...
+created new session: yO6SJbgAsM4I7s6P
+
+write_todos(todos: [
+       { id: '1', content: '검색어를 네 묶음으로 나눠 갤러리 검색과 관련 글 수집', status: 'in_progress' },
+       { id: '2', content: '수집 기록을 원문 근거 중심으로 검토하고 중복 제거', status: 'pending' },
+       { id: '3', content: '분류별 집계와 한계, 전체 기록표 보고', status: 'pending' }
+     ])
+
+ > Todo list updated:
+- [in_progress] 1: 검색어를 네 묶음으로 나눠 갤러리 검색과 관련 글 수집
+- [pending] 2: 수집 기록을 원문 근거 중심으로 검토하고 중복 제거
+- [pending] 3: 분류별 집계와 한계, 전체 기록표 보고
+
+subagent(action: 'spawn',
+     description: '위탁·산업체 검색 조사',
+     subagent_profile: 'default',
+     run_in_background: true,
+     prompt: '독립 수집 담당 1. 사용자 지시를 정확히 준수해 디시인사이드 영양사 마이너 갤러리 https://gall.dcinside.com/mgallery/board/lists/?id=dietician 에서 다음 5개 검색어를 각각 제목+내용으로 검색하고 검색 결과 앞쪽 2페이지까지 보라: 위탁, 산업체, 구내식당, 사업장, 식단. 제목으로 관련성이 있어 보이는 글만 열어 본문과 댓글에서 기록한다. 로그인, 게시·추천, 양식 제출, 파일 다운로드, 다른 사이트, 캡차 해결 절대 금지. 검색도 HTML 양식 제출하지 말 것: 실제 관찰한 해당 사이트 검색 링크 또는 검색 폼의 action/필드/옵션으로 확인 가능한 GET 주소를 직접 탐색하는 방법만 허용, 근거 없으면 검색이 막혔다고 보고. 사용자 요청상의 행 스키마: URL, 날짜 YYYY-MM-DD, job(영양사/조리사·조리원/급식 이용자/고객사 담당자/영양사 준비생·학생/알 수 없음), setting(산업체 위탁/산업체 직영/학교/병원/어린이집·복지시설/기타/알 수 없음), company_type(대형 위탁업체/중소 위탁업체/직영/알 수 없음, 업체명 밝혔으면 포함), evidence(소속 직접 밝힌 원문 40자 이하; 없으면 공란), topics(Q1 식단 작성 시간·반복/Q2 고객사 건강식·저염·저당·영양가 표시·근거 서류 요구/Q3 영양가 지표와 상세도/Q4 식단·영양계산 프로그램 불만/Q5 원가·반복·기호·조리인력·발주 제약/Q6 식단표 출력·게시·결재·보고 형식/기타), 한 문장 summary, 원문 그대로 40자 이하 quote, 댓글에서 같은/다른 의견 있으면 한 줄 요약 아니면 공란. 분류는 작성자가 직접 밝힌 사실만, 추측 금지, 업체 유형·산업체 위탁은 두 부분 모두 근거 없으면 알 수 없음. 닉네임/아이디/IP/실명/근무지 지명/연락처 수집·반환 금지. 실제 게시글 원문과 댓글 검토, URL 중복 제거. 최대 38개의 관련 글을 찾으면 멈추고 각 검색어의 페이지 완료 여부 및 중단 위치를 명시. 검색별 결과 페이지 수와 연 글 수 및 삭제 등 실패도 따로 기록. 네 에이전트가 함께 실행되므로 한꺼번에 탭을 몰아 열지 않고 전체 페이지 열기 간격을 최소 2초로 지키기 위해 탐색·글 클릭 등 사이트 페이지 전환은 UTC Unix 시간 초 기준 12초마다 초 modulo 12 = 0인 슬롯에서만 시작하라. 슬롯을 놓쳤으면 다음 12초를 기다려라. 한 슬롯에 페이지 전환 한 번만, 1개 탭만 사용하라. 매 사이트 전환 직전 공유 중지 파일 C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_yO6SJbgAsM4I7s6P\\tmp\\dc_stop.txt 존재 여부를 fs로 검사하고 존재하면 즉시 중단하라. 캡차, 본인확인, 접속 차단, 명백한 우회금지 경고 발견 시 해결·우회하지 말고 해당 파일을 생성하여 다른 에이전트도 중단하게 하고 정확한 상황 보고. 글 화면의 원문 문장은 짧게 그대로 인용하고, 모든 기록과 수치 및 상세 한계를 최종 결과에 빠짐없이 반환하라.') [call_a284fac737c347349ed298ad07285c83]
+
+subagent(action: 'spawn',
+     description: '식단표·영양 계산 조사',
+     subagent_profile: 'default',
+     run_in_background: true,
+     prompt: '독립 수집 담당 2. 사용자 지시를 정확히 준수해 디시인사이드 영양사 마이너 갤러리 https://gall.dcinside.com/mgallery/board/lists/?id=dietician 에서 다음 5개 검색어를 각각 제목+내용으로 검색하고 검색 결과 앞쪽 2페이지까지 보라: 식단표, 식단가, 영양가, 영양계산, 칼로리. 제목으로 관련성이 있어 보이는 글만 열어 본문과 댓글에서 기록한다. 로그인, 게시·추천, 양식 제출, 파일 다운로드, 다른 사이트, 캡차 해결 절대 금지. 검색도 HTML 양식 제출하지 말 것: 실제 관찰한 해당 사이트 검색 링크 또는 검색 폼의 action/필드/옵션으로 확인 가능한 GET 주소를 직접 탐색하는 방법만 허용, 근거 없으면 검색이 막혔다고 보고. 사용자 요청상의 행 스키마: URL, 날짜 YYYY-MM-DD, job(영양사/조리사·조리원/급식 이용자/고객사 담당자/영양사 준비생·학생/알 수 없음), setting(산업체 위탁/산업체 직영/학교/병원/어린이집·복지시설/기타/알 수 없음), company_type(대형 위탁업체/중소 위탁업체/직영/알 수 없음, 업체명 밝혔으면 포함), evidence(소속 직접 밝힌 원문 40자 이하; 없으면 공란), topics(Q1 식단 작성 시간·반복/Q2 고객사 건강식·저염·저당·영양가 표시·근거 서류 요구/Q3 영양가 지표와 상세도/Q4 식단·영양계산 프로그램 불만/Q5 원가·반복·기호·조리인력·발주 제약/Q6 식단표 출력·게시·결재·보고 형식/기타), 한 문장 summary, 원문 그대로 40자 이하 quote, 댓글에서 같은/다른 의견 있으면 한 줄 요약 아니면 공란. 분류는 작성자가 직접 밝힌 사실만, 추측 금지, 업체 유형·산업체 위탁은 두 부분 모두 근거 없으면 알 수 없음. 닉네임/아이디/IP/실명/근무지 지명/연락처 수집·반환 금지. 실제 게시글 원문과 댓글 검토, URL 중복 제거. 최대 38개의 관련 글을 찾으면 멈추고 각 검색어의 페이지 완료 여부 및 중단 위치를 명시. 검색별 결과 페이지 수와 연 글 수 및 삭제 등 실패도 따로 기록. 네 에이전트가 함께 실행되므로 한꺼번에 탭을 몰아 열지 않고 전체 페이지 열기 간격을 최소 2초로 지키기 위해 탐색·글 클릭 등 사이트 페이지 전환은 UTC Unix 시간 초 기준 12초마다 초 modulo 12 = 3인 슬롯에서만 시작하라. 슬롯을 놓쳤으면 다음 12초를 기다려라. 한 슬롯에 페이지 전환 한 번만, 1개 탭만 사용하라. 매 사이트 전환 직전 공유 중지 파일 C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_yO6SJbgAsM4I7s6P\\tmp\\dc_stop.txt 존재 여부를 fs로 검사하고 존재하면 즉시 중단하라. 캡차, 본인확인, 접속 차단, 명백한 우회금지 경고 발견 시 해결·우회하지 말고 해당 파일을 생성하여 다른 에이전트도 중단하게 하고 정확한 상황 보고. 글 화면의 원문 문장은 짧게 그대로 인용하고, 모든 기록과 수치 및 상세 한계를 최종 결과에 빠짐없이 반환하라.') [call_0c6a74075b3140deaa4b11c82f559f30]
+
+subagent(action: 'spawn',
+     description: '저염·건강식 검색 조사',
+     subagent_profile: 'default',
+     run_in_background: true,
+     prompt: '독립 수집 담당 3. 사용자 지시를 정확히 준수해 디시인사이드 영양사 마이너 갤러리 https://gall.dcinside.com/mgallery/board/lists/?id=dietician 에서 다음 5개 검색어를 각각 제목+내용으로 검색하고 검색 결과 앞쪽 2페이지까지 보라: 나트륨, 저염, 당뇨, 건강식, 고객사. 제목으로 관련성이 있어 보이는 글만 열어 본문과 댓글에서 기록한다. 로그인, 게시·추천, 양식 제출, 파일 다운로드, 다른 사이트, 캡차 해결 절대 금지. 검색도 HTML 양식 제출하지 말 것: 실제 관찰한 해당 사이트 검색 링크 또는 검색 폼의 action/필드/옵션으로 확인 가능한 GET 주소를 직접 탐색하는 방법만 허용, 근거 없으면 검색이 막혔다고 보고. 사용자 요청상의 행 스키마: URL, 날짜 YYYY-MM-DD, job(영양사/조리사·조리원/급식 이용자/고객사 담당자/영양사 준비생·학생/알 수 없음), setting(산업체 위탁/산업체 직영/학교/병원/어린이집·복지시설/기타/알 수 없음), company_type(대형 위탁업체/중소 위탁업체/직영/알 수 없음, 업체명 밝혔으면 포함), evidence(소속 직접 밝힌 원문 40자 이하; 없으면 공란), topics(Q1 식단 작성 시간·반복/Q2 고객사 건강식·저염·저당·영양가 표시·근거 서류 요구/Q3 영양가 지표와 상세도/Q4 식단·영양계산 프로그램 불만/Q5 원가·반복·기호·조리인력·발주 제약/Q6 식단표 출력·게시·결재·보고 형식/기타), 한 문장 summary, 원문 그대로 40자 이하 quote, 댓글에서 같은/다른 의견 있으면 한 줄 요약 아니면 공란. 분류는 작성자가 직접 밝힌 사실만, 추측 금지, 업체 유형·산업체 위탁은 두 부분 모두 근거 없으면 알 수 없음. 닉네임/아이디/IP/실명/근무지 지명/연락처 수집·반환 금지. 실제 게시글 원문과 댓글 검토, URL 중복 제거. 최대 37개의 관련 글을 찾으면 멈추고 각 검색어의 페이지 완료 여부 및 중단 위치를 명시. 검색별 결과 페이지 수와 연 글 수 및 삭제 등 실패도 따로 기록. 네 에이전트가 함께 실행되므로 한꺼번에 탭을 몰아 열지 않고 전체 페이지 열기 간격을 최소 2초로 지키기 위해 탐색·글 클릭 등 사이트 페이지 전환은 UTC Unix 시간 초 기준 12초마다 초 modulo 12 = 6인 슬롯에서만 시작하라. 슬롯을 놓쳤으면 다음 12초를 기다려라. 한 슬롯에 페이지 전환 한 번만, 1개 탭만 사용하라. 매 사이트 전환 직전 공유 중지 파일 C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_yO6SJbgAsM4I7s6P\\tmp\\dc_stop.txt 존재 여부를 fs로 검사하고 존재하면 즉시 중단하라. 캡차, 본인확인, 접속 차단, 명백한 우회금지 경고 발견 시 해결·우회하지 말고 해당 파일을 생성하여 다른 에이전트도 중단하게 하고 정확한 상황 보고. 글 화면의 원문 문장은 짧게 그대로 인용하고, 모든 기록과 수치 및 상세 한계를 최종 결과에 빠짐없이 반환하라.') [call_535830263b3648b0a86e420d695f1372]
+
+subagent(action: 'spawn',
+     description: '클레임·업무도구 검색 조사',
+     subagent_profile: 'default',
+     run_in_background: true,
+     prompt: '독립 수집 담당 4. 사용자 지시를 정확히 준수해 디시인사이드 영양사 마이너 갤러리 https://gall.dcinside.com/mgallery/board/lists/?id=dietician 에서 다음 5개 검색어를 각각 제목+내용으로 검색하고 검색 결과 앞쪽 2페이지까지 보라: 클레임, 프로그램, 엑셀, 원가, 발주. 제목으로 관련성이 있어 보이는 글만 열어 본문과 댓글에서 기록한다. 로그인, 게시·추천, 양식 제출, 파일 다운로드, 다른 사이트, 캡차 해결 절대 금지. 검색도 HTML 양식 제출하지 말 것: 실제 관찰한 해당 사이트 검색 링크 또는 검색 폼의 action/필드/옵션으로 확인 가능한 GET 주소를 직접 탐색하는 방법만 허용, 근거 없으면 검색이 막혔다고 보고. 사용자 요청상의 행 스키마: URL, 날짜 YYYY-MM-DD, job(영양사/조리사·조리원/급식 이용자/고객사 담당자/영양사 준비생·학생/알 수 없음), setting(산업체 위탁/산업체 직영/학교/병원/어린이집·복지시설/기타/알 수 없음), company_type(대형 위탁업체/중소 위탁업체/직영/알 수 없음, 업체명 밝혔으면 포함), evidence(소속 직접 밝힌 원문 40자 이하; 없으면 공란), topics(Q1 식단 작성 시간·반복/Q2 고객사 건강식·저염·저당·영양가 표시·근거 서류 요구/Q3 영양가 지표와 상세도/Q4 식단·영양계산 프로그램 불만/Q5 원가·반복·기호·조리인력·발주 제약/Q6 식단표 출력·게시·결재·보고 형식/기타), 한 문장 summary, 원문 그대로 40자 이하 quote, 댓글에서 같은/다른 의견 있으면 한 줄 요약 아니면 공란. 분류는 작성자가 직접 밝힌 사실만, 추측 금지, 업체 유형·산업체 위탁은 두 부분 모두 근거 없으면 알 수 없음. 닉네임/아이디/IP/실명/근무지 지명/연락처 수집·반환 금지. 실제 게시글 원문과 댓글 검토, URL 중복 제거. 최대 37개의 관련 글을 찾으면 멈추고 각 검색어의 페이지 완료 여부 및 중단 위치를 명시. 검색별 결과 페이지 수와 연 글 수 및 삭제 등 실패도 따로 기록. 네 에이전트가 함께 실행되므로 한꺼번에 탭을 몰아 열지 않고 전체 페이지 열기 간격을 최소 2초로 지키기 위해 탐색·글 클릭 등 사이트 페이지 전환은 UTC Unix 시간 초 기준 12초마다 초 modulo 12 = 9인 슬롯에서만 시작하라. 슬롯을 놓쳤으면 다음 12초를 기다려라. 한 슬롯에 페이지 전환 한 번만, 1개 탭만 사용하라. 매 사이트 전환 직전 공유 중지 파일 C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_yO6SJbgAsM4I7s6P\\tmp\\dc_stop.txt 존재 여부를 fs로 검사하고 존재하면 즉시 중단하라. 캡차, 본인확인, 접속 차단, 명백한 우회금지 경고 발견 시 해결·우회하지 말고 해당 파일을 생성하여 다른 에이전트도 중단하게 하고 정확한 상황 보고. 글 화면의 원문 문장은 짧게 그대로 인용하고, 모든 기록과 수치 및 상세 한계를 최종 결과에 빠짐없이 반환하라.') [call_bccc130a79884daebe8f4dfc5f29e435]
+
+ > task_id: n5SSWBMM4xczUr2f
+status: running
+model: aside/normal
+you will be notified for result.
+
+ > task_id: 499t799K39kXXMre
+status: running
+model: aside/normal
+you will be notified for result.
+
+ > task_id: Ne7vMEsIiic1Zx2A
+status: running
+model: aside/normal
+you will be notified for result.
+
+ > task_id: z6sWVbfMGpWJnyeT
+status: running
+model: aside/normal
+you will be notified for result.
+
+repl(title: '조사 중단 신호 확인',
+     code: "console.log('time', new Date().toISOString()); try {console.log('stop signal', await fs.readFile('C:\\\\Users\\\\김우진\\\\.aside\\\\u\\\\0\\\\sessions\\\\2026-12-09_yO6SJbgAsM4I7s6P\\\\tmp\\\\dc_stop.txt','utf8'));} catch(e) {console.log('stop signal not present');}") [call_2b4dd2cb84f5412e9f3a683069933b5a]
+
+ > time 2026-12-09T02:58:37.451Z
+stop signal not present
+
+subagent_wait(task_ids: [ 'n5SSWBMM4xczUr2f', '499t799K39kXXMre', 'Ne7vMEsIiic1Zx2A', 'z6sWVbfMGpWJnyeT' ]) [call_6d08afcf6f5843ac9db3195e484df118]
+
+ > <subagent_result task_id="n5SSWBMM4xczUr2f" status="idle" model="aside/normal">
+## 수집 범위와 결과
+
+- 갤러리 검색 함수가 제목+내용 옵션 `search_subject_memo`와 검색어를 GET 주소로 조합하는 것을 확인하고, **검색 양식은 제출하지 않았습니다.**
+- 각 검색어의 갤러리 내부 결과는 모두 1페이지에 끝났고 2페이지 링크는 없었습니다. 사이트가 함께 표시한 **다른 갤러리의 검색결과는 제외**했습니다.
+- 게시글 10개를 열어 본문과 댓글을 확인했습니다. 그중 관련 글 8개를 기록하고 2개를 제외했습니다. 삭제·열람 실패는 없었습니다.
+- 사이트는 게시물을 **1만 개 단위로 검색**한다고 안내하므로 검색 색인의 완전성은 확인할 수 없습니다.
+- 공유 중지 파일은 종료 시 없었고, 캡차·본인확인·차단은 관찰되지 않았습니다. 탭은 닫았습니다.
+
+| 검색어 | 확인한 결과 페이지 | 갤러리 결과 수 | 연 글 수 | 완료 상태 |
+|---|---:|---:|---:|---|
+| 위탁 | 1 | 0 | 0 | 2페이지 없음 |
+| 산업체 | 1 | 2 | 2 | 2페이지 없음 |
+| 구내식당 | 1 | 4 | 2 | 2페이지 없음 |
+| 사업장 | 1 | 0 | 0 | 2페이지 없음 |
+| 식단 | 1 | 6 | 6 | 2페이지 없음 |
+
+구내식당 결과 중 복장과 자동차 노조에 관한 제목 2개는 관련성이 부족해 열지 않았습니다. 식단 결과 중 개인 다이어트 질문 1개와 본문에 텍스트 없이 이모지만 있는 글 1개는 열람 후 제외했습니다. 38개 상한에는 도달하지 않았습니다.
+
+## 관련 글 8건
+
+### 1. 산업체 신입 진입 질문
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=395&s_type=search_subject_memo&s_keyword=%EC%82%B0%EC%97%85%EC%B2%B4&page=1
+- 날짜: 2024-07-19
+- job: 알 수 없음
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence:
+- topics: 기타
+- summary: 산업체에 30세 신입으로 들어가 일할 만한지 질문한다.
+- quote: “산업체에 30살이 신입으로 들어가도 할만함?”
+- 댓글: 일자리가 부족하지 않다는 답변과 30대 중반도 가능한지 묻는 댓글이 있다.
+
+### 2. 영양사 직업의 단가 압박
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=72&s_type=search_subject_memo&s_keyword=%EC%82%B0%EC%97%85%EC%B2%B4&page=1
+- 날짜: 2021-03-30
+- job: 알 수 없음
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence:
+- topics: Q5, 기타
+- summary: 영양사 지망자에게 낮은 보수와 대우, 책임, 단가 압박 등을 들어 진로를 재고하라고 권한다.
+- quote: “윗선에서는 단가압박에”
+- 댓글: 취업의 어려움을 호소하거나 해당 학과 진학을 비추천하는 의견이 있다.
+
+### 3. 구내식당 업체 변경과 영양사 고용
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=403&s_type=search_subject_memo&s_keyword=%EA%B5%AC%EB%82%B4%EC%8B%9D%EB%8B%B9&page=1
+- 날짜: 2024-10-16
+- job: 알 수 없음
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence:
+- topics: 기타
+- summary: 회사 구내식당 업체가 바뀌면 기존 영양사의 고용이 승계되는지 질문한다.
+- quote: “바뀐 구내식당 회사로 고용승계되는지”
+- 댓글: 기존 영양사가 기존 업체 소속이므로 교체되거나 전근한다는 의견이 있다.
+
+### 4. 영양사 보조 업무 질문
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=301&s_type=search_subject_memo&s_keyword=%EA%B5%AC%EB%82%B4%EC%8B%9D%EB%8B%B9&page=1
+- 날짜: 2024-03-03
+- job: 알 수 없음
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence:
+- topics: 기타
+- summary: 사기업 구내식당의 영양사 보조 아르바이트가 어떤 업무인지 묻는다.
+- quote: “식재료 나르고 양파까면 되는걸까요?”
+- 댓글: 서류 작성, 유통기한·재고 관리, 주문과 배식 보조 등의 경험이나 의견이 제시됐다.
+
+### 5. 중소급식회사 근무 경험
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=200&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1
+- 날짜: 2023-07-18
+- job: 알 수 없음
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence: “영양사는 아닌데 중소급식회사 다녔음”
+- topics: Q1, Q5
+- summary: 중소급식회사에서 일한 작성자는 메뉴 구성 시 인건비·고정경비·마진을 뺀 금액과 메뉴 중복 제한을 고려해야 한다고 설명한다.
+- quote: “심지어 중복메뉴는 들어가면 안됨(김치제외)”
+- 댓글: 한 영양사 경력자는 대체로 맞는 설명이라고 하면서 높은 성취를 보이는 경우는 극소수라는 의견을 덧붙였다.
+- 분류 한계: 중소급식회사 근무는 직접 밝혔지만, 위탁업체 여부는 직접 밝히지 않았다.
+
+### 6. 영양사 현장 업무와 인력 부담
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=199&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1
+- 날짜: 2023-07-09
+- job: 영양사
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence: “중소회사 영양사로 일해본”
+- topics: Q5, 기타
+- summary: 중소회사 영양사 경험을 바탕으로 현장·배식 업무와 인수인계 부족, 조리 업무 병행에 따른 인력 부담을 설명한다.
+- quote: “그만큼 일손 줄어서 헬임”
+- 댓글:
+- 분류 한계: 케이터링 업체와 공장 노동자를 언급하지만 산업체 위탁 관계를 직접 명시하지 않았다.
+
+### 7. 식단 단가 압박
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=77&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1
+- 날짜: 2021-04-29
+- job: 알 수 없음
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence:
+- topics: Q5
+- summary: 윗선의 단가 절감 압박에 따라 식단 지출을 줄이면 영양사가 부당한 비난을 받는다고 주장한다.
+- quote: “위에서 단가줄이라고 압박해서”
+- 댓글:
+
+### 8. 영양사 처우와 자동화 전망
+
+- URL: https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=66&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1
+- 날짜: 2021-01-31
+- job: 영양사
+- setting: 알 수 없음
+- company_type: 알 수 없음
+- evidence: “영양사 하다가 때려친게 신의한수다”
+- topics: 기타
+- summary: 전직 영양사라고 밝힌 작성자가 처우를 비판하고 식단·칼로리 계산은 AI가 더 잘할 것으로 예상한다.
+- quote: “칼로리 계산이랑 식단 짜는건”
+- 댓글: 낮은 임금에 동의하는 의견과 영양사로 일하며 고객에게 부당한 말을 들었다는 경험담이 있다.
+</subagent_result>
+
+<subagent_result task_id="499t799K39kXXMre" status="idle" model="aside/normal">
+## 독립 수집 결과: 검색 차단
+
+갤러리 목록은 열었지만, 허용된 근거로 검색용 GET 주소를 확인하지 못해 검색을 진행하지 않았다.
+
+- 검색 양식은 `method="post"`이고 명시적 `action`이 없었다.
+- 확인된 필드는 `search_keyword`, `search_type`이며 제목+내용 옵션값은 `search_subject_memo`였다. 이 정보만으로는 허용된 GET 주소를 확인할 수 없었다.
+- 목록 화면에서 실제 갤러리 검색 결과 링크도 발견하지 못했다.
+- 검색 양식 제출, 로그인, 게시·추천, 파일 다운로드, 캡차 해결은 하지 않았다.
+
+| 검색어 | 결과 페이지 확인 | 게시글 열기 | 상태 |
+|---|---:|---:|---|
+| 식단표 | 0페이지 | 0개 | 검색 시작 전 차단 |
+| 식단가 | 0페이지 | 0개 | 검색 시작 전 차단 |
+| 영양가 | 0페이지 | 0개 | 검색 시작 전 차단 |
+| 영양계산 | 0페이지 | 0개 | 검색 시작 전 차단 |
+| 칼로리 | 0페이지 | 0개 | 검색 시작 전 차단 |
+
+중단 위치는 갤러리 초기 목록의 검색 방식 확인 단계다. 결과 페이지와 게시글·댓글을 열지 못했으므로 반환할 행은 없고, 삭제 등 게시글 열기 실패도 확인된 것이 없다. 캡차·본인확인·접속 차단·우회금지 경고는 발견하지 않았으며 공유 중지 파일도 없었다. 초기 목록 전환은 지정 슬롯인 02:58:51 UTC에 시작했고, 작업 탭은 닫았다.
+</subagent_result>
+
+<subagent_result task_id="Ne7vMEsIiic1Zx2A" status="idle" model="aside/normal">
+**검색 차단: 수집된 글 0건.** 갤러리 첫 화면은 열렸지만, 관찰한 내부 검색 폼은 `method="post"`이고 명시된 `action`이 없었습니다. 제목+내용 옵션과 검색어 필드는 확인했으나, 허용된 근거로 검색용 GET 주소를 확정할 수 없었고 검색 링크도 관찰되지 않아 진행하지 않았습니다.
+
+| 검색어 | 확인한 결과 페이지 | 연 글 | 완료 여부 |
+|---|---:|---:|---|
+| 나트륨 | 0 | 0 | 검색 시작 전 중단 |
+| 저염 | 0 | 0 | 검색 시작 전 중단 |
+| 당뇨 | 0 | 0 | 검색 시작 전 중단 |
+| 건강식 | 0 | 0 | 검색 시작 전 중단 |
+| 고객사 | 0 | 0 | 검색 시작 전 중단 |
+
+검색 결과가 없다는 뜻은 아닙니다. 본문·댓글 미검토로 행 스키마에 반환할 자료가 없고, 삭제된 글 등 개별 열람 실패도 확인되지 않았습니다. CAPTCHA나 접속 차단은 관찰되지 않았으며, 첫 접속은 지정 슬롯에 시작하고 종료 후 탭을 닫았습니다.
+</subagent_result>
+
+<subagent_result task_id="z6sWVbfMGpWJnyeT" status="idle" model="aside/normal">
+## 수집 결과: 중복 제거 후 1건
+
+- **URL:** https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=200&s_type=search_subject_memo&s_keyword=%EC%97%91%EC%85%80&page=1
+- **날짜:** 2023-07-18
+- **job:** 알 수 없음. 작성자는 영양사가 아니며 급식회사 타 부서에서 일했다고 밝힘.
+- **setting:** 알 수 없음
+- **company_type:** 알 수 없음. 중소급식회사 재직은 밝혔으나 위탁 여부는 밝히지 않음.
+- **evidence:** “영양사는 아닌데 중소급식회사 다녔음”
+- **topics:** Q5 원가·반복·기호·조리인력·발주 제약
+- **summary:** 작성자는 메뉴 구성 시 인건비와 고정경비, 마진을 제외한 금액을 고려해야 하고 중복 메뉴도 피해야 한다고 설명했다.
+- **quote:** “심지어 중복메뉴는 들어가면 안됨(김치제외)”
+- **댓글:** 한 댓글은 글의 내용에 대체로 동의하면서도 해당 사례가 극히 소수에 해당한다고 덧붙였다.
+
+## 검색 범위와 실패 내역
+
+각 검색어의 갤러리 내부 결과 첫 페이지를 확인했다. 모두 두 번째 갤러리 내부 결과 페이지가 제공되지 않아 추가 페이지는 없었다. 다른 갤러리의 자동 표시 결과는 제외했다.
+
+| 검색어 | 확인한 결과 페이지 | 내부 결과 게시글 | 연 글 | 게시글 열기 실패 |
+|---|---:|---:|---:|---:|
+| 클레임 | 1 | 0 | 0 | 0 |
+| 프로그램 | 1 | 0 | 0 | 0 |
+| 엑셀 | 1 | 1 | 1 | 0 |
+| 원가 | 1 | 0 | 0 | 0 |
+| 발주 | 1 | 0 | 0 | 0 |
+
+- 모든 검색어에서 첫 페이지 검토를 마쳤고, 2페이지가 없어 그 지점에서 종료했다. 삭제된 글이나 열기 실패는 없었다.
+- 사이트는 게시물을 **1만 개 단위로 검색**한다고 안내했다.
+- 검색 폼 자체는 POST로 표시되지만, 버튼의 사이트 검색 함수가 선택된 `search_subject_memo`와 검색어로 GET 주소를 구성하는 것을 확인하고 직접 탐색했다. 양식은 제출하지 않았다.
+- 보조 페이지 목록 선택자 조회가 한 차례 실패했으며, 이후 실제 DOM 구조로 확인했다. 이는 사이트 접속이나 게시글 열기 실패는 아니다.
+- 캡차, 본인확인, 접속 차단 또는 우회금지 경고는 관찰되지 않았다. 공유 중지 파일도 종료 시 없었다. 수집용 탭은 닫았다.
+</subagent_result>
+
+subagent(action: 'resume',
+     task_id: '499t799K39kXXMre',
+     prompt: '다른 담당자가 이 갤러리 검색 버튼의 사이트 검색 함수가 search_subject_memo와 검색어를 GET 주소로 구성하는 코드를 관찰했다고 보고했다. 실제 사이트의 그 함수 구현을 직접 확인하고 확인된 주소만 브라우저 탐색으로 사용해, 원래 배정된 식단표·식단가·영양가·영양계산·칼로리 5개를 끝까지 조사하라. 양식 제출 금지 및 모든 나머지 지시는 그대로 유지, 슬롯 modulo 12=3, 중단 파일 검사도 유지하라. 다른 갤러리 결과는 제외하고 1만개 단위 검색 등 범위 한계를 상세히 보고하라.') [call_143036d40e854f4cb913282662dd07d8]
+
+subagent(action: 'resume',
+     task_id: 'Ne7vMEsIiic1Zx2A',
+     prompt: '다른 담당자가 이 갤러리 검색 버튼의 사이트 검색 함수가 search_subject_memo와 검색어를 GET 주소로 구성하는 코드를 관찰했다고 보고했다. 실제 사이트의 그 함수 구현을 직접 확인하고 확인된 주소만 브라우저 탐색으로 사용해, 원래 배정된 나트륨·저염·당뇨·건강식·고객사 5개를 끝까지 조사하라. 양식 제출 금지 및 모든 나머지 지시는 그대로 유지, 슬롯 modulo 12=6, 중단 파일 검사도 유지하라. 다른 갤러리 결과는 제외하고 1만개 단위 검색 등 범위 한계를 상세히 보고하라.') [call_6f063e8b4b8240598350238b08d59a82]
+
+ > task_id: 499t799K39kXXMre
+status: running
+model: aside/normal
+
+ > task_id: Ne7vMEsIiic1Zx2A
+status: running
+model: aside/normal
+
+write_todos(todos: [
+       { id: '1', content: '검색어를 네 묶음으로 나눠 갤러리 검색과 관련 글 수집', status: 'in_progress' },
+       { id: '2', content: '수집 기록을 원문 근거 중심으로 검토하고 중복 제거', status: 'in_progress' },
+       { id: '3', content: '분류별 집계와 한계, 전체 기록표 보고', status: 'pending' }
+     ]) [call_a5d2a57badbf47e5b17280347f900c4e]
+
+ > Todo list updated:
+- [in_progress] 1: 검색어를 네 묶음으로 나눠 갤러리 검색과 관련 글 수집
+- [in_progress] 2: 수집 기록을 원문 근거 중심으로 검토하고 중복 제거
+- [pending] 3: 분류별 집계와 한계, 전체 기록표 보고
+
+repl(title: '중복 글 원문 및 댓글 검증',
+     code: "async function gate0(){const target = Math.ceil((Date.now()+500)/12000)*12000; await sleep(target-Date.now()); try {await fs.access('C:\\\\Users\\\\김우진\\\\.aside\\\\u\\\\0\\\\sessions\\\\2026-12-09_yO6SJbgAsM4I7s6P\\\\tmp\\\\dc_stop.txt'); throw new Error('STOP signal');} catch(e){if(e.message==='STOP signal') throw e;}} await gate0(); await openTab('https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=200&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1'); const s200=await snapshot(page); console.log(s200);") [call_cf645fd6e3b748418c1a85ed12f7d0bc]
+
+ > [system] The REPL scope was reset since your last cell (6 min ago), so variables and helpers defined in earlier cells are gone. Define what you need again.
+✔︎ Opened a new tab and set it active: tabs[0], page → 영양사는 아닌데 중소급식회사 다녔음 - 영양사 마이너 갤러리 (https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=200&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=…)
+- title: "영양사는 아닌데 중소급식회사 다녔음 - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=200&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=…]
+- link "통합검색 바로가기" [ref=e1]
+- link "본문영역 바로가기" [ref=e2]
+- link "페이지 하단 게시물 리스트 바로가기" [ref=e3]
+- link "페이지 하단 로그인영역 바로가기" [ref=e4]
+- banner:
+  - heading "마이너 갤러리" [level=1]:
+    - link [ref=e5]
+    - link "마이너 갤러리" [ref=e6]
+  - search:
+    - textbox "갤러리 & 통합검색" [ref=e7] [placeholder="갤러리 & 통합검색"]
+    - button [ref=e8]
+  - link [ref=e9]
+  - list:
+    - listitem "갤러리" [ref=e10]:
+      - link "갤러리" [ref=e11]
+    - listitem "|미니갤" [ref=e12]:
+      - text: "|"
+      - link "미니갤" [ref=e13]
+    - listitem "|인물갤" [ref=e14]:
+      - text: "|"
+      - link "인물갤" [ref=e15]
+    - listitem "|갤로그" [ref=e16]:
+      - text: "|"
+      - link "갤로그" [ref=e17]
+    - listitem "|이벤트" [ref=e18]:
+      - text: "|"
+      - link "이벤트" [ref=e19]
+    - listitem "|디시콘" [ref=e20]:
+      - text: "|"
+      - link "디시콘" [ref=e21]
+    - listitem "로그인" [ref=e22]:
+      - link "로그인" [ref=e23]
+  - link "야간모드" [ref=e24]
+- navigation:
+  - list:
+    - listitem "갤러리" [ref=e25]:
+      - link "갤러리" [ref=e26]
+    - listitem "마이너갤" [ref=e27]:
+      - link "마이너갤" [ref=e28]
+    - listitem "미니갤" [ref=e29]:
+      - link "미니갤" [ref=e30]
+    - listitem "인물갤" [ref=e31]:
+      - link "인물갤" [ref=e32]
+    - listitem "갤로그" [ref=e33]:
+      - link "갤로그" [ref=e34]
+    - listitem "이벤트" [ref=e35]:
+      - link "이벤트" [ref=e36]
+    - listitem "디시콘" [ref=e37]:
+      - link "디시콘" [ref=e38]
+    - listitem "광고문의" [ref=e39]:
+      - link "광고문의" [ref=e40]
+  - text: "어제  804,832개  게시글 등록\n           어제  2,552,876개  댓글 등록\n           총 갤러리 수  99,404개"
+- heading "최근 방문" [level=3]
+- button [ref=e41]
+- button [ref=e42]
+- list:
+  - listitem "영양사" [ref=e43]:
+    - link "영양사" [ref=e44]
+    - text: "ⓜ"
+    - button [ref=e45]
+- button [ref=e46]
+- button "전체" [ref=e47]
+- main:
+  - region:
+    - banner:
+      - heading "영양사 갤러리" [level=2]:
+        - link "영양사 갤러리" [ref=e48]
+      - button "설정" [ref=e49]
+      - button "|갤주소 복사" [ref=e50]
+      - button "|이용안내" [ref=e51]
+      - button "|" [ref=e52]
+    - article
+    - article:
+      - form
+      - banner:
+        - heading [level=3]: "영양사는 아닌데 중소급식회사 다녔음"
+        - generic [ref=e53]:
+          - text: "ㅇㅇ(223.38)																		2023.07.18 14:13:37"
+          - button "스크랩" [ref=e54]
+          - text: "조회 5325\n								 추천 5"
+          - link "댓글 6" [ref=e55]
+      - text: "1. 식수에 따라 연봉책정되기 때문에 주2,주3 영양사는     연봉이 잘 안오름. 식단가가 올라도 잘 안오름     애초에 영양사를 단시간으로 뽑는 건 식수가 적어서임     월급 많이 받고싶으면 주5일 풀근무에 일식수 500식이상    (보통은 1000식 이상 이라더라)으로 가야 됨…[+2581 chars]"
+      - paragraph:
+        - image "고정닉"
+        - text: "0"
+      - button [ref=e56]
+      - button [ref=e57]
+      - text: "1"
+      - button "실베추" [ref=e58]
+      - button "펌 0" [ref=e59]
+      - button "공유" [ref=e60]
+      - button "스크랩" [ref=e61]
+      - button "신고" [ref=e62]
+      - generic [ref=e63]:
+        - text: "전체 댓글  6 개"
+        - radio "등록순" [ref=e64] [hidden] [checked]
+        - label "등록순" [ref=e65]
+        - radio "최신순" [ref=e66] [hidden]
+        - label "최신순" [ref=e67]
+        - radio "답글순" [ref=e68] [hidden]
+        - label "답글순" [ref=e69]
+        - button "새로고침" [ref=e70]
+        - list:
+          - listitem:
+            - generic "ㅇㅇ(118.235)" [ref=e71]
+            - generic "임상 영양사 어떰? 해외로 취직 고려중 - dc App" [ref=e72]
+            - text: "2023.07.19 13:32:45"
+            - button "삭제" [ref=e73]
+          - listitem:
+            - list:
+              - listitem:
+                - generic "ㅇㅇ(223.38)" [ref=e74]
+                - generic "임상영양사는 듣기로는 연봉도 많고 대우 괜찮다곤 했는데 텃새심하고 어쩌고해서 스트레스가 심하다 그런 얘긴 듣긴 했어 임상으로 빠지는 건 극소수라 실제로 같이 일해본 적은 없어서 구" [ref=e75]
+                - text: "2023.07.20 12:16:09"
+                - button "삭제" [ref=e76]
+              - listitem:
+                - generic "ㅇㅇ(121.159)" [ref=e77]
+                - generic [ref=e78]:
+                  - paragraph:
+                    - text: "유튜.브프리.미엄, 챗지피티, 넷.플 등 OTT 할인(최대70%) 🔽"
+                    - link "https://www.gamsgo.com/details/youtube/partner/DrKPG" [ref=e79]
+                - text: "2025.07.29 22:19:56"
+                - button "삭제" [ref=e80]
+          - listitem:
+            - generic "영갤러 1(106.101)" [ref=e81]
+            - generic "본인 대기업 영양사출신이고 맞는 얘기잘해놓음.근데 정말 미친듯이 열정 넘치고 멘탈 쎈 영양사중에서도0.1%얘기인듯. 그런분들은 같은 영양사 로서 다른업종에서도 성공하셨을분들." [ref=e82]
+            - text: "2023.12.26 19:36:31"
+            - button "삭제" [ref=e83]
+          - listitem:
+            - generic [ref=e84]:
+              - text: "ㅇㅇ"
+              - link "갤로그로 이동합니다." [ref=e85]:
+                - image "갤로그로 이동합니다." [ref=e86]
+            - generic "윤하 콘서트 곧 해. 규모 커서 좌석 충분해. 트와이스 역대 최다 관객수 콘서트인 레디투비콘이 매진되지않고 13,781명이었는데, 작년 윤하 연말콘은 21,718명을 기록.(출처:" [ref=e87]
+            - text: "2025.01.30 17:45:08"
+            - button "삭제" [ref=e88]
+          - listitem:
+            - generic "댓글돌이" [ref=e89]
+            - generic [ref=e90]:
+              - link [ref=e91]
+              - link "'솔로라서2' 클라라, 결혼 6년 만 이혼 심경 고백… \"좋으면 계속 살았죠\" 끝내 눈물" [ref=e92]
+              - text: "1/20"
+              - button [ref=e93]
+              - button [ref=e94]
+          - listitem:
+            - generic "하리(180.80)" [ref=e95]
+            - generic "댓글에 정답이 있네 영양사가 아니라 다른일을 했어도 성공했을 사람들이지 다만, 영양사가 접근성이 좋은것도 아닌거 같은데 사람이 많다보니 성공은 개뿔 자기 밥그릇 자기가 채우는것도 " [ref=e96]
+            - text: "2025.12.10 01:41:47"
+            - button "삭제" [ref=e97]
+        - text: "1"
+        - button "새로고침" [ref=e98]
+        - form
+        - text: "영갤러는 갤러리에서 권장하는 비회원 전용 갤닉네임입니다. (삭제 시 닉네임 등록 가능)"
+        - button [ref=e99]
+        - label
+        - textbox "영갤러" [ref=e100]
+        - button [ref=e101]
+        - textbox "비밀번호" [ref=e102] [placeholder="비밀번호"]
+        - label "타인의 권리를 침해하거나 명예를 훼손하는 댓글은 운영원칙 및 관련 법률에 제재를 받을 수 있습니다. Shift+Enter 키를 동시에 누르면 줄바꿈이 됩니다." [ref=e103]
+        - textbox [ref=e104]
+        - button "디시콘" [ref=e105]
+        - button "글자콘" [ref=e106]
+        - button "등록" [ref=e107]
+      - button "전체글" [ref=e108]
+      - button "개념글" [ref=e109]
+      - button "수정" [ref=e110]
+      - button "삭제" [ref=e111]
+      - button "글쓰기" [ref=e112]
+    - article:
+      - region:
+        - article:
+          - table:
+            - text: "갤러리 리스트\n								\n									\n																		\n									                        			\n                        												\n									\n									\n								\n								\n		…[+162 chars]"
+            - link "AI 가수가 판쳐도 절대 대체 못 할 것 같은 라이브 장인은?" [ref=e113]
+            - generic "운영자" [ref=e114]
+            - text: "26/12/07\n	-\n	-\n\n									\n																		\n									\n										399"
+            - link "좀 아는 영양사있냐" [ref=e115]: "식단 좀 아는 영양사있냐"
+            - link "[1]" [ref=e116]
+            - generic [ref=e117]:
+              - text: "미네소타거주흑인"
+              - link "갤로그로 이동합니다." [ref=e118]:
+                - image "갤로그로 이동합니다." [ref=e119]
+            - text: "24.08.25\n										 798\n										 0"
+            - link "영양사는 아닌데 중소급식회사 다녔음" [ref=e120]
+            - link "[6]" [ref=e121]
+            - generic "ㅇㅇ(223.38)" [ref=e122]
+            - text: "23.07.18\n										 5325\n										 5\n									\n																		\n									\n										 199"
+            - link "영양사가 이론이랑 실무랑 너무 달라서" [ref=e123]
+            - generic "ㅇㅇ(211.36)" [ref=e124]
+            - text: "23.07.09\n										 1422\n										 7\n									\n																		\n									\n										 77"
+            - link "영양사 현실...." [ref=e125]
+            - generic "ㅇㅇ(211.36)" [ref=e126]
+            - text: "21.04.29\n										 2115\n										 14\n									\n																		\n									\n										 69"
+            - link "짤 때 여기다 질문해도 되나영?" [ref=e127]: "식단  짤 때 여기다 질문해도 되나영?"
+            - generic "ㄷㅋ(121.124)" [ref=e128]
+            - text: "21.03.06\n										 206\n										 0\n									\n																		\n									\n										 66"
+            - link "영양사는 \"사\"자 들어가는 직업중에 제일 별로임" [ref=e129]
+            - link "[5]" [ref=e130]
+            - generic "ㄹㅋ(211.117)" [ref=e131]
+            - text: "21.01.31\n										 9497\n										 33"
+          - button "전체글" [ref=e132]
+          - button "개념글" [ref=e133]
+          - button "글쓰기" [ref=e134]
+          - text: "1"
+          - button "빠른 이동" [ref=e135]
+          - text: "게시물은 1만 개 단위로 검색됩니다."
+          - region:
+            - heading "게시물 검색결과" [level=3]
+            - table:
+              - text: "갤러리 리스트\n		\n		  \n		  \n		  \n		  \n		\n		\n		  \n			 번호\n			 제목\n			 갤러리\n			 날짜\n		  \n		\n		\n		\n						  \n			 3000"
+              - link "맛점하세요" [ref=e136]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2999"
+              - link "체중이 줄다가 는다" [ref=e137]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2998"
+              - link "\"빵 먹고나서 이 음료 한잔 드세요\" 혈당스파이크 막는데 큰 도움 됩니다." [ref=e138]
+              - text: "위크헬시\n			 26/12/09\n		  \n				  \n			 2997"
+              - link "좆이어트해야되는데 너무 하기싫어" [ref=e139]
+              - text: "BL소설\n			 26/12/09\n		  \n				  \n			 2996"
+              - link "점메추좀" [ref=e140]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2995"
+              - link "워렌버핏을 죽음으로 몰고간 이딴영상보면ㅈㄴ웃김" [ref=e141]: "워렌버핏을 죽음으로 몰고간  식단  이딴영상보면ㅈㄴ웃김"
+              - text: "편의점\n			 26/12/09\n		  \n				  \n			 2994"
+              - link "그나마 성공한 이 이거네" [ref=e142]: "그나마 성공한  식단 이 이거네"
+              - text: "편의점\n			 26/12/09\n		  \n				  \n			 2993"
+              - link "디저트 나이스" [ref=e143]
+              - text: "현대자동차 촉탁계약직\n			 26/12/09\n		  \n				  \n			 2992"
+              - link "나는 아구창윤식 다이어트 하는중" [ref=e144]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2991"
+              - link "아침 못햇는데 점심을 아침+해서먹나?" [ref=e145]: "아침 식단  못햇는데 점심을 아침+해서먹나?"
+              - text: "헬스보충제\n			 26/12/09\n		  \n				  \n			 2990"
+              - link "트레드밀) 런응애 5K 노말런,,," [ref=e146]
+              - text: "러닝\n			 26/12/09\n		  \n				  \n			 2989"
+              - link "한달간 케틀벨 후기" [ref=e147]
+              - text: "케틀벨\n			 26/12/09\n		  \n				  \n			 2988"
+              - link "ㅇㅊㅇ은 그냥 원론적인 얘기를 하는거임" [ref=e148]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2987"
+              - link "아구통교수님 우창윤원장님 둘이 합치면 되는거아님?" [ref=e149]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2986"
+              - link "나는 아구통 교수+ㅇㅊㅇ교수 말 모두 공감됨" [ref=e150]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2985"
+              - link "체지 10퍼 유지 평가좀" [ref=e151]: "체지 10퍼 유지  식단  평가좀"
+              - text: "보디빌딩\n			 26/12/09\n		  \n				  \n			 2984"
+              - link "오늘의" [ref=e152]: "오늘의 식단"
+              - text: "한국 메이드카페 갤러리\n			 26/12/09\n		  \n				  \n			 2983"
+              - link "요즘 무기력한 사람들 읽어보셈" [ref=e153]
+              - text: "독서\n			 26/12/09\n		  \n				  \n			 2982"
+              - link "아놀드 슈왈제네거가 왜 본처가 아닌 주방 아줌마랑 불륜 난 줄 아냐?" [ref=e154]
+              - text: "연애상담\n			 26/12/09\n		  \n				  \n			 2981"
+              - link "위고비 1달 후기" [ref=e155]
+              - text: "위고비\n			 26/12/09"
+            - text: "1"
+            - link "2" [ref=e156]
+            - link "3" [ref=e157]
+            - link "4" [ref=e158]
+            - link "5" [ref=e159]
+            - link "6" [ref=e160]
+            - link "7" [ref=e161]
+            - link "8" [ref=e162]
+            - link "9" [ref=e163]
+            - link "10" [ref=e164]
+            - link "11" [ref=e165]
+            - link "12" [ref=e166]
+            - link "13" [ref=e167]
+            - link "14" [ref=e168]
+            - link "15" [ref=e169]
+            - link "다음" [ref=e170]
+            - link "끝" [ref=e171]
+            - button "페이지 이동" [ref=e172]
+          - form:
+            - generic "제목+내용" [ref=e173]
+            - textbox "검색어 입력" [ref=e174]: "식단"
+            - button [ref=e175]
+      - region:
+        - link "로그인해 주세요." [ref=e176]
+        - link "즐겨찾기" [ref=e177]
+        - text: "|"
+        - link "스크랩" [ref=e178]
+        - text: "|"
+        - link "알림" [ref=e179]
+        - article:
+          - banner:
+            - heading "실시간 베스트" [level=3]:
+              - link "실시간 베스트" [ref=e180]
+            - text: "1/8"
+            - button [ref=e181]
+            - button [ref=e182]
+          - link "존 카맥 : AI 반대의 동기가 진심으로 궁금하다." [ref=e183]
+          - link "싱글벙글 중식 새송이덮밥 먹은 비건러" [ref=e184]
+          - list:
+            - listitem "티조)탄핵안에대한 한동훈의 반박" [ref=e185]:
+              - link "티조)탄핵안에대한 한동훈의 반박" [ref=e186]
+            - listitem "포수 골글 투표율.twt" [ref=e187]:
+              - link "포수 골글 투표율.twt" [ref=e188]
+            - listitem "박지원 검스 ( KBS 뉴스 9 )" [ref=e189]:
+              - link "박지원 검스 ( KBS 뉴스 9 )" [ref=e190]
+            - listitem "막내 PD 이사 가는데 따라가는 배우 정상훈..jpg" [ref=e191]:
+              - link "막내 PD 이사 가는데 따라가는 배우 정상훈..jpg" [ref=e192]
+            - listitem "의사가 말하는 최악의 자위 습관 TOP 5..jpg" [ref=e193]:
+... [snapshot truncated at 16 KiB; narrow it with { interactive: true }, selector or ref]
+
+repl(title: '원문과 분류 근거 확인',
+     code: "console.log(await page.locator('article').filter({has:page.getByRole('heading',{name:'영양사는 아닌데 중소급식회사 다녔음'})}).textContent());") [call_84e63952d8a4459bb3fa28df02f13b9c]
+
+ > 갤러리 본문 영역
+			
+				
+					
+						
+						
+												 영양사는 아닌데 중소급식회사 다녔음모바일에서 작성
+						
+						
+							
+								
+									ㅇㅇ(223.38)																		2023.07.18 14:13:37
+																	
+							
+							
+																스크랩
+																조회 5325
+								추천 5
+								댓글 6
+							
+						
+					
+					
+					if(window.UserMemo && typeof window.UserMemo.renderWriterMemoBadges === 'function') {
+						window.UserMemo.renderWriterMemoBadges('#container .gallview_head');
+					}
+					
+				
+				
+					
+						
+							
+							
+								
+									갤러리 상단 [설정 > 동영상 설정]에서자동 재생과 음소거 설정이 가능합니다.
+									닫기
+								
+							
+							
+(function () {
+    var safe = (window.dcAd && window.dcAd.safe == 1)
+        || (document.getElementById('chk_ad_safe') || {}).value == '1';
+
+    // ---- DOM 삽입 헬퍼 (현재 스크립트 위치 기준) ----
+    var anchor = document.currentScript;
+    function insertHTML(html) {
+        if (anchor && anchor.parentNode) anchor.insertAdjacentHTML('beforebegin', html);
+        else document.write(html); // currentScript 미지원 환경 폴백
+    }
+    function loadScript(src, async, crossOrigin) {
+        var s = document.createElement('script');
+        s.async = !!async;
+        if (crossOrigin) s.crossOrigin = crossOrigin;
+        s.src = src;
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
+        else document.head.appendChild(s);
+    }
+
+    if (!safe) {
+        // ---- 국내 광고 ----
+        insertHTML('<ins class="kakao_ad_area" style="display:none;"' +
+            ' data-ad-unit = "DAN-ublumcb7c7xu"' +
+            ' data-ad-width = "300"' +
+            ' data-ad-height = "250"><\/ins>');
+        loadScript('//t1.kakaocdn.net/kas/static/ba.min.js', true);
+        return;
+    }
+
+    // ---- 구글 광고 ----
+
+    insertHTML('<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-8171468792791627" data-ad-slot="9590488137" data-tag-src="gamtg"> <\/ins>');
+
+    loadScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-8171468792791627', true, 'anonymous');
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+})();
+(function (w, d) { var s = d.currentScript, t = s && s.previousElementSibling; if (!t || !("content" in t)) { return; } try { if (w.DCAdsSlot && w.DCAdsSlot("pc_zzal", s, t, "html")) { return; } } catch (e) {} d.write(t.innerHTML); })(window, document);														
+							1. 식수에 따라 연봉책정되기 때문에 주2,주3 영양사는    연봉이 잘 안오름. 식단가가 올라도 잘 안오름    애초에 영양사를 단시간으로 뽑는 건 식수가 적어서임    월급 많이 받고싶으면 주5일 풀근무에 일식수 500식이상    (보통은 1000식 이상 이라더라)으로 가야 됨    근데.. 요 몇년동안보니 단시간 근무하는 걸 굉장히 선호하더라    투잡삼아 다른데도 단시간 근무하고..     근데 이중근무는 하지마삼 나중에 크게 문제가 될 수 있음2. 병원이나 유치원근무하는 영양사는     이직하더라도 대부분 유치원이나 병원으로.. 취업해야함    일단 그 둘을 제외한 기업이나 학교로 가면     본인이 적응을 못함..3. 중소급식회사 중에도 탑찍은 곳들이 있음    그런 곳들은 선임도 괜춘하고 대부분 체계도 있고    좋다하더라.(난 안다녀봐서 모름)    그런데 대부분의 중소는 본사근무하는 영양사나    지점에서 일하는 영양사나 둘이 실력 비슷비슷함    아니 오히려 본사애들이 더 못할수도 있음ㅋㅋㅋ    본사운영팀 경험해 본 애들이 많지 않은데    지점 3년~5년 근무해보고    지점에 있기 싫어서 본사지원한 애들이 더 많고    대기업 출신이어도 급식운영이 아니라 위생이나 다른파트에    있던 사람들이 오는 경우도 있어서..    지점운영 경력이 짧거나 아예 없을수도 있음    오히려 실무를 잘 모르는 경우 많음    지점영양사가 실무 꽉 잡고 거래처 꽉 잡고있음     오히려 본사서 더 쩔쩔맨단소리임4. 한식조리사자격증 없는 영양사는 대부분 채용 안하려 함     조리사와 영양사 업무 동시에 시킨다고 싫어하는데     일하다보면 가끔 조리사나 찬모가 삔또상한다고      당일 내빼는 일이 있음;      그 때를 대비해서 음식 뺄 줄도 알아야 함..     조리실장이 짠 하고 나타나서 음식해주면 좋겠지만     구하기 개힘듦 당일 퇴사한 찬모땜에 미쳐버리는 줄;;      심지어 요즘 조리사들 밥할줄 모르는 애들도 많..(충격)     5. 영양사는 총괄관리자라 지점운영+손익관리를 할 줄 알아야됨    엑셀이랑 파워포인트 한글 워드는 할줄알아야하고    기본적인 노동법과 위생법도 숙지해야하고    식재료 관리와 인사관리에도 신경 써야함    메뉴를 짤때도 인건비와 고정경비 마진을 뺀    나머지 금액으로 계산하며 구성해야됨(이게 개빡셈)    심지어 중복메뉴는 들어가면 안됨(김치제외)     본사에서 식재료비 얼마까지 맞추라고 떽떽대는게 이거임    조식이든 석식이든 문제생기면 언제든 지점으로 달려가야 됨;;    그게 밤이든 새벽이든 휴가중이든.. 어쨌던 가야됨    못가면 전화라도 받아야하고..     일하다보면 지점에서 별 일이 다 있음.. 진짜로...     그리고 항상 좋게 마무리.. 어차피 업계 좁아서    계속 일한다면 어디서든 만날 사람들이고    필요하면 아는 찬모 조리원 조리사 다 동원해서    알아도보고 해야하는터라.. 평소에 평판도 잘 해놔야됨    손익관리가 곧 지점운영 능력이라 이거 잘하는 애들이    스카웃되고 계속 몸값높여 가는거임6. 본사근무보다 지점 근무가 백배정도 낫긴 함    이건 둘 다 해본 사람이 얘기해준거    실제로 나도 본사에 있다 지점 지원 나갔었는데    지점이 훨씬 좋긴했음ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ7. 이왕 다닐거면 중소보단 대기업 지점에 근무하는게     빡세더라도 매우 이롭다.    대기업빨이 생각보다 세다.       영양사는 생각보다 빡세게 일해야하는 직업임...        우아하게 칼출칼퇴.. 빨간날 쉬기 이런거 못함ㅋㅋㅋㅋㅋ        본사는 가능함 근데 그건 지점에서 힘들어도     열심히 근무해주시는 여러분 덕분이에요.     가끔 지점에서 휴가간다고 그러면     예전엔 본사인원이 들어가서     지점 근무하고 그랬는데...     요즘 본사근무자들이 그런거 안하려고 함;     그래서 한번씩 지점에서 빡쳐서 본사 아무개 뭐냐고    항의하기도;;;; 뭐 근데 내가 타부서에 힘없는데 뭘어쩌리    할수있는거 없지.. 그러다보면 지점 근무자가 관두고 뭐    그런거지.... 지점 근무자들은 생각보다 이직이 쉬운 것 같더라    나는 급식회사서 심지어 타부서인데도...    이래저래 일하다가 사람에 학을떼었지만...     일생일대의 원수도 만났지만    꽤 좋은 사람들도 만났었음...    이 일을 좋아하는 사람들은 꽤 애정갖고 잘하는데    (연봉 칠천밑으로는 쳐다도 안보는 분들임)    그분들이 하는 공통된 얘기가 있음        너무 쉽게 많은 걸 얻으려 하지마라,    이렇게 되기까지 매일 새벽 두시까지 일하며 공부했다    뭐든 쉽게 얻는 건 없다걍 전에 일하던 거 생각나서 써봤음 ㅎㅎㅎㅎㅎㅎ        							
+							
+							
+							
+							if(window.OutLink && typeof window.OutLink.renderOutLinkWarning === 'function') {
+								window.OutLink.renderOutLinkWarning('#container .write_div');
+							}
+							
+
+																					
+							<span class="num img" style="{{if onoff == 'OFF'}}display:none{{/if}}">
+								{{each(i, digit) no.toString().split('')}}
+									<em class="imgnum n${digit}"></em>
+								{{/each}}
+							</span>
+							<button class="btn sp_btnimg sunse${onoff.toLowerCase()}" style="display:{{if !btn}}none{{/if}}" onclick="img_numbering_toggle(this, 3, event)"></button>
+							{{if tip}}
+							<div id="dcimg_num_tip" class="tip_box2" onclick="img_numbering_tip();" style="cursor:pointer"><div class="inner"><p class="txt">마우스 커서를 올리면<br>이미지 순서를 ON/OFF 할 수 있습니다.</p></div></div>
+							{{/if}}
+							
+																					
+							<button class="btn btn_imgcmt img_comment_toggle sp_btnimg daesgeul${onoff.toLowerCase()}" style="display: none"></button>
+							
+														
+							var ck_img_numbering = get_cookie('img_numbering');
+							var ck_img_view_cnt = get_cookie('ck_img_view_cnt') || 0;
+							var img_numbering = ck_img_numbering || 1;	;
+							var onoff_txt = img_numbering == 1 ? 'ON' : 'OFF';
+							var numbering_cnt = 0;
+							var ck_img = 0;
+							
+							var ck_img_comment = get_cookie('img_comment'); //이미지 댓글 on / off
+							//console.log(ck_img_comment);
+							var img_comment = ck_img_comment || 1;	;
+							var img_cmt_onoff_txt = img_comment == 1 ? 'ON' : 'OFF';
+							//console.log(img_cmt_onoff_txt);
+							var show_img_cmt_btn = img_comment;
+
+							$(document).data('img_numbering', img_numbering);
+							
+							$('.writing_view_box img, .writing_view_box video').each(function(i) {
+								ck_img++;
+							});
+							
+							//console.log(ck_img);
+
+							if(ck_img <= 2) {
+								//console.log('이미지');
+								ck_img_view_cnt = parseInt(ck_img_view_cnt) + 1; 
+									
+								if(ck_img_view_cnt <= 4) {
+									document.cookie = "ck_img_view_cnt="+ ck_img_view_cnt +"; domain=.dcinside.com; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT;";
+								} 
+								
+								$('.writing_view_box img, .writing_view_box video').each(function(i) {
+									
+									var src_attr = $(this).prop('tagName') == 'VIDEO' ? 'data-src' : 'src';
+									var evt_attr = $(this).prop('tagName') == 'VIDEO' ? 'loadeddata' : 'load';
+									
+									if($(this).attr(src_attr).match(/dcimg[0-9]\.dcinside\.(com|co\.kr)\/viewimage\.php/)) {
+										$(this).data('numbering', ++numbering_cnt);
+										//console.log($(this).parent());
+										//console.log(src_attr);
+										if($(this).parent().attr('id') != 'zzbang_img' && !$(this).parent().hasClass('og-img')) {
+											$(this).on(evt_attr, function() {
+    											//console.log($(this));
+    											//console.log($(this).width());
+    											//console.log($(this).height());
+    											
+    											const style_w = parseFloat( $(this).css('width') );
+  												const style_h = parseFloat( $(this).css('height') );
+  												
+  												const block_img = $(this).is('[data-block]');
+  												
+  												//console.log(block_img);
+  											
+  											
+    											var small_class = '';
+    											
+    											if($(this).width() < 115 || $(this).height() < 110) {
+    												small_class = 'small';
+    											}
+    											
+    											if(style_w < 115 || style_h < 110) {
+													small_class = 'small';
+												}
+												
+												var div_display = '';
+												if($(this).css('display') == 'none' || block_img) {
+												
+													div_display = 'display:none;'
+												}
+											
+    											const no = $(this).data('numbering'); 
+    											    											$(this).wrap('<div class="img_area no' + no +'"><div class="imgwrap no'+ no +' '+ small_class +'" style = "'+div_display+'" onmouseover="window.img_numbering_toggle && img_numbering_toggle(this, 1, event)" onmouseout="window.img_numbering_toggle && img_numbering_toggle(this, 0, event)"></div></div>'); // [JS성능] 수정1 : view.js(defer) 실행 전 마우스 오버 오류 방지
+    																						
+    											    											    												let target_img_comment = `.writing_view_box .imgwrap.no${no}:has(img[data-fileno],video[data-fileno])`;
+    												if(small_class === 'small') {
+    													//target_img_comment = `.writing_view_box .img_area.no${no}:has(img[data-fileno],video[data-fileno])`;
+    												}
+    												
+    												$('#img_comment-tmpl').tmpl([{no: no,  onoff: img_cmt_onoff_txt, btn: show_img_cmt_btn, btn_small:small_class}]).appendTo(target_img_comment);
+    											    										}).each(function() {
+											  if(this.complete) {
+												  //$(this).trigger('load');
+											  }
+											});
+											
+										}
+									}
+								});	
+								
+								
+							} else {
+								$('.writing_view_box img, .writing_view_box video').each(function(i) {
+																		var src_attr = $(this).prop('tagName') == 'VIDEO' ? 'data-src' : 'data-original';
+									if(src_attr == 'data-original') {
+										if ($(this).attr(src_attr) === undefined) {
+											src_attr = 'src';
+										}
+									}
+																		var evt_attr = $(this).prop('tagName') == 'VIDEO' ? 'loadeddata' : 'load';
+									
+									if($(this).attr(src_attr).match(/dcimg[0-9]\.dcinside\.(com|co\.kr)\/viewimage\.php/)) {
+										if($(this).hasClass('og-img')) return true;
+										$(this).data('numbering', ++numbering_cnt);
+										//console.log($(this).attr('src'));
+										
+										//console.log($(this).css('display'));
+										//console.log($(this));
+										$(this).on(evt_attr, function() {
+											//console.log($(this).attr('src'));
+											var no = $(this).data('numbering'); 
+											var small_class = '';
+											var show_tip = ck_img_numbering == '' && no == 1;
+											var show_btn = show_tip;
+											
+											const block_img = $(this).is('[data-block]');
+											
+											//console.log($(this).attr('style'));
+											
+											const style_w = parseFloat( $(this).css('width') );
+  											const style_h = parseFloat( $(this).css('height') );
+  											
+  											//console.log(style_w,style_h);
+											
+											if($(this).width() < 115 || $(this).height() < 110) {
+												small_class = 'small';
+											}
+											
+											if(style_w < 115 || style_h < 110) {
+												
+												small_class = 'small';
+											}
+											
+											if($(this).width() < 212 || $(this).height() < 212) {
+												show_tip = false;
+											}
+											if(no == 1) {
+												ck_img_view_cnt = parseInt(ck_img_view_cnt) + 1; 
+												
+												if(ck_img_view_cnt > 4) {
+													show_tip = false;
+												} else {
+													document.cookie = "ck_img_view_cnt="+ ck_img_view_cnt +"; domain=.dcinside.com; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT;";
+												}
+											}
+											var div_display = '';
+											if($(this).css('display') == 'none' || block_img) {
+												
+												div_display = 'display:none;'
+											}
+																						$(this).wrap('<div class="img_area no' + no + '"><div class="imgwrap no'+ no +' '+ small_class +'" style = "'+div_display+'" onmouseover="window.img_numbering_toggle && img_numbering_toggle(this, 1, event)" onmouseout="window.img_numbering_toggle && img_numbering_toggle(this, 0, event)"></div></div>'); // [JS성능] 수정1 : view.js(defer) 실행 전 마우스 오버 오류 방지
+																				
+											
+											let target_img_number = `.writing_view_box .imgwrap.no${no}`;
+											
+																						if(small_class === 'small') {
+												//target_img_number = `.writing_view_box .img_area.no${no}`;
+												//console.log(target_img_number);
+											}
+																						$('#img_numbering-tmpl').tmpl([{no: no, onoff: onoff_txt, btn: show_btn, tip: show_tip}]).appendTo(target_img_number);
+											
+																																	let target_img_comment = `.writing_view_box .imgwrap.no${no}:has(img[data-fileno],video[data-fileno])`;
+											if(small_class === 'small') {
+												//target_img_comment = `.writing_view_box .img_area.no${no}:has(img[data-fileno],video[data-fileno])`;
+												//console.log(target_img_comment);
+											}
+											$('#img_comment-tmpl').tmpl([{no: no, onoff: img_cmt_onoff_txt, btn: show_img_cmt_btn,btn_small:small_class}]).appendTo(target_img_comment);
+																						$(this).unbind(evt_attr);
+										}).each(function() {
+											  if(this.complete) {
+												  $(this).trigger('load');
+											  }
+										});
+									}
+								});
+								
+							}						
+							
+							
+														
+						
+						
+						
+						
+		
+(function () {
+    var safe = (window.dcAd && window.dcAd.safe == 1)
+        || (document.getElementById('chk_ad_safe') || {}).value == '1';
+
+    // ---- DOM 삽입 헬퍼 (현재 스크립트 위치 기준) ----
+    var anchor = document.currentScript;
+    function insertHTML(html) {
+        if (anchor && anchor.parentNode) anchor.insertAdjacentHTML('beforebegin', html);
+        else document.write(html); // currentScript 미지원 환경 폴백
+    }
+    function loadScript(src, async, crossOrigin) {
+        var s = document.createElement('script');
+        s.async = !!async;
+        if (crossOrigin) s.crossOrigin = crossOrigin;
+        s.src = src;
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
+        else document.head.appendChild(s);
+    }
+
+    if (!safe) {
+        // ---- 국내 광고 ----
+        loadScript('https://ad.xc.netinsight.co.kr/xc/j/WxABrJ9K/x/fst', false);
+        return;
+    }
+
+    // ---- 구글 광고 ----
+
+    insertHTML('<ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-8171468792791627" data-ad-slot="1676414577" data-tag-src="gamtg"> <\/ins>');
+
+    loadScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-8171468792791627', true, 'anonymous');
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+})();
+	(function (d, s) { s = s || d.scripts[d.scripts.length - 1]; var h = s && s.previousElementSibling, t = h && h.querySelector("template"); if (!t) { return; } if (!("content" in t)) { h.style.display = ""; return; } try { if (window.DCAdsWingSide && DCAdsWingSide(s)) { return; } } catch (e) {} h.parentNode.removeChild(h); d.write(t.innerHTML); })(document, document.currentScript);					
+					
+					
+					
+						
+							추천검색
+						
+						
+					
+					
+					
+										
+										
+					window.DCAdsTextRow && DCAdsTextRow("pc_body_notice", document.currentScript, ".view_content_wrap .write_div");					
+	              	
+					
+	                  
+	                  						
+												
+													추천 비추천
+														
+							
+															
+									5
+									
+										
+	                						
+	            						
+										0
+									
+								
+								
+								    개념 추천
+								    								
+							
+																					
+															개념 비추천
+								
+									1
+								
+							
+														
+																					
+																								실베추
+																
+																펌 0
+								
+								공유
+																	스크랩
+																신고
+							
+						
+						
+							                
+	                                    
+                    					
+					
+										
+	
+(function () {
+    var safe = (window.dcAd && window.dcAd.safe == 1)
+        || (document.getElementById('chk_ad_safe') || {}).value == '1';
+
+    // ---- DOM 삽입 헬퍼 (현재 스크립트 위치 기준) ----
+    var anchor = document.currentScript;
+    function insertHTML(html) {
+        if (anchor && anchor.parentNode) anchor.insertAdjacentHTML('beforebegin', html);
+        else document.write(html); // currentScript 미지원 환경 폴백
+    }
+    function loadScript(src, async, crossOrigin) {
+        var s = document.createElement('script');
+        s.async = !!async;
+        if (crossOrigin) s.crossOrigin = crossOrigin;
+        s.src = src;
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
+        else document.head.appendChild(s);
+    }
+
+    if (!safe) {
+        // ---- 국내 광고 ----
+        loadScript('https://ad.xc.netinsight.co.kr/xc/j/ccDkYbfd/x/fst', false);
+        return;
+    }
+
+    // ---- 구글 광고 ----
+
+    insertHTML('<ins class="adsbygoogle" style="display:inline-block;width:970px;height:90px" data-ad-client="ca-pub-8171468792791627" data-ad-slot="9779213507" data-tag-src="gamtg"> <\/ins>');
+
+    loadScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-8171468792791627', true, 'anonymous');
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+})();
+(function (w, d) { var s = d.currentScript, t = s && s.previousElementSibling; if (!t || !("content" in t)) { return; } try { if (w.DCAdsSlot && w.DCAdsSlot("pc_body_reply", s, t, "html")) { return; } } catch (e) {} d.write(t.innerHTML); })(window, document);					
+														
+			
+									
+			
+
+	댓글 영역
+	
+		
+			
+				전체 댓글 6개
+				
+				
+                      
+                        
+                        
+                        등록순
+                      
+                      
+                        
+                        
+                        최신순
+                      
+                      
+                        
+                        
+                        답글순
+                      
+
+                    
+				
+				
+						
+						
+				
+				답글 펼침 설정
+			
+			
+				새로고침
+			
+		
+	ㅇㅇ(118.235)임상 영양사 어떰? 해외로 취직 고려중 - dc App2023.07.19 13:32:45삭제ㅇㅇ(223.38)임상영양사는 듣기로는 연봉도 많고 대우 괜찮다곤 했는데 텃새심하고 어쩌고해서 스트레스가 심하다 그런 얘긴 듣긴 했어 임상으로 빠지는 건 극소수라 실제로 같이 일해본 적은 없어서 구체적인 얘기는 못해주겠당..2023.07.20 12:16:09삭제ㅇㅇ(121.159)유튜.브프리.미엄, 챗지피티, 넷.플 등 OTT 할인(최대70%) 🔽https://www.gamsgo.com/details/youtube/partner/DrKPG2025.07.29 22:19:56삭제영갤러1(106.101)본인 대기업 영양사출신이고 맞는 얘기잘해놓음.근데 정말 미친듯이 열정 넘치고 멘탈 쎈 영양사중에서도0.1%얘기인듯. 그런분들은 같은 영양사 로서 다른업종에서도 성공하셨을분들.2023.12.26 19:36:31삭제ㅇㅇ 윤하 콘서트 곧 해. 규모 커서 좌석 충분해. 트와이스 역대 최다 관객수 콘서트인 레디투비콘이 매진되지않고 13,781명이었는데, 작년 윤하 연말콘은 21,718명을 기록.(출처: KOPIS) 체조경기장이라 시야도 다 좋아. 7집 리패키지 앨범 꼭 듣고와. 6집 리패키지, 4집도 듣고오면좋아. 3개 다 명반이니까 안오더라도 들어봐. "평생 남는 경험" 쌓길2025.01.30 17:45:08삭제댓글돌이'솔로라서2' 클라라, 결혼 6년 만 이혼 심경 고백… "좋으면 계속 살았죠" 끝내 눈물
+    	            							1/20
+    	                              			
+    	            								이전
+    	            								다음
+    	                              			
+    	                            		하리(180.80)댓글에 정답이 있네 영양사가 아니라 다른일을 했어도 성공했을 사람들이지 다만, 영양사가 접근성이 좋은것도 아닌거 같은데 사람이 많다보니 성공은 개뿔 자기 밥그릇 자기가 채우는것도 신기한 사람들이 있을뿐...2025.12.10 01:41:47삭제1새로고침
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+    	
+						
+			닉네임
+			영갤러는 갤러리에서 권장하는 비회원 전용갤닉네임입니다. (삭제 시 닉네임 등록 가능)닫기삭제갤닉네임 사용	
+		
+		
+			비밀번호
+			
+		
+					
+	
+		
+						
+									타인의 권리를 침해하거나 명예를 훼손하는 댓글은 운영원칙 및 관련 법률에 제재를 받을 수 있습니다.
+			Shift+Enter 키를 동시에 누르면 줄바꿈이 됩니다.
+						
+						
+								
+		
+			
+				디시콘
+												글자콘
+											
+			
+							등록
+								
+			
+		
+	
+
+
+
+
+<li id="reply_empty_${no}">
+	<div class="cmt_write_box small clear" id="cmt_write_box" data-no="${no}"  reply_no="${reply_no}">
+        		<div class="fl">
+								<div class="user_info_input{{if use_gall_nick == "Y"}} nomem_nick{{/if}}">
+				<label for="name_${no}" class="blind">닉네임</label>
+				<input id="gall_nick_name_${no}" type="text" name="gall_nick_name" maxlength = "20" value = "영갤러" readonly style="display:{{if use_gall_nick != "Y"}}none{{/if}}"><input type="text" id="name_${no}" placeholder="닉네임" maxlength="20" value="" style="display:{{if use_gall_nick == "Y"}}none{{/if}}" onkeyup="show_gall_nick_use_btn('reply',${no})"><button type="button" id="btn_gall_nick_name_x_${no}" class="btn_circledel" onclick="use_gall_nick_name('N','reply',${no},true)" style="display:{{if use_gall_nick != "Y"}}none{{/if}}"><span class="blind">삭제</span></button><button type="button" id="btn_gall_nick_name_y_${no}" class="btn_gallnickuse" onclick="use_gall_nick_name('Y','reply',${no},true)" style="display:none">갤닉네임 사용</button>			</div>
+			<div class="user_info_input">
+				<label for="password_${no}" class="blind">비밀번호</label>
+				<input type="password" id="password_${no}" placeholder="비밀번호">
+			</div>
+						        </div>
+		<div class="cmt_txt_cont">
+			<div class="cmt_write">
+				                								<textarea id="memo_${no}" maxlength="400" onclick="reply_length_count(${no})"></textarea>
+                			</div>
+			<div class="cmt_cont_bottm clear">
+				<div class="dccon_guidebox">
+				<button type="button" class="btn_white small tx_dccon " r_idx="${no}"  reply_no="${reply_no}"><em class="sp_img icon_dccon"></em>디시콘</button>
+                								<button type="button" class="btn_white small tx_txtcon"><em class="sp_img icon_txtdccon"></em>글자콘</button>
+											</div>
+            <div class="fr">
+                <!--<button class="btn_grey small comment_cancel" r_no="${no}" r-type="reply_empty_">취소</button>-->
+                                <button class="btn_blue btn_svc small repley_add" r_idx = "${no}"  reply_no="${reply_no}">등록</button>
+                		    </div>
+        </div>
+    </div>
+</li>
+
+
+
+<li class="modify" id="modi_${re_no}" data-type="${cmt_type}" data-no="${re_no}">
+    <div id="cmt_write_box" class="cmt_write_box ${small_class} clear">
+	   <div class="fl">
+	       <div class="user_info_input">
+	           <label for="user_nick" class="blind">${name}</label>
+               <input type="text" id="user_nick" value="${name}" placeholder="${name}" readonly>
+	       </div>
+        </div>
+	    <div class="cmt_txt_cont">
+            <div class="cmt_write">
+                <textarea id="memo_${re_no}" maxlength="400" onclick="reply_length_count(${re_no})">${memo}</textarea>
+	        </div>
+	        <div class="cmt_cont_bottm clear">
+		        <div class="fr">
+                    <button type="button" class="btn_grey small comment_cancel" r_no="${re_no}" r-type="modi_">취소</button>
+		            <button type="button" class="btn_blue small comment_update" r_no="${re_no}">수정</button>
+		        </div>
+            </div>
+        </div>
+    </div>
+</li>
+
+
+const use_gall_nick = get_gall_nick_info('use_yn');
+if(use_gall_nick == 'N') {
+    use_gall_nick_name('N','comment',200,false);
+    $("#use_gall_nick_reply").val('N'); //답글 용
+}
+	
+const use_gall_nick_tip = get_gall_nick_info('tip_box');
+if(use_gall_nick_tip == 'Y') $(".tip_nomem_nick").show();
+$(function() {
+	$("input[id^='name_']").keyup(function(e) {
+		const tagId = $(this).attr('id');
+		const _no = tagId.split('_')[1];
+		//console.log(_no);
+		show_gall_nick_use_btn('comment',_no);
+		
+    });
+    
+    if(use_gall_nick == 'N') show_gall_nick_use_btn('comment',200);
+    
+    
+});
+
+		
+
+
+
+
+<div class="cmt_write_box clear" id="img_cmt_write_box_${no}">
+    <div class="fl">
+		        <div class="user_info_input nomem_nick">
+            <label for="img_cmt_name_${no}" class="blind">닉네임</label>
+            <input id="gall_nick_name_${no}" type="text" name="gall_nick_name" maxlength = "20" value = "영갤러" readonly style="display:{{if use_gall_nick != "Y"}}none{{/if}}"><input type="text" id="img_cmt_name_${no}" placeholder="닉네임" maxlength="20" value="" style="display:{{if use_gall_nick == "Y"}}none{{/if}}" onkeyup="show_gall_nick_use_btn_img('image_comment',${no})"><button type="button" id="btn_gall_nick_name_img_x_${no}" class="btn_circledel" onclick="use_gall_nick_name_img('N','img_comment',${no},true)" style="display:{{if use_gall_nick != "Y"}}none{{/if}}"><span class="blind">삭제</span></button><button type="button" id="btn_gall_nick_name_img_y_${no}" class="btn_gallnickuse" onclick="use_gall_nick_name_img('Y','img_comment',${no},true)" style="display:none">갤닉네임 사용</button>		</div>
+		<div class="user_info_input">
+			<label for="img_cmt_password_${no}" class="blind">비밀번호</label>
+			<input type="password" id="img_cmt_password_${no}" placeholder="비밀번호">
+		</div>
+		    </div>
+    	<div class="cmt_txt_cont">
+        <div class="cmt_write">
+           <label for="cmt_textarea" class="cmt_textarea_label" onclick="$('.cmt_textarea_label').hide();$(this).siblings('textarea').focus();">
+           타인의 권리를 침해하거나 명예를 훼손하는 댓글은 운영원칙 및 관련 법률에 제재를 받을 수 있습니다.<br>
+            Shift+Enter 키를 동시에 누르면 줄바꿈이 됩니다.
+           </label>
+	       <textarea id="img_cmt_memo_${no}" maxlength="400" onfocus="$('.cmt_textarea_label').hide();"></textarea>
+		</div>
+		<div class="cmt_cont_bottm clear">
+            <div class="fr">
+				<button type="submit" class="btn_blue small btn_image_comment">등록</button>
+            </div>
+		</div>
+	</div>
+</div>
+
+
+
+<div id="reply_setting_lyr" class="pop_wrap type3" style="left:-1px;top:38px;display:">
+<div class="pop_content setting_reply">
+  <div class="pop_head"><h3>답글기본펼침</h3></div>
+  <div class="pop_info">
+	<p>답글을 기본 펼침으로 볼 수 있습니다.</p>
+  </div>
+  <div class="inner">
+	<div class="setting_option">
+	  <p>현재 갤러리</p>
+	  <div class="setting_onoff">
+		<button type="button" id="reply_set_gall_data" class="btn_reply_set_onoff sp_img ${cur_on_off}" data-id="${gall_id}" data-set="${cur_on_off}"><span class="blind">${cur_on_off}</span></button>
+	  </div>
+	</div>
+	<div class="setting_option">
+	  <p>전체 갤러리</p>
+	  <div class="setting_onoff">
+		<button type="button" id="reply_set_all_data" class="btn_reply_set_onoff sp_img ${all_on_off}" data-id="all" data-set="${all_on_off}"><span class="blind">${all_on_off}</span></button>
+	  </div>
+	</div>
+  </div>
+  <div class="btn_box">
+	<button type="button" class="btn_grey small btn_reply_setting_close">닫기</button>
+	<button type="button" class="btn_blue small btn_reply_setting_save">저장</button>
+  </div>
+</div>
+<button type="button" class="poply_bgblueclose btn_reply_setting_close"><span class="blind">알림 설정 레이어 닫기</span><em class="sp_img icon_bgblueclose"></em></button>
+</div>
+
+
+var _r = _d('RM=FPM06d4u4dMntQ+UEP+UtQ+QFPM=wQTu4RgntQgSFPM0EQ4uwdSKK');
+$(document).data('t_vch2', '');
+$(document).data('t_vch2_chk', '');
+$(document).data('gallery_id', 'dietician');
+$(document).data('article_no', '200');
+$(document).data('comment_id', 'dietician');
+$(document).data('comment_no', '200');
+var _TS_CMT_ = {"mode":2,"sitekey":"0x4AAAAAAFnqbCkoS0Oz593O","wait":20000};
+
+var keyword = getParameterByName('s_keyword');
+var s_type = getParameterByName('s_type');
+
+//console.log(s_type);
+/*if(s_type !== 'search_comment') {
+    const targets = document.querySelectorAll('.btn_recommend_box,.view_comment');
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // 요소가 화면에 보일 때 실행할 코드
+          console.log(`${entry.target.className} is in the viewport!`);
+    
+          // 필요하면 관찰 중지 (옵션)
+          observer.unobserve(entry.target);
+          viewComments(1, 'VIEW_PAGE');
+        }
+      });
+    }, { threshold: 0.5 }); // 50% 이상 보이면 실행
+	// 각 요소를 관찰
+	targets.forEach(target => observer.observe(target));
+} else {
+	//console.log('바로 노출');
+	viewComments(1, 'VIEW_PAGE');
+}*/
+viewComments(1, 'VIEW_PAGE');
+			
+			
+			
+	
+		전체글
+				개념글
+		
+  					
+	
+						수정		
+							삭제											글쓰기
+
+repl(title: '현업 영양사 글을 원문과 대조',
+     code: "await gate0(); await page.goto('https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=199&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1'); const s199=await snapshot(page,{selector:'main'}); console.log(s199); console.log('POST',await page.locator('.writing_view_box').innerText());") [call_ba8a5843de19473f87652d3b286b2dc4]
+
+ > - title: "영양사가 이론이랑 실무랑 너무 달라서 - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=199&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=…]
+- main:
+  - region:
+    - banner:
+      - heading "영양사 갤러리" [level=2]:
+        - link "영양사 갤러리" [ref=e1]
+      - button "설정" [ref=e2]
+      - button "|갤주소 복사" [ref=e3]
+      - button "|이용안내" [ref=e4]
+      - button "|" [ref=e5]
+    - article
+    - article:
+      - form
+      - banner:
+        - heading [level=3]: "영양사가 이론이랑 실무랑 너무 달라서"
+        - generic [ref=e6]:
+          - text: "ㅇㅇ(211.36)																		2023.07.09 23:09:43"
+          - button "스크랩" [ref=e7]
+          - text: "조회 1422\n								 추천 7"
+          - link "댓글 0" [ref=e8]
+      - text: "혹시 고민하는 학생 있으면 영양사가 실제로 어떤직업인지 알아보고 고르는게 좋을듯   내가 그랬었거든 식단짜주고 내가 해야하는 일만 하면 될줄 알았는데    학교에서 배우는 생물학이니 영양학이니 이런거보다 진짜 현장직 업무가 비율이 엄청 큼ㅋㅋㅋ   일단 내가 쓰는 글은 이게 무조건 옳다가 아니라 5개월 정도 인턴이나 중소회사 영양사로 일해본 진짜 뭣도아닌 새내기 식견에서 하는 말인거 알아주셈   나는 솔직히 지잡대에 학점 낮아서 뽑아주는 데로 간거라 케바케겠지만   전화로 인수인계받고 식수 천명짜리 케이터링 업체 뽑혀서 일 배우느라 엄청 고생했음...  잘 대해주시긴 하는데 회사 기록보고 예전에 나간 1인량대로 나가면 공장 노동자 아재들이 시벌 지맘대로 밥을 퍼가서 맨날 모자라다고 쌍욕날아온다고 하더라   그 다음 직장은 인턴이었는데 뚝배기를 주에 3번은 내서 배식때 항상 그릇옮기고 집게로 뚝배기 끓여서 내주고   맨날 음식 많이 퍼간다고 김치나 나물류만 빼고 전부 반찬그릇에 일일이 퍼줘서 배식해서 진짜 손 많이갔음...  이때 육체적으로 많이 힘들었었음 일할때마다 힘들다힘들다 옆에서 혼잣말하시는 조리원분들은 덤이고   이렇게 쓰면 헬같은데 내가 솔직히 직장에서 제대로 일을 배우거나 성실하게 영양사 준비한게 아니라 케바케가 심해서 이것도 모든데가 그렇진 않을거임...  근데 영양사라는 일 자체가 관리자라 지점 잘못 걸리면 농땡이 피우는 선임이나 아예 선임이 없는 곳 걸리거나   별 이상한 회사에 잘못끼어서 화난 조리원들 사이에 낑겨서 일하는 수 있으니까 근처 지인이던 영양사도우미던 인터뷰던 잘 알아보고 하는게 좋을거같음   그렇다고 너무 부정적으로 보지만은 말고ㅋㅋㅋ   옆에 조리원분들 푸념이랑 커뮤니티 글 너무 보니까 안그래도 몸이 힘들어 죽겠는데 더 어두워지더라   어느정돈 걸러듣고 아 이런점은 정상이 아니구나 아 이건 이렇게 대처하면 좋겠구나 이정도로만 생각하는게 좋을거같음   그리고 당연하다면 당연한 말인데 처음부터 1인업장은 추천하고 싶지 않음   하다못해 제대로 인수인계 해주는 곳으로 가고 영양사 선생님이 얼마나 가르쳐 주시냐 기간 면접 때 꼭 물어보셈   안그럼 인수인계를 하루동안 배우거나 전화로 받는 수 있음   절대 조양사(조리사+영양사) 시키려는 데는 가지마셈   돈을 그만큼 주지도 않을 뿐더러 그만큼 일손 줄어서 헬임   안그래도 나이많은 아지매들 죽어라 일하기 싫어하는데   자꾸 일 떠넘기려 할듯  							\n							\n							\n							\n\n																					\n																					\n														\n														\n						\n						\n						\n						\n								\n					\n					\n					\n					\n					\n										\n										\n										\n	              	\n					\n	                  \n	                  						\n												\n													\n														\n							\n															\n									 7"
+      - paragraph:
+        - image "고정닉"
+        - text: "0"
+      - button [ref=e9]
+      - button [ref=e10]
+      - text: "0"
+      - button "실베추" [ref=e11]
+      - button "펌 0" [ref=e12]
+      - button "공유" [ref=e13]
+      - button "스크랩" [ref=e14]
+      - button "신고" [ref=e15]
+      - generic [ref=e16]:
+        - text: "전체 댓글  0 개"
+        - radio "등록순" [ref=e17] [hidden] [checked]
+        - label "등록순" [ref=e18]
+        - radio "최신순" [ref=e19] [hidden]
+        - label "최신순" [ref=e20]
+        - radio "답글순" [ref=e21] [hidden]
+        - label "답글순" [ref=e22]
+        - button "새로고침" [ref=e23]
+        - form
+        - text: "영갤러는 갤러리에서 권장하는 비회원 전용 갤닉네임입니다. (삭제 시 닉네임 등록 가능)"
+        - button [ref=e24]
+        - label
+        - textbox "영갤러" [ref=e25]
+        - button [ref=e26]
+        - textbox "비밀번호" [ref=e27] [placeholder="비밀번호"]
+        - label "타인의 권리를 침해하거나 명예를 훼손하는 댓글은 운영원칙 및 관련 법률에 제재를 받을 수 있습니다. Shift+Enter 키를 동시에 누르면 줄바꿈이 됩니다." [ref=e28]
+        - textbox [ref=e29]
+        - button "디시콘" [ref=e30]
+        - button "글자콘" [ref=e31]
+        - button "등록" [ref=e32]
+      - button "전체글" [ref=e33]
+      - button "개념글" [ref=e34]
+      - button "수정" [ref=e35]
+      - button "삭제" [ref=e36]
+      - button "글쓰기" [ref=e37]
+    - article:
+      - region:
+        - article:
+          - table:
+            - text: "갤러리 리스트\n								\n									\n																		\n									                        			\n                        												\n									\n									\n								\n								\n									\n										 번호\n																				 제목\n										 글쓴이\n										 작성일\n										 조회\n										 추천\n									\n								\n								\n								    \n									\n	\n		 설문"
+            - link "AI 가수가 판쳐도 절대 대체 못 할 것 같은 라이브 장인은?" [ref=e38]
+            - generic "운영자" [ref=e39]
+            - text: "26/12/07\n	-\n	-\n\n									\n																		\n									\n										399"
+            - link "좀 아는 영양사있냐" [ref=e40]: "식단 좀 아는 영양사있냐"
+            - link "[1]" [ref=e41]
+            - generic [ref=e42]:
+              - text: "미네소타거주흑인"
+              - link "갤로그로 이동합니다." [ref=e43]:
+                - image "갤로그로 이동합니다." [ref=e44]
+            - text: "24.08.25\n										 798\n										 0\n									\n																		\n									\n										 200"
+            - link "영양사는 아닌데 중소급식회사 다녔음" [ref=e45]
+            - link "[6]" [ref=e46]
+            - generic "ㅇㅇ(223.38)" [ref=e47]
+            - text: "23.07.18\n										 5326\n										 5"
+            - link "영양사가 이론이랑 실무랑 너무 달라서" [ref=e48]
+            - generic "ㅇㅇ(211.36)" [ref=e49]
+            - text: "23.07.09\n										 1422\n										 7\n									\n																		\n									\n										 77"
+            - link "영양사 현실...." [ref=e50]
+            - generic "ㅇㅇ(211.36)" [ref=e51]
+            - text: "21.04.29\n										 2115\n										 14\n									\n																		\n									\n										 69"
+            - link "짤 때 여기다 질문해도 되나영?" [ref=e52]: "식단  짤 때 여기다 질문해도 되나영?"
+            - generic "ㄷㅋ(121.124)" [ref=e53]
+            - text: "21.03.06\n										 206\n										 0\n									\n																		\n									\n										 66"
+            - link "영양사는 \"사\"자 들어가는 직업중에 제일 별로임" [ref=e54]
+            - link "[5]" [ref=e55]
+            - generic "ㄹㅋ(211.117)" [ref=e56]
+            - text: "21.01.31\n										 9497\n										 33"
+          - button "전체글" [ref=e57]
+          - button "개념글" [ref=e58]
+          - button "글쓰기" [ref=e59]
+          - text: "1"
+          - button "빠른 이동" [ref=e60]
+          - text: "게시물은 1만 개 단위로 검색됩니다."
+          - region:
+            - heading "게시물 검색결과" [level=3]
+            - table:
+              - text: "갤러리 리스트\n		\n		  \n		  \n		  \n		  \n		\n		\n		  \n			 번호\n			 제목\n			 갤러리\n			 날짜\n		  \n		\n		\n		\n						  \n			 3000"
+              - link "맛점하세요" [ref=e61]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2999"
+              - link "체중이 줄다가 는다" [ref=e62]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2998"
+              - link "\"빵 먹고나서 이 음료 한잔 드세요\" 혈당스파이크 막는데 큰 도움 됩니다." [ref=e63]
+              - text: "위크헬시\n			 26/12/09\n		  \n				  \n			 2997"
+              - link "좆이어트해야되는데 너무 하기싫어" [ref=e64]
+              - text: "BL소설\n			 26/12/09\n		  \n				  \n			 2996"
+              - link "점메추좀" [ref=e65]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2995"
+              - link "워렌버핏을 죽음으로 몰고간 이딴영상보면ㅈㄴ웃김" [ref=e66]: "워렌버핏을 죽음으로 몰고간  식단  이딴영상보면ㅈㄴ웃김"
+              - text: "편의점\n			 26/12/09\n		  \n				  \n			 2994"
+              - link "그나마 성공한 이 이거네" [ref=e67]: "그나마 성공한  식단 이 이거네"
+              - text: "편의점\n			 26/12/09\n		  \n				  \n			 2993"
+              - link "디저트 나이스" [ref=e68]
+              - text: "현대자동차 촉탁계약직\n			 26/12/09\n		  \n				  \n			 2992"
+              - link "나는 아구창윤식 다이어트 하는중" [ref=e69]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2991"
+              - link "아침 못햇는데 점심을 아침+해서먹나?" [ref=e70]: "아침 식단  못햇는데 점심을 아침+해서먹나?"
+              - text: "헬스보충제\n			 26/12/09\n		  \n				  \n			 2990"
+              - link "트레드밀) 런응애 5K 노말런,,," [ref=e71]
+              - text: "러닝\n			 26/12/09\n		  \n				  \n			 2989"
+              - link "한달간 케틀벨 후기" [ref=e72]
+              - text: "케틀벨\n			 26/12/09\n		  \n				  \n			 2988"
+              - link "ㅇㅊㅇ은 그냥 원론적인 얘기를 하는거임" [ref=e73]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2987"
+              - link "아구통교수님 우창윤원장님 둘이 합치면 되는거아님?" [ref=e74]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2986"
+              - link "나는 아구통 교수+ㅇㅊㅇ교수 말 모두 공감됨" [ref=e75]
+              - text: "마운자로\n			 26/12/09\n		  \n				  \n			 2985"
+              - link "체지 10퍼 유지 평가좀" [ref=e76]: "체지 10퍼 유지  식단  평가좀"
+              - text: "보디빌딩\n			 26/12/09\n		  \n				  \n			 2984"
+              - link "오늘의" [ref=e77]: "오늘의 식단"
+              - text: "한국 메이드카페 갤러리\n			 26/12/09\n		  \n				  \n			 2983"
+              - link "요즘 무기력한 사람들 읽어보셈" [ref=e78]
+              - text: "독서\n			 26/12/09\n		  \n				  \n			 2982"
+              - link "아놀드 슈왈제네거가 왜 본처가 아닌 주방 아줌마랑 불륜 난 줄 아냐?" [ref=e79]
+              - text: "연애상담\n			 26/12/09\n		  \n				  \n			 2981"
+              - link "위고비 1달 후기" [ref=e80]
+              - text: "위고비\n			 26/12/09"
+            - text: "1"
+            - link "2" [ref=e81]
+            - link "3" [ref=e82]
+            - link "4" [ref=e83]
+            - link "5" [ref=e84]
+            - link "6" [ref=e85]
+            - link "7" [ref=e86]
+            - link "8" [ref=e87]
+            - link "9" [ref=e88]
+            - link "10" [ref=e89]
+            - link "11" [ref=e90]
+            - link "12" [ref=e91]
+            - link "13" [ref=e92]
+            - link "14" [ref=e93]
+            - link "15" [ref=e94]
+            - link "다음" [ref=e95]
+            - link "끝" [ref=e96]
+            - button "페이지 이동" [ref=e97]
+          - form:
+            - generic "제목+내용" [ref=e98]
+            - textbox "검색어 입력" [ref=e99]: "식단"
+            - button [ref=e100]
+      - region:
+        - link "로그인해 주세요." [ref=e101]
+        - link "즐겨찾기" [ref=e102]
+        - text: "|"
+        - link "스크랩" [ref=e103]
+        - text: "|"
+        - link "알림" [ref=e104]
+        - article:
+          - banner:
+            - heading "실시간 베스트" [level=3]:
+              - link "실시간 베스트" [ref=e105]
+            - text: "1/8"
+            - button [ref=e106]
+            - button [ref=e107]
+          - link "존 카맥 : AI 반대의 동기가 진심으로 궁금하다." [ref=e108]
+          - link "싱글벙글 중식 새송이덮밥 먹은 비건러" [ref=e109]
+          - list:
+            - listitem "티조)탄핵안에대한 한동훈의 반박" [ref=e110]:
+              - link "티조)탄핵안에대한 한동훈의 반박" [ref=e111]
+            - listitem "포수 골글 투표율.twt" [ref=e112]:
+              - link "포수 골글 투표율.twt" [ref=e113]
+            - listitem "박지원 검스 ( KBS 뉴스 9 )" [ref=e114]:
+              - link "박지원 검스 ( KBS 뉴스 9 )" [ref=e115]
+            - listitem "막내 PD 이사 가는데 따라가는 배우 정상훈..jpg" [ref=e116]:
+              - link "막내 PD 이사 가는데 따라가는 배우 정상훈..jpg" [ref=e117]
+            - listitem "의사가 말하는 최악의 자위 습관 TOP 5..jpg" [ref=e118]:
+              - link "의사가 말하는 최악의 자위 습관 TOP 5..jpg" [ref=e119]
+        - article:
+          - banner:
+            - heading "디시미디어" [level=3]:
+              - link "디시미디어" [ref=e120]
+            - heading "|디시이슈" [level=3]:
+              - text: "|"
+              - link "디시이슈" [ref=e121]
+            - text: "1/2"
+            - button [ref=e122]
+            - button [ref=e123]
+          - link "1 인플루언서 j.eeunyy 비키니 패션, 사랑스러운 컬러감 돋보이는 코디 3선" [ref=e124]
+          - link "2 채수아 연말 근황, 윙크 셀카와 리본 패션이 눈길 끈 이유" [ref=e125]
+          - list:
+            - listitem "제주서 3명 ‘사망’… 부검 실시" [ref=e126]:
+              - link "제주서 3명 ‘사망’… 부검 실시" [ref=e127]: "3 \n					제주서 3명 ‘사망’… 부검 실시"
+            - listitem "이광수, 유출 사태… 메시지 ‘삭제’" [ref=e128]:
+              - link "이광수, 유출 사태… 메시지 ‘삭제’" [ref=e129]: "4 \n					이광수, 유출 사태… 메시지 ‘삭제’"
+            - listitem "‘제자 성폭행 혐의’ 남경주, 끝까지 간다… ‘항소’" [ref=e130]:
+              - link "‘제자 성폭행 혐의’ 남경주, 끝까지 간다… ‘항소’" [ref=e131]: "5\n					‘제자 성폭행 혐의’ 남경주, 끝까지 간다… ‘항소’"
+        - article:
+          - banner:
+            - heading "개념글" [level=3]:
+              - link "개념글" [ref=e132]: "개념글[중소기업]"
+            - text: "1/25"
+            - button [ref=e133]
+            - button [ref=e134]
+          - list:
+            - listitem "오늘 점심때 있었던 일" [ref=e135]:
+              - link "오늘 점심때 있었던 일" [ref=e136]
+            - listitem "암만 xx소라도 06년생 여자애를 경리로 뽑아서" [ref=e137]:
+              - link "암만 xx소라도 06년생 여자애를 경리로 뽑아서" [ref=e138]
+            - listitem "충격인게 대기업 애들이 유머소재가 다양하더라" [ref=e139]:
+... [snapshot truncated at 16 KiB; narrow it with { interactive: true }, selector or ref]
+POST 혹시 고민하는 학생 있으면 영양사가 실제로 어떤직업인지 알아보고 고르는게 좋을듯
+내가 그랬었거든 식단짜주고 내가 해야하는 일만 하면 될줄 알았는데 
+학교에서 배우는 생물학이니 영양학이니 이런거보다 진짜 현장직 업무가 비율이 엄청 큼ㅋㅋㅋ
+
+
+일단 내가 쓰는 글은 이게 무조건 옳다가 아니라 5개월 정도 인턴이나 중소회사 영양사로 일해본 진짜 뭣도아닌 새내기 식견에서 하는 말인거 알아주셈
+
+
+나는 솔직히 지잡대에 학점 낮아서 뽑아주는 데로 간거라 케바케겠지만
+전화로 인수인계받고 식수 천명짜리 케이터링 업체 뽑혀서 일 배우느라 엄청 고생했음...
+잘 대해주시긴 하는데 회사 기록보고 예전에 나간 1인량대로 나가면 공장 노동자 아재들이 시벌 지맘대로 밥을 퍼가서 맨날 모자라다고 쌍욕날아온다고 하더라
+
+
+그 다음 직장은 인턴이었는데 뚝배기를 주에 3번은 내서 배식때 항상 그릇옮기고 집게로 뚝배기 끓여서 내주고
+맨날 음식 많이 퍼간다고 김치나 나물류만 빼고 전부 반찬그릇에 일일이 퍼줘서 배식해서 진짜 손 많이갔음...
+이때 육체적으로 많이 힘들었었음 일할때마다 힘들다힘들다 옆에서 혼잣말하시는 조리원분들은 덤이고
+
+
+이렇게 쓰면 헬같은데 내가 솔직히 직장에서 제대로 일을 배우거나 성실하게 영양사 준비한게 아니라 케바케가 심해서 이것도 모든데가 그렇진 않을거임...
+
+
+근데 영양사라는 일 자체가 관리자라 지점 잘못 걸리면 농땡이 피우는 선임이나 아예 선임이 없는 곳 걸리거나
+별 이상한 회사에 잘못끼어서 화난 조리원들 사이에 낑겨서 일하는 수 있으니까 근처 지인이던 영양사도우미던 인터뷰던 잘 알아보고 하는게 좋을거같음
+그렇다고 너무 부정적으로 보지만은 말고ㅋㅋㅋ
+옆에 조리원분들 푸념이랑 커뮤니티 글 너무 보니까 안그래도 몸이 힘들어 죽겠는데 더 어두워지더라
+어느정돈 걸러듣고 아 이런점은 정상이 아니구나 아 이건 이렇게 대처하면 좋겠구나 이정도로만 생각하는게 좋을거같음
+
+
+그리고 당연하다면 당연한 말인데 처음부터 1인업장은 추천하고 싶지 않음
+하다못해 제대로 인수인계 해주는 곳으로 가고 영양사 선생님이 얼마나 가르쳐 주시냐 기간 면접 때 꼭 물어보셈
+안그럼 인수인계를 하루동안 배우거나 전화로 받는 수 있음
+절대 조양사(조리사+영양사) 시키려는 데는 가지마셈
+돈을 그만큼 주지도 않을 뿐더러 그만큼 일손 줄어서 헬임
+안그래도 나이많은 아지매들 죽어라 일하기 싫어하는데
+자꾸 일 떠넘기려 할듯
+
+repl(title: '단가 압박과 업무 불만 원문 대조',
+     code: "for (const [id,url] of [['77','https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=77&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1'],['72','https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=72&s_type=search_subject_memo&s_keyword=%EC%82%B0%EC%97%85%EC%B2%B4&page=1'],['66','https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=66&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1']]) {await gate0(); await page.goto(url); const v=await snapshot(page,{selector:'.writing_view_box'}); console.log('POST',id,v); console.log('FULL',await page.locator('.writing_view_box').innerText());}") [call_a001becd26a544f086be50abd2495030]
+
+ > POST 77 - title: "영양사 현실.... - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=77&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1]
+- text: "위에서 단가줄이라고 압박해서 지출 줄여서 식단짜면 영양사가 뒷돈챙긴다고 욕먹음....당장 네이버기사나 sns만봐도 알수잇음....윗선?회사?얘기 1도없음 돈떼어먹었으ㅕㄴ 영양사하면서 살겠습니까....그 뒷돈 다챙겼으면 다음날 아침 사직서 냈겠지"
+FULL 위에서 단가줄이라고 압박해서 지출 줄여서 식단짜면
+영양사가 뒷돈챙긴다고 욕먹음....
+당장 네이버기사나 sns만봐도 알수잇음....윗선?회사?얘기 1도없음
+돈떼어먹었으ㅕㄴ 영양사하면서 살겠습니까....
+그 뒷돈 다챙겼으면 다음날 아침 사직서 냈겠지
+POST 72 @@ -1 +1 @@
+-- text: "위에서 단가줄이라고 압박해서 지출 줄여서 식단짜면 영양사가 뒷돈챙긴다고 욕먹음....당장 네이버기사나 sns만봐도 알수잇음....윗선?회사?얘기 1도없음 돈떼어먹었으ㅕㄴ 영양사하면서 살겠습니까....그 뒷돈 다챙겼으면 다음날 아침 사직서 냈겠지"
++- text: "제발 영양사 생각접으세요 박봉에 대우 별로에 책임질건 많고 여사들 텃새에 윗선에서는 단가압박에 산업체면 직원들한테 욕먹고 학교면 학부모한테 욕먹고 멘탈 약하면 견디기 힘든 직업입니다 잘해야 본전인 직업이예요 나이들어 여사님들 나이정도 되면 할만할수도 있지만  그때는 아마 영양사가 없어져있지않을까 생각이 드네요 만약 존재하더라도 4-5곳 공동관리해야 최저임금 겨우 받을거예요 내 재능을 기부하겠다 하면 오시고 아니면 제발 다른길 찾으세요...."
+
+FULL 제발 영양사 생각접으세요
+박봉에 대우 별로에 책임질건 많고
+여사들 텃새에 윗선에서는 단가압박에
+산업체면 직원들한테 욕먹고 학교면 학부모한테 욕먹고 멘탈 약하면 견디기 힘든 직업입니다
+잘해야 본전인 직업이예요
+나이들어 여사님들 나이정도 되면 할만할수도 있지만 
+그때는 아마 영양사가 없어져있지않을까 생각이 드네요
+만약 존재하더라도 4-5곳 공동관리해야 최저임금 겨우 받을거예요
+내 재능을 기부하겠다 하면 오시고 아니면 제발 다른길 찾으세요....
+POST 66 - title: "영양사는 "사"자 들어가는 직업중에 제일 별로임 - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=66&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1]
+- paragraph:
+  - image "viewimage.php?id=29b4d532ecd131a760&no=24b0d769e1d32ca73fec82fa11d028313f7ca0229f7ff0a914a04ad5fc5b9"
+- text: "별로라기보다 대학원 나와도 밥벌이 제대로 못하는 쓰레기통 같은 직업임 심지어 간호조무사도 ㅈㄴ 힘들지만 찍히는 월급부터 다름 중소기업 영양사 10년차 월급보면 간호조무사도 손잡고 펑펑울듯 미래에 가장 빨리 없어질 직업중 하나라고 생각함 칼로리 계산이랑 식단 짜는건 앞으로 지금도 그렇고 미래도 AI가 발전해서 훨씬잘함 할게없음 솔직히 인력관리 다른사람이 하면됨 ㅋ 그래서 빨리 손절하고 다른 직종타라..진짜..만약 당신이 남자라면..식영과출신 남자애들이 영양사 업종에서 진짜 손에 꼽을정도로 보기힘든건 직업자체 인식이 ㅄ이라 그럼 ㅋ밥해주는 남자? ㅋㅋㅋ 애초에 영양사 대우가 쓰레기임 우리나라는 다른나라처럼 체계적으로 영양에 대한 인식과 높은 수준의 교육을 받아야되는데 4년제나 2년제나 나오면 똑같은 영양사 ㅋㅋ 똑같은 대우 ㅋㅋ 간호사랑 지금 비슷함 근데 팩트는 똑똑한 애들은 식영과 안옴 ㅋㅋㅋㅋ 다 대가리 비어서 남편 잘만나서 파트타임 하려고 자빠져있지 ㅋㅋ 그냥 탈영양사가 답.난 진짜 20대 후반에 영양사 하다가 때려친게 신의한수다 너네 진자 빨리 늦기전에 (영양사 3년 이상) 다른거 찾아라.."
+FULL 
+
+
+
+
+
+별로라기보다 대학원 나와도 밥벌이 제대로 못하는 쓰레기통 같은 직업임
+
+
+
+
+심지어 간호조무사도 ㅈㄴ 힘들지만 찍히는 월급부터 다름
+
+
+
+
+중소기업 영양사 10년차 월급보면 간호조무사도 손잡고 펑펑울듯
+
+
+
+
+미래에 가장 빨리 없어질 직업중 하나라고 생각함
+
+
+
+
+칼로리 계산이랑 식단 짜는건 앞으로 지금도 그렇고 미래도 AI가 발전해서 훨씬잘함
+
+
+
+
+할게없음 솔직히 인력관리 다른사람이 하면됨 ㅋ
+
+
+
+
+그래서 빨리 손절하고 다른 직종타라..진짜..
+
+
+
+
+만약 당신이 남자라면..
+
+
+
+
+식영과출신 남자애들이 영양사 업종에서 진짜 손에 꼽을정도로 보기힘든건
+
+
+
+
+직업자체 인식이 ㅄ이라 그럼 ㅋ밥해주는 남자? ㅋㅋㅋ
+
+
+
+
+애초에 영양사 대우가 쓰레기임 우리나라는 다른나라처럼 체계적으로 영양에 대한 인식과 높은 수준의 교육을 받아야되는데
+
+
+
+
+4년제나 2년제나 나오면 똑같은 영양사 ㅋㅋ 똑같은 대우 ㅋㅋ 간호사랑 지금 비슷함
+
+
+
+
+근데 팩트는 똑똑한 애들은 식영과 안옴 ㅋㅋㅋㅋ 다 대가리 비어서 남편 잘만나서 파트타임 하려고 자빠져있지 ㅋㅋ
+
+
+
+
+그냥 탈영양사가 답.
+
+
+
+
+난 진짜 20대 후반에 영양사 하다가 때려친게 신의한수다
+
+
+
+
+너네 진자 빨리 늦기전에 (영양사 3년 이상) 다른거 찾아라..
+
+subagent_wait(task_ids: [ '499t799K39kXXMre', 'Ne7vMEsIiic1Zx2A' ]) [call_eb35154389c441c0b8e691640143c16e]
+
+ > <subagent_result task_id="499t799K39kXXMre" status="idle" model="aside/normal">
+## 수집 결과
+
+검색 결과의 갤러리 자체 목록을 기준으로 **게시글 2개를 열어 본문과 댓글을 확인**했다. URL 중복은 없었다.
+
+### 1. 식단가 검색
+
+- **URL:** https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=200&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8%EA%B0%80&page=1
+- **날짜:** 2023-07-18
+- **job:** 알 수 없음. 작성자는 영양사가 아니라고 밝혔다.
+- **setting:** 알 수 없음
+- **company_type:** 알 수 없음. 중소 급식회사라고 밝혔으나 위탁 여부는 직접 확인되지 않았다.
+- **evidence:** “영양사는 아닌데 중소급식회사 다녔음”
+- **topics:** Q5
+- **summary:** 작성자는 메뉴 구성 시 인건비·고정경비·마진을 제외한 금액과 식재료비 및 메뉴 중복 제약을 고려해야 한다고 설명했다.
+- **quote:** “심지어 중복메뉴는 들어가면 안됨(김치제외)”
+- **댓글:** 한 댓글은 글의 설명에 대체로 동의하면서도 높은 성과를 내는 영양사는 극소수라는 의견을 덧붙였다.
+
+### 2. 칼로리 검색
+
+- **URL:** https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=66&s_type=search_subject_memo&s_keyword=%EC%B9%BC%EB%A1%9C%EB%A6%AC&page=1
+- **날짜:** 2021-01-31
+- **job:** 영양사, 이전 종사
+- **setting:** 알 수 없음
+- **company_type:** 알 수 없음
+- **evidence:** “난 진짜 20대 후반에 영양사 하다가 때려친게 신의한수다”
+- **topics:** 기타
+- **summary:** 작성자는 영양사의 처우를 비판하고 칼로리 계산과 식단 작성은 AI가 더 잘할 것이라는 개인적 전망을 밝혔다.
+- **quote:** “미래도 AI가 발전해서 훨씬잘함”
+- **댓글:** 한 댓글은 시간제 채용이 임금 상승을 어렵게 한다는 의견을 냈고, 다른 댓글은 고객의 성별 관련 편견을 겪었다고 적었다.
+
+## 검색별 진행 및 한계
+
+| 검색어 | 확인한 갤러리 결과 페이지 | 갤러리 자체 검색 결과 | 연 글 | 완료 상태 |
+|---|---:|---:|---:|---|
+| 식단표 | 1 | 0개 | 0개 | 표시된 결과 끝 |
+| 식단가 | 1 | 1개 | 1개 | 1페이지만 표시 |
+| 영양가 | 1 | 3개 | 0개 | 1페이지만 표시. 제목상 관련성이 보이지 않아 열지 않음 |
+| 영양계산 | 1 | 0개 | 0개 | 표시된 결과 끝 |
+| 칼로리 | 1 | 2개 | 1개 | 1페이지만 표시. 개인 유지칼로리 질문은 제목상 제외 |
+
+다섯 검색 모두 갤러리 전용 **2페이지 링크가 표시되지 않았다**. 따라서 각각 첫 페이지와 표시된 끝까지 확인했으며, 38개 상한에 도달해 중단한 것은 아니다. 삭제·열기 실패는 없었다.
+
+사이트에는 **“게시물은 1만 개 단위로 검색됩니다”**라는 안내가 표시됐다. 결과가 없다는 것은 확인된 검색 구간과 사이트 검색 색인에서 결과가 표시되지 않았다는 뜻이지, 삭제된 글이나 색인에서 누락된 글까지 없음을 증명하지는 않는다. 아래에 별도로 표시된 타 갤러리 검색 결과와 광고는 제외했다.
+
+검색 함수가 `id`, `s_type`, 인코딩된 `s_keyword`를 GET 주소에 구성하는 것을 직접 확인해 사용했다. 양식은 제출하지 않았고, 캡차·본인확인·접속 차단·우회금지 경고는 발견하지 않았다. 지정된 슬롯과 공유 중지 파일 검사를 지켰으며 작업 탭은 닫았다.
+</subagent_result>
+
+<subagent_result task_id="Ne7vMEsIiic1Zx2A" status="idle" model="aside/normal">
+## 검색 범위와 결과
+
+사이트의 검색 함수가 `s_type=search_subject_memo`와 인코딩된 `s_keyword`를 갤러리 목록 GET 주소에 넣는 것을 직접 확인했습니다. 양식 제출 없이 검색했으며, 아래의 다른 갤러리 통합 검색 결과는 제외했습니다.
+
+| 검색어 | 갤러리 내부 결과 화면 | 해당 갤러리 글 | 연 글 | 2페이지 |
+|---|---:|---:|---:|---|
+| 나트륨 | 1 | 1 | 1 | 없음 |
+| 저염 | 1 | 0 | 0 | 없음 |
+| 당뇨 | 1 | 0 | 0 | 없음 |
+| 건강식 | 1 | 0 | 0 | 없음 |
+| 고객사 | 1 | 1 | 1 | 없음 |
+
+각 검색의 첫 결과 화면에서 해당 갤러리의 2페이지 링크가 없었습니다. 따라서 5개 검색 모두 **제공된 범위에서 종료**했습니다. 중복 제거 후 2건을 열었고, 삭제 등 열람 실패는 없었습니다.
+
+## 기록
+
+### 1. 나트륨
+- **URL:** https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=21&s_type=search_subject_memo&s_keyword=%EB%82%98%ED%8A%B8%EB%A5%A8&page=1
+- **날짜:** 2020-01-11
+- **job:** 알 수 없음
+- **setting:** 알 수 없음
+- **company_type:** 알 수 없음
+- **evidence:** 
+- **topics:** 기타
+- **summary:** 작성자는 나트륨 초과를 제외하면 채소와 해물이 든 짬뽕과 밥이 영양학적으로 어떤지 질문했다.
+- **quote:** “나트륨초과빼구 각종야채해물듬뿍들어가있는데”
+- **댓글:** 한 댓글은 좋다고 답했고, 다른 댓글은 하루 권장 칼로리를 초과할 것이라고 답했다.
+
+### 2. 고객사
+- **URL:** https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=450&s_type=search_subject_memo&s_keyword=%EA%B3%A0%EA%B0%9D%EC%82%AC&page=1
+- **날짜:** 2026-07-17
+- **job:** 알 수 없음
+- **setting:** 알 수 없음
+- **company_type:** 알 수 없음
+- **evidence:** “나는 지금 4년찬데 2개점포는 공장에 있었고”
+- **topics:** Q1, Q5, 기타
+- **summary:** 작성자는 메뉴 편성과 전날 중식의 야식 재사용, 전산상 재료비 비율 관리 및 과거 공장 점포 근무를 설명했다.
+- **quote:** “재료비 전산 시스템에 메뉴 등록하면 몇퍼쓰는지 보여줌”
+- **댓글:** 
+
+두 번째 글은 제목과 경험담이 영양사 업무를 가리키지만, 작성자가 자신의 직업과 현재 점포의 위탁·직영 형태를 명시적으로 밝힌 문구는 확인하지 못해 보수적으로 분류했습니다. 댓글의 업체 추측은 근거로 사용하지 않았습니다.
+
+**범위 한계:** 사이트에는 “게시물은 1만 개 단위로 검색됩니다”라는 안내가 표시됐습니다. 이번 결과는 각 검색의 처음 표시된 검색 구간과 그 안에서 제공된 페이지에 한정되며, 다른 검색 구간이나 삭제·미노출 글까지 없다는 뜻은 아닙니다. CAPTCHA나 접속 차단은 관찰되지 않았고, 갤러리 탭은 닫았습니다.
+</subagent_result>
+
+repl(title: '고객사 관련 글과 댓글 원문 확인',
+     code: "await gate0(); await page.goto('https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=450&s_type=search_subject_memo&s_keyword=%EA%B3%A0%EA%B0%9D%EC%82%AC&page=1'); const s450=await snapshot(page,{selector:'main'}); console.log(s450); console.log('POST 450',await page.locator('.writing_view_box').innerText());") [call_4e81619f9b9648bb93bd5df2f86a335c]
+
+ > - title: "대기업 영양사 하는일 정리 딱해줌 - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=450&s_type=search_subject_memo&s_keyword=%EA%B3%A0%EA%B0%9D%EC%82…]
+- main:
+  - region:
+    - banner:
+      - heading "영양사 갤러리" [level=2]:
+        - link "영양사 갤러리" [ref=e1]
+      - button "설정" [ref=e2]
+      - button "|갤주소 복사" [ref=e3]
+      - button "|이용안내" [ref=e4]
+      - button "|" [ref=e5]
+    - article
+    - article:
+      - form
+      - banner:
+        - heading [level=3]: "대기업 영양사 하는일 정리 딱해줌"
+        - generic [ref=e6]:
+          - text: "영갤러(180.230)																		2026.07.17 23:31:31"
+          - button "스크랩" [ref=e7]
+          - text: "조회 1021\n								 추천 1"
+          - link "댓글 4" [ref=e8]
+      - text: "1. 우선 뚱뚱한친구들은 이미 면접 탈락 2. 난 지거국나왓는데 전문대애들도 좀 있음 3. 발령지  극과극임 첨부터 1인점포 가는애들도있고 선임하고 같이 일하는 케이스도 있는데 큰 점포 선임들이 을마나 스트레스받겠냐 ㅈㄴ 예민함 신입인데 메뉴못짠다고 ㅈㄹㅈㄹ......고객사 노조 강성 알지? 임단협때 메뉴도 짜야되고 특식도 많고 2메뉴 조중석 짜고 야식은 전날 중식이거나 해서 안짯었는데 하여튼 복잡해 대신 고과는 좋음 나는 지금 4년찬데 2개점포는 공장에 있었고 대규모 점포라서 점장 부점장 조리실장 나 이렇게 있었는데 미친 조리실장이 점장하고 싸우면 꼭 나 불러내서 잡도리하더라 개미친넘 지금은 세번째 점포에 발령받았는데 작은 1인 점포라서 걍 훨 나아  그래도까이면서 배웠던 스킬이 일할때 빛을 바람 ㅎ  정 점포 개같으면 팀장한테 어필해라  팀장이 이뻐하눈애들일수록 고과 내기 좋은 업장 보내고 찍히면 조리원 안정도 안되고 적자점포보내져서 승진이 잘 안됨 4. 전산 전산은 선임이 알려주거나 1인점포면 메뉴얼보고 잘~~ 해야되고 조리원들 스케쥴표짜고 스케줄 전산에 직접 입력해야됨 퇴사 입사 발령도 내가 전산에 직접 올려야됨 5.재료비 전산 시스템에 메뉴 등록하면 몇퍼쓰는지 보여줌 그거 맞춰서 짜먄됨 나는 60퍼 쓰는 점포에 첫주는 56퍼 정도 맞춰놓고 좀 타이트하게 주고 말일에 널널하게 주는 스타일  6.추정 매주 추정하는데 하다보면 하게됨 좀 틀려도 재료비만 맞추면 별 말 안함 7.질병 목디스크 허리디스크 손목터널증후군 공황장애가 옴 손님이 밥맛없다고 식판던져서 그뒤로 그 손님보면 공황장애처럼 심장이 쪼임 8.그래도 좆소 영양사보단낫다...... 승진하면 월급이 꽤 오르니 존버하도록							\n							\n							\n							\n\n																					\n																					\n														\n														\n						\n						\n						\n						\n								\n					\n					\n					\n					\n					\n										\n										\n										\n	              	\n					\n	                  \n	                  						\n												\n													\n														\n							\n															\n									 1"
+      - paragraph:
+        - image "고정닉"
+        - text: "0"
+      - button [ref=e9]
+      - button [ref=e10]
+      - text: "0"
+      - button "실베추" [ref=e11]
+      - button "펌 0" [ref=e12]
+      - button "공유" [ref=e13]
+      - button "스크랩" [ref=e14]
+      - button "신고" [ref=e15]
+      - generic [ref=e16]:
+        - text: "전체 댓글  4 개"
+        - radio "등록순" [ref=e17] [hidden] [checked]
+        - label "등록순" [ref=e18]
+        - radio "최신순" [ref=e19] [hidden]
+        - label "최신순" [ref=e20]
+        - radio "답글순" [ref=e21] [hidden]
+        - label "답글순" [ref=e22]
+        - button "새로고침" [ref=e23]
+        - list:
+          - listitem:
+            - generic "영갤러 1(116.127)" [ref=e24]
+            - generic "어디야? 삼현?" [ref=e25]
+            - text: "07.27 21:37:40"
+            - button "삭제" [ref=e26]
+          - listitem:
+            - list:
+              - listitem:
+                - generic "영갤러 2(121.149)" [ref=e27]
+                - generic "둘중에 하나임" [ref=e28]
+                - text: "08.02 18:23:14"
+                - button "삭제" [ref=e29]
+              - listitem:
+                - generic "영갤러 3(121.144)" [ref=e30]
+                - generic [ref=e31]:
+                  - paragraph:
+                    - link "https://klyp.fyi/nxqv" [ref=e32]
+                - text: "10.26 01:44:47"
+                - button "삭제" [ref=e33]
+          - listitem:
+            - generic "고기, 식량 관련(106.101)" [ref=e34]
+            - generic "여중? 여고??" [ref=e35]
+            - text: "08.11 04:10:53"
+            - button "삭제" [ref=e36]
+        - text: "1"
+        - button "새로고침" [ref=e37]
+        - form
+        - text: "영갤러는 갤러리에서 권장하는 비회원 전용 갤닉네임입니다. (삭제 시 닉네임 등록 가능)"
+        - button [ref=e38]
+        - label
+        - textbox "영갤러" [ref=e39]
+        - button [ref=e40]
+        - textbox "비밀번호" [ref=e41] [placeholder="비밀번호"]
+        - label "타인의 권리를 침해하거나 명예를 훼손하는 댓글은 운영원칙 및 관련 법률에 제재를 받을 수 있습니다. Shift+Enter 키를 동시에 누르면 줄바꿈이 됩니다." [ref=e42]
+        - textbox [ref=e43]
+        - button "디시콘" [ref=e44]
+        - button "글자콘" [ref=e45]
+        - button "등록" [ref=e46]
+      - button "전체글" [ref=e47]
+      - button "개념글" [ref=e48]
+      - button "수정" [ref=e49]
+      - button "삭제" [ref=e50]
+      - button "글쓰기" [ref=e51]
+    - article:
+      - region:
+        - article:
+          - table:
+            - text: "갤러리 리스트\n								\n									\n																		\n									                        			\n                        												\n									\n									\n								\n								\n									\n										 번호\n																				 제목\n										 글쓴이\n										 작성일\n										 조회\n										 추천\n									\n								\n								\n								    \n									\n	\n		 설문"
+            - link "AI 가수가 판쳐도 절대 대체 못 할 것 같은 라이브 장인은?" [ref=e52]
+            - generic "운영자" [ref=e53]
+            - text: "26/12/07\n	-\n	-"
+            - link "대기업 영양사 하는일 정리 딱해줌" [ref=e54]
+            - link "[4]" [ref=e55]
+            - generic "영갤러(180.230)" [ref=e56]
+            - text: "07.17\n										 1021\n										 1"
+          - button "전체글" [ref=e57]
+          - button "개념글" [ref=e58]
+          - button "글쓰기" [ref=e59]
+          - text: "1"
+          - button "빠른 이동" [ref=e60]
+          - text: "게시물은 1만 개 단위로 검색됩니다."
+          - region:
+            - heading "게시물 검색결과" [level=3]
+            - table:
+              - text: "갤러리 리스트\n		\n		  \n		  \n		  \n		  \n		\n		\n		  \n			 번호\n			 제목\n			 갤러리\n			 날짜\n		  \n		\n		\n		\n						  \n			 3000"
+              - link "FOMC 브로드컴 엔비디아 3연타" [ref=e61]
+              - text: "한국 주식\n			 26/12/09\n		  \n				  \n			 2999"
+              - link "NVDA 10-Q filings and nvidia’s credit health" [ref=e62]
+              - text: "해외주식\n			 26/12/09\n		  \n				  \n			 2998"
+              - link "LG엔솔, 공장 15곳 중 14곳 재가동…오후 중 전체 생산 재개" [ref=e63]
+              - text: "더불어민주당\n			 26/12/09\n		  \n				  \n			 2997"
+              - link "미 하원, 반도체 수출통제 조치 담은 국방수권법(NDAA) 패키지 추진 가속" [ref=e64]
+              - text: "나스닥\n			 26/12/09\n		  \n				  \n			 2996"
+              - link "미 하원, 반도체 수출통제 조치 담은 국방수권법(NDAA) 패키지 추진 가속" [ref=e65]
+              - text: "해외주식\n			 26/12/09\n		  \n				  \n			 2995"
+              - link "미 하원, 반도체 수출통제 조치 담은 국방수권법(NDAA) 패키지 추진 가속" [ref=e66]
+              - text: "미국 주식\n			 26/12/09\n		  \n				  \n			 2994"
+              - link "삼성전자, 차세대 HBM '4단+4단'으로 쌓는다" [ref=e67]
+              - text: "미국 주식\n			 26/12/09\n		  \n				  \n			 2993"
+              - link "SES, 파견, SI 차이 간략하게 말해줌" [ref=e68]
+              - text: "취업-일본\n			 26/12/09\n		  \n				  \n			 2992"
+              - link "아니 씨발 삼성공조 저거 왜 상친거냐?" [ref=e69]
+              - text: "코스피\n			 26/12/09\n		  \n				  \n			 2991"
+              - link "삼성전자, 美 모덱서스 19조 인수…글로벌 공조 사업 승부수" [ref=e70]
+              - text: "더불어민주당\n			 26/12/09\n		  \n				  \n			 2990"
+              - link "슈퍼마이크로, 미 법무부(DOJ) 대체기소장 불기소" [ref=e71]
+              - text: "미국 주식\n			 26/12/09\n		  \n				  \n			 2989"
+              - link "슈퍼마이크로, 미 법무부(DOJ) 대체기소장 불기소" [ref=e72]
+              - text: "나스닥\n			 26/12/09\n		  \n				  \n			 2988"
+              - link "슈퍼마이크로, 미 법무부(DOJ) 대체기소장 불기소" [ref=e73]
+              - text: "해외주식\n			 26/12/09\n		  \n				  \n			 2987"
+              - link "반도체 슈퍼사이클의 균열… 현실화하는 ‘피크아웃’ 시나리오" [ref=e74]
+              - text: "한국 주식\n			 26/12/09\n		  \n				  \n			 2986"
+              - link "반도체 슈퍼사이클의 균열… 현실화하는 ‘피크아웃’ 시나리오" [ref=e75]
+              - text: "미국 주식\n			 26/12/09\n		  \n				  \n			 2985"
+              - link "엔비디아 인 메가스피드의 여러 임원들, 중국 정보기관과 접촉" [ref=e76]: "엔비디아  고객사 인 메가스피드의 여러 임원들, 중국 정보기관과 접촉"
+              - text: "한국 주식\n			 26/12/09\n		  \n				  \n			 2984"
+              - link "Megaspeed 임원 다수, 중국 정보기관과 접촉" [ref=e77]
+              - text: "숏포지션\n			 26/12/09\n		  \n				  \n			 2983"
+              - link "엔비디아 임원진, 중국 정보기관 접촉 의혹" [ref=e78]: "엔비디아  고객사  임원진, 중국 정보기관 접촉 의혹"
+              - text: "차트\n			 26/12/08\n		  \n				  \n			 2982"
+              - link "00" [ref=e79]
+              - text: "만두 NFT\n			 26/12/08\n		  \n				  \n			 2981"
+              - link "Wedbush) 12월 7일 테크 뉴스 헤드라인에 대한 당사의 견해" [ref=e80]
+              - text: "나스닥\n			 26/12/08"
+            - text: "1"
+            - link "2" [ref=e81]
+            - link "3" [ref=e82]
+            - link "4" [ref=e83]
+            - link "5" [ref=e84]
+            - link "6" [ref=e85]
+            - link "7" [ref=e86]
+            - link "8" [ref=e87]
+            - link "9" [ref=e88]
+            - link "10" [ref=e89]
+            - link "11" [ref=e90]
+            - link "12" [ref=e91]
+            - link "13" [ref=e92]
+            - link "14" [ref=e93]
+            - link "15" [ref=e94]
+            - link "다음" [ref=e95]
+            - link "끝" [ref=e96]
+            - button "페이지 이동" [ref=e97]
+          - form:
+            - generic "제목+내용" [ref=e98]
+            - textbox "검색어 입력" [ref=e99]: "고객사"
+            - button [ref=e100]
+      - region:
+        - link "로그인해 주세요." [ref=e101]
+        - link "즐겨찾기" [ref=e102]
+        - text: "|"
+        - link "스크랩" [ref=e103]
+        - text: "|"
+        - link "알림" [ref=e104]
+        - article:
+          - banner:
+            - heading "실시간 베스트" [level=3]:
+              - link "실시간 베스트" [ref=e105]
+            - text: "1/8"
+            - button [ref=e106]
+            - button [ref=e107]
+          - link "국이 너무좋은 토르 햄스워스. 동양인 팬서비스 대폭발 ㄷㄷㄷㄷ" [ref=e108]
+          - link "정수빈 \"저 두산 아니고 무소속인데요?\" 입갤 ㅋㅋㅋ" [ref=e109]
+          - list:
+            - listitem "몇년전 주제모르고 일론 머스크 도발하던 흉기차..jpg" [ref=e110]:
+              - link "몇년전 주제모르고 일론 머스크 도발하던 흉기차..jpg" [ref=e111]
+            - listitem "박지원 검스 ( KBS 뉴스 9 )" [ref=e112]:
+              - link "박지원 검스 ( KBS 뉴스 9 )" [ref=e113]
+            - listitem "슻2 퍼스트게임들 닌텐도 내부 업스케일러 사용중" [ref=e114]:
+              - link "슻2 퍼스트게임들 닌텐도 내부 업스케일러 사용중" [ref=e115]
+            - listitem "호텔 숙박에 1억 2천만원 쓴다는 기부천사 김장훈.jpg" [ref=e116]:
+              - link "호텔 숙박에 1억 2천만원 쓴다는 기부천사 김장훈.jpg" [ref=e117]
+            - listitem "한국전 당시 공산권의 포로 처우" [ref=e118]:
+              - link "한국전 당시 공산권의 포로 처우" [ref=e119]
+        - article:
+          - banner:
+            - heading "디시미디어" [level=3]:
+              - link "디시미디어" [ref=e120]
+            - heading "|디시이슈" [level=3]:
+              - text: "|"
+              - link "디시이슈" [ref=e121]
+            - text: "1/2"
+            - button [ref=e122]
+            - button [ref=e123]
+          - link "1 인플루언서 j.eeunyy 비키니 패션, 사랑스러운 컬러감 돋보이는 코디 3선" [ref=e124]
+          - link "2 채수아 연말 근황, 윙크 셀카와 리본 패션이 눈길 끈 이유" [ref=e125]
+          - list:
+            - listitem "제주서 3명 ‘사망’… 부검 실시" [ref=e126]:
+              - link "제주서 3명 ‘사망’… 부검 실시" [ref=e127]: "3 \n					제주서 3명 ‘사망’… 부검 실시"
+            - listitem "이광수, 유출 사태… 메시지 ‘삭제’" [ref=e128]:
+              - link "이광수, 유출 사태… 메시지 ‘삭제’" [ref=e129]: "4 \n					이광수, 유출 사태… 메시지 ‘삭제’"
+            - listitem "‘제자 성폭행 혐의’ 남경주, 끝까지 간다… ‘항소’" [ref=e130]:
+              - link "‘제자 성폭행 혐의’ 남경주, 끝까지 간다… ‘항소’" [ref=e131]: "5\n					‘제자 성폭행 혐의’ 남경주, 끝까지 간다… ‘항소’"
+        - article:
+          - banner:
+            - heading "개념글" [level=3]:
+              - link "개념글" [ref=e132]: "개념글[NC 다이노스]"
+            - text: "1/25"
+            - button [ref=e133]
+            - button [ref=e134]
+          - list:
+            - listitem "접붕이들을 말로 울리는 진짜 미친놈" [ref=e135]:
+              - link "접붕이들을 말로 울리는 진짜 미친놈" [ref=e136]
+            - listitem "너희 접수빈 사는거냐" [ref=e137]:
+              - link "너희 접수빈 사는거냐" [ref=e138]
+            - listitem "영구결번님 인스타 업로드" [ref=e139]:
+              - link "영구결번님 인스타 업로드" [ref=e140]
+            - listitem "임선남은 미래에 가서야 알게되는 가치투자 전문가임" [ref=e141]:
+              - link "임선남은 미래에 가서야 알게되는 가치투자 전문가임" [ref=e142]
+            - listitem "니네 신재인 타격 얘만큼 치면 받냐?" [ref=e143]:
+              - link "니네 신재인 타격 얘만큼 치면 받냐?" [ref=e144]
+            - listitem "놀란 고먼 NC 다이노스 유니폼.JPG" [ref=e145]:
+              - link "놀란 고먼 NC 다이노스 유니폼.JPG" [ref=e146]
+POST 450 1. 우선 뚱뚱한친구들은 이미 면접 탈락
+
+
+2. 난 지거국나왓는데 전문대애들도 좀 있음
+
+
+3. 발령지 
+극과극임
+첨부터 1인점포 가는애들도있고 선임하고 같이 일하는 케이스도 있는데 큰 점포 선임들이 을마나 스트레스받겠냐 ㅈㄴ 예민함 신입인데 메뉴못짠다고 ㅈㄹㅈㄹ......
+고객사 노조 강성 알지? 임단협때 메뉴도 짜야되고 특식도 많고 2메뉴 조중석 짜고 야식은 전날 중식이거나 해서 안짯었는데 하여튼 복잡해 대신 고과는 좋음
+
+
+나는 지금 4년찬데 2개점포는 공장에 있었고 대규모 점포라서 점장 부점장 조리실장 나 이렇게 있었는데 미친 조리실장이 점장하고 싸우면 꼭 나 불러내서 잡도리하더라 개미친넘
+지금은 세번째 점포에 발령받았는데 작은 1인 점포라서 걍 훨 나아 
+그래도까이면서 배웠던 스킬이 일할때 빛을 바람 ㅎ 
+
+
+정 점포 개같으면 팀장한테 어필해라 
+
+
+팀장이 이뻐하눈애들일수록 고과 내기 좋은 업장 보내고 찍히면 조리원 안정도 안되고 적자점포보내져서 승진이 잘 안됨
+
+
+4. 전산
+전산은 선임이 알려주거나 1인점포면 메뉴얼보고 잘~~ 해야되고 조리원들 스케쥴표짜고 스케줄 전산에 직접 입력해야됨
+퇴사 입사 발령도 내가 전산에 직접 올려야됨
+
+
+5.재료비
+전산 시스템에 메뉴 등록하면 몇퍼쓰는지 보여줌 그거 맞춰서 짜먄됨 나는 60퍼 쓰는 점포에 첫주는 56퍼 정도 맞춰놓고 좀 타이트하게 주고 말일에 널널하게 주는 스타일 
+
+
+6.추정
+매주 추정하는데 하다보면 하게됨 좀 틀려도 재료비만 맞추면 별 말 안함
+
+
+7.질병
+목디스크 허리디스크 손목터널증후군 공황장애가 옴
+손님이 밥맛없다고 식판던져서 그뒤로 그 손님보면 공황장애처럼 심장이 쪼임
+
+
+8.그래도 좆소 영양사보단낫다...... 승진하면 월급이 꽤 오르니 존버하도록
+
+repl(title: '제외 후보와 댓글 분류 확인',
+     code: "for (const [id,url] of [['21','https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=21&s_type=search_subject_memo&s_keyword=%EB%82%98%ED%8A%B8%EB%A5%A8&page=1'],['66','https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=66&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1'],['72','https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=72&s_type=search_subject_memo&s_keyword=%EC%82%B0%EC%97%85%EC%B2%B4&page=1']]) {await gate0(); await page.goto(url); const sc=await snapshot(page,{selector:'main'}); console.log('POST',id,sc);}") [call_553555bf194743f1b6b6017cd6d11c38]
+
+ > [Output too large (45.6KB). Full output saved to: C:\Users\김우진\.aside\u\0\sessions\2026-12-09_yO6SJbgAsM4I7s6P\.internal\repl-result-cHCsxSaJTSwOWBHi.txt — read it with read_file({ path, offset: 1 }), 36.0KB per read.]
+
+Preview (first 4.0KB):
+POST 21 - title: "국물진하게 우린 짬뽕에 밥까지 말아머그면 영양학적으로 어떰 - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=21&s_type=search_subject_memo&s_keyword=%EB%82%98%ED%8A%B8%EB%A5%…]
+- main:
+  - region:
+    - banner:
+      - heading "영양사 갤러리" [level=2]:
+        - link "영양사 갤러리" [ref=e1]
+      - button "설정" [ref=e2]
+      - button "|갤주소 복사" [ref=e3]
+      - button "|이용안내" [ref=e4]
+      - button "|" [ref=e5]
+    - article
+    - article:
+      - form
+      - banner:
+        - heading [level=3]: "국물진하게 우린 짬뽕에 밥까지 말아머그면 영양학적으로 어떰"
+        - generic [ref=e6]:
+          - text: "ㅇㅇ(39.7)																		2020.01.11 21:47:51"
+          - button "스크랩" [ref=e7]
+          - text: "조회 448\n								 추천 0"
+          - link "댓글 2" [ref=e8]
+      - text: "나트륨초과빼구 각종야채해물듬뿍들어가있는데  							\n							\n							\n							\n\n																					\n																					\n														\n														\n						\n						\n						\n						\n								\n					\n					\n					\n					\n					\n										\n										\n										\n	              	\n					\n	                  \n	                  						\n												\n													\n														\n							\n															\n									 0"
+      - paragraph:
+        - image "고정닉"
+        - text: "0"
+      - button [ref=e9]
+      - button [ref=e10]
+      - text: "0"
+      - button "실베추" [ref=e11]
+      - button "펌 0" [ref=e12]
+      - button "공유" [ref=e13]
+      - button "스크랩" [ref=e14]
+      - button "신고" [ref=e15]
+      - generic [ref=e16]:
+        - text: "전체 댓글  2 개"
+        - radio "등록순" [ref=e17] [hidden] [checked]
+        - label "등록순" [ref=e18]
+        - radio "최신순" [ref=e19] [hidden]
+        - label "최신순" [ref=e20]
+        - radio "답글순" [ref=e21] [hidden]
+        - label "답글순" [ref=e22]
+        - button "새로고침" [ref=e23]
+        - list:
+          - listitem:
+            - generic "ㅇㅇ(118.221)" [ref=e24]
+            - generic "ㅆㅅㅌㅊ지 임마 그걸 말이라고" [ref=e25]
+            - text: "2020.05.16 10:39:00"
+            - button "삭제" [ref=e26]
+          - listitem:
+            - generic "ㅇㅇ(211.200)" [ref=e27]
+            - generic "일일 권장 칼로리 초과겠네요" [ref=e28]
+            - text: "2020.10.05 09:35:52"
+            - button "삭제" [ref=e29]
+        - text: "1"
+        - button "새로고침" [ref=e30]
+        - form
+        - text: "영갤러는 갤러리에서 권장하는 비회원 전용 갤닉네임입니다. (삭제 시 닉네임 등록 가능)"
+        - button [ref=e31]
+        - label
+        - textbox "영갤러" [ref=e32]
+        - button [ref=e33]
+        - textbox "비밀번호" [ref=e34] [placeholder="비밀번호"]
+        - label "타인의 권리를 침해하거나 명예를 훼손하는 댓글은 운영원칙 및 관련 법률에 제재를 받을 수 있습니다. Shift+Enter 키를 동시에 누르면 줄바꿈이 됩니다." [ref=e35]
+        - textbox [ref=e36]
+        - button "디시콘" [ref=e37]
+        - button "글자콘" [ref=e38]
+        - button "등록" [ref=e39]
+      - button "전체글" [ref=e40]
+      - button "개념글" [ref=e41]
+      - button "수정" [ref=e42]
+      - button "삭제" [ref=e43]
+      - button "글쓰기" [ref=e44]
+    - article:
+      - region:
+        - article:
+          - table:
+            - text: "갤러리 리스트\n								\n									\n																		\n									                        			\n                        												\n									\n									\n								\n								\n									\n										 번호\n																				 제목\n										 글쓴이\n										 작성일\n										 조회\n										 추천\n									\n								\n								\n								    \n									\n	\n		 설문"
+...
+Last line: ... [snapshot truncated at 16 KiB; narrow it with { interactive: true }, selector or ref]
+
+bash(title: '댓글과 인용 대조',
+     command: `$p = 'C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_yO6SJbgAsM4I7s6P\\.internal\\repl-result-cHCsxSaJTSwOWBHi.txt'; $lines = Get-Content -LiteralPath $p; $starts = for($i=0;$i -lt $lines.Count;$i++){if($lines[$i] -match '^POST (21|66|72) '){$i}}; foreach($i in $starts){$s=$lines[$i]; Write-Output $s; for($j=$i;$j -lt [Math]::Min($i+110,$lines.Count);$j++){if($lines[$j] -match '전체 댓글|generic "|heading \\[level=3\\]|2021\\.|2020\\.'){Write-Output $lines[$j]}}}`) [call_a37897338de740c2945ae720e207a1f6]
+
+ > POST 21 - title: "국물진하게 우린 짬뽕에 밥까지 말아머그면 영양학적으로 어떰 - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=21&s_type=search_subject_memo&s_keyword=%EB%82%98%ED%8A%B8%EB%A5%…]
+        - heading [level=3]: "국물진하게 우린 짬뽕에 밥까지 말아머그면 영양학적으로 어떰"
+          - text: "ㅇㅇ(39.7)																		2020.01.11 21:47:51"
+        - text: "전체 댓글  2 개"
+            - generic "ㅇㅇ(118.221)" [ref=e24]
+            - generic "ㅆㅅㅌㅊ지 임마 그걸 말이라고" [ref=e25]
+            - text: "2020.05.16 10:39:00"
+            - generic "ㅇㅇ(211.200)" [ref=e27]
+            - generic "일일 권장 칼로리 초과겠네요" [ref=e28]
+            - text: "2020.10.05 09:35:52"
+            - generic "운영자" [ref=e46]
+            - generic "ㅇㅇ(39.7)" [ref=e49]
+POST 66 @@ -14 +14 @@
+-        - heading [level=3]: "국물진하게 우린 짬뽕에 밥까지 말아머그면 영양학적으로 어떰"
++        - heading [level=3]: "영양사는 \"사\"자 들어가는 직업중에 제일 별로임"
+-          - text: "ㅇㅇ(39.7)																		2020.01.11 21:47:51"
++          - text: "ㄹㅋ(211.117)																		2021.01.31 21:32:45"
+-        - text: "전체 댓글  2 개"
++        - text: "전체 댓글  5 개"
+-            - generic "ㅇㅇ(118.221)" [ref=e24]
+-            - generic "ㅆㅅㅌㅊ지 임마 그걸 말이라고" [ref=e25]
+-            - text: "2020.05.16 10:39:00"
++            - generic "ㅇㅇ(59.4)" [ref=e26]
++            - generic "지금 머함??" [ref=e27]
++            - text: "2021.02.04 14:13:34"
+-            - generic "ㅇㅇ(211.200)" [ref=e27]
+-            - generic "일일 권장 칼로리 초과겠네요" [ref=e28]
+-            - text: "2020.10.05 09:35:52"
++                - generic "ㅇㅇ(121.159)" [ref=e29]
++            - generic "ㅇㅇ(219.250)" [ref=e33]
++            - generic "ㅎㅎ영양사는 진짜 파트타임으로 일하려는 기혼녀들땜에 월급이 오를수가 없음. 그냥 그런애들 데려다 최저시급맞춰주면 되는데 뭐하러 연봉높게 주면서 풀타임 구하겠음." [ref=e34]
++            - generic "윤하 콘서트 곧 해. 규모 커서 좌석 충분해. 트와이스 역대 최다 관객수 콘서트인 레디투비콘이 매진되지않고 13,781명이었는데, 작년 윤하 연말콘은 21,718명을 기록.(출처:" [ref=e39]
++            - generic "하리(180.80)" [ref=e41]
++            - generic "21년 1월 3일 게시글이네요 네 5년이 거의 지난 지금, 남자 영양사 입사 후 첫 출근날 고객 왈 남자 영양사면 여자인 척이라도 해야 하는거 아니냐? 라는 말을 어깨 넘어로 듣고" [ref=e42]
++            - generic "댓글돌이" [ref=e44]
+POST 72 @@ -14 +14 @@
+-        - heading [level=3]: "영양사는 \"사\"자 들어가는 직업중에 제일 별로임"
++        - heading [level=3]: "영양사 하고싶어서 들어온사람"
+-          - text: "ㄹㅋ(211.117)																		2021.01.31 21:32:45"
++          - text: "ㅇㅇ(211.36)																		2021.03.30 20:21:26"
+-        - text: "전체 댓글  5 개"
++        - text: "전체 댓글  8 개"
+-            - generic "ㅇㅇ(59.4)" [ref=e26]
+-            - generic "지금 머함??" [ref=e27]
+-            - text: "2021.02.04 14:13:34"
++            - generic "ㅇㅇ(112.168)" [ref=e24]
++            - generic "영양사 하기 싫어서 다른쪽 취업노리다가 실패해서 2년동안 백수짓했는데 공백기때문인지 면접에서 항ㅇ상 까이고 영양사나 하지 뭐하러 이쪽으로 오려고하냐 이런말 듣고 걍 일자리도 없고 " [ref=e25]
++            - text: "2021.04.05 13:15:29"
+-                - generic "ㅇㅇ(121.159)" [ref=e29]
++                - generic "ㅇㅇ(121.159)" [ref=e27]
++            - generic "ㅇㅇ(112.168)" [ref=e31]
++            - generic "혹시 글쓴 분께서는 무슨일 하시는지 여쭤봐도 될까요?" [ref=e32]
++            - text: "2021.04.05 13:18:22"
++                - generic "ㅇㅇ(211.36)" [ref=e34]
++                - generic "제가 지금 하고있어서요.... 이 글을 보시는분중에 혹시 여기 학과 고민중이라면 비추한다고 말씀드리고싶어요ㅠㅠ" [ref=e35]
++                - text: "2021.04.05 13:50:01"
++                - generic "ㅇㅇ(121.159)" [ref=e37]
+-            - generic "ㅇㅇ(219.250)" [ref=e33]
+-            - generic "ㅎㅎ영양사는 진짜 파트타임으로 일하려는 기혼녀들땜에 월급이 오를수가 없음. 그냥 그런애들 데려다 최저시급맞춰주면 되는데 뭐하러 연봉높게 주면서 풀타임 구하겠음." [ref=e34]
++            - generic "댓글돌이" [ref=e41]
+-            - generic "윤하 콘서트 곧 해. 규모 커서 좌석 충분해. 트와이스 역대 최다 관객수 콘서트인 레디투비콘이 매진되지않고 13,781명이었는데, 작년 윤하 연말콘은 21,718명을 기록.(출처:" [ref=e39]
++            - generic "ㅇㅇ(114.111)" [ref=e47]
++            - generic "영양사쪽 남자도 취업되긴한가요? - dc App" [ref=e48]
++            - text: "2021.04.29 21:39:25"
+-            - generic "하리(180.80)" [ref=e41]
+
+
+[powershell] current cwd changed to C:\Users\김우진\.aside\u\0\
+
+repl(title: '인용한 원문을 마지막으로 확인',
+     code: "await gate0(); await page.goto('https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=77&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1'); const final77=await snapshot(page,{selector:'.writing_view_box'}); console.log(final77); const proof77=await page.locator('.writing_view_box').screenshot({path:'C:\\\\Users\\\\김우진\\\\.aside\\\\u\\\\0\\\\sessions\\\\2026-12-09_yO6SJbgAsM4I7s6P\\\\.internal\\\\proof77.png'}); display(proof77);") [call_406b6767c0a54c81bf7979f629541504]
+
+ > - title: "영양사 현실.... - 영양사 마이너 갤러리" [url=https://gall.dcinside.com/mgallery/board/view/?id=dietician&no=77&s_type=search_subject_memo&s_keyword=%EC%8B%9D%EB%8B%A8&page=1]
+- text: "위에서 단가줄이라고 압박해서 지출 줄여서 식단짜면 영양사가 뒷돈챙긴다고 욕먹음....당장 네이버기사나 sns만봐도 알수잇음....윗선?회사?얘기 1도없음 돈떼어먹었으ㅕㄴ 영양사하면서 살겠습니까....그 뒷돈 다챙겼으면 다음날 아침 사직서 냈겠지"
+Displayed image saved to: C:\Users\김우진\.aside\u\0\sessions\2026-12-09_yO6SJbgAsM4I7s6P\.internal\repl-display-xVzeZJnA6UmrpVPf.jpeg [image/jpeg]
+[Screenshot: 916x157 CSS px, captured at 1.25x. Its pixels are page coordinates, as page.mouse and cua take them.]
+[image image/jpeg 0 bytes]
+
+repl(title: '원문 화면의 개인정보 노출 여부 확인',
+     code: "console.log('box',await page.locator('.writing_view_box').boundingBox()); console.log('viewport',await page.evaluate(()=>({x:window.scrollX,y:window.scrollY,w:innerWidth,h:innerHeight})));") [call_4e9eadd9eaf643cb9cbeb9f1fcde9a89]
+
+ > box { x: 177.5, y: 358, width: 900, height: 140.5 }
+viewport { x: 0, y: 0, w: 1440, h: 900 }
+
+repl(title: '인용 부분만 담은 확인 이미지 점검',
+     code: 'const clip77=await page.screenshot({clip:{x:177,y:358,width:900,height:141}}); display(clip77);') [call_e1139d3ee9d44219b3fc22c92aeba361]
+
+ > Displayed image saved to: C:\Users\김우진\.aside\u\0\sessions\2026-12-09_yO6SJbgAsM4I7s6P\.internal\repl-display-AGkrzveQEVSHfcpl.jpeg [image/jpeg]
+[Screenshot: 900x141 CSS px, captured at 1.25x. Its pixels are page coordinates, as page.mouse and cua take them.]
+[image image/jpeg 0 bytes]
+
+write_todos(todos: [
+       { id: '1', content: '검색어를 네 묶음으로 나눠 갤러리 검색과 관련 글 수집', status: 'completed' },
+       { id: '2', content: '수집 기록을 원문 근거 중심으로 검토하고 중복 제거', status: 'completed' },
+       { id: '3', content: '분류별 집계와 한계, 전체 기록표 보고', status: 'in_progress' }
+     ]) [call_afad525f1ba241e28fd2c3b2c770d02b]
+
+repl(title: '검토한 갤러리 탭 정리', code: "await closeTab(page); console.log('검토용 탭 닫음');") [call_94932fe089544141b0becd86db20ee40]
+
+ > Todo list updated:
+- [completed] 1: 검색어를 네 묶음으로 나눠 갤러리 검색과 관련 글 수집
+- [completed] 2: 수집 기록을 원문 근거 중심으로 검토하고 중복 제거
+- [in_progress] 3: 분류별 집계와 한계, 전체 기록표 보고
+
+ > [system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+검토용 탭 닫음
+exit=0

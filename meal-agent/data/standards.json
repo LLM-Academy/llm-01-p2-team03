@@ -1,0 +1,277 @@
+{
+  "_note": "2025 한국인 영양소 섭취기준 요약표 원문(PDF)에서 2026-12-09에 직접 확인한 값. verified=false 인 값은 화면·리포트에 '확인 필요'로 표시된다.",
+  "edition": "2025 한국인 영양소 섭취기준 (보건복지부·한국영양학회, 2025-12-31 배포)",
+  "defaultAgeGroup": "30-49",
+  "ageGroups": [
+    "19-29",
+    "30-49",
+    "50-64"
+  ],
+  "energy_kcal": {
+    "label": "에너지 필요추정량 (kcal/일)",
+    "byAge": {
+      "19-29": {
+        "male": 2600,
+        "female": 2000
+      },
+      "30-49": {
+        "male": 2500,
+        "female": 1900
+      },
+      "50-64": {
+        "male": 2200,
+        "female": 1700
+      }
+    },
+    "sources": [
+      "KNS",
+      "MOHW_SUMMARY"
+    ],
+    "verified": true
+  },
+  "fiber_g": {
+    "label": "식이섬유 충분섭취량 (g/일)",
+    "byAge": {
+      "19-29": {
+        "male": 30,
+        "female": 20
+      },
+      "30-49": {
+        "male": 30,
+        "female": 20
+      },
+      "50-64": {
+        "male": 30,
+        "female": 25
+      }
+    },
+    "sources": [
+      "KNS",
+      "MOHW_SUMMARY"
+    ],
+    "verified": true
+  },
+  "sugar_pct_energy_max": {
+    "label": "총당류 (총에너지 대비 %, 이내로 제한)",
+    "value": 20,
+    "sources": [
+      "KNS",
+      "MOHW_SUMMARY",
+      "MOHW_PRESS"
+    ],
+    "verified": true
+  },
+  "carb_pct_energy": {
+    "label": "탄수화물 에너지적정비율 (%)",
+    "min": 50,
+    "max": 65,
+    "sources": [
+      "KNS",
+      "MOHW_SUMMARY",
+      "MOHW_PRESS"
+    ],
+    "verified": true
+  },
+  "sodium_mg_max": {
+    "label": "나트륨 만성질환위험감소섭취량 (mg/일)",
+    "value": 2300,
+    "sources": [
+      "KNS",
+      "MOHW_SUMMARY"
+    ],
+    "verified": true
+  },
+  "sourceList": {
+    "KNS": {
+      "title": "한국영양학회, 2025 한국인 영양소 섭취기준 요약표 (PDF 원문)",
+      "url": "https://www.kns.or.kr/data/FileRoom/2025123102020340340.pdf"
+    },
+    "MOHW_SUMMARY": {
+      "title": "보건복지부, 2025 한국인 영양소 섭취기준 활용 요약본 (발간등록번호 11-1352000-100416-13, 서울시민건강포털 게시본) — 62쪽 포화지방산, xl쪽 표 7 집단 식사계획 확인(2026-12-14)",
+      "url": "https://health.seoulmc.or.kr/uploadFiles/2025_%ED%95%9C%EA%B5%AD%EC%9D%B8%EC%98%81%EC%96%91%EC%86%8C%EC%84%AD%EC%B7%A8%EA%B8%B0%EC%A4%80_%ED%99%9C%EC%9A%A9.pdf"
+    },
+    "MOHW_PRESS": {
+      "title": "보건복지부 보도자료, 2025 한국인 영양소 섭취기준 개정",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1488441&act=view"
+    },
+    "MOHW_PRESS_ATT3": {
+      "title": "보건복지부 보도자료(2025-12-31) 붙임3 「2025 한국인 영양소 섭취기준」 변동사항 표 (첨부 PDF 13쪽)",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488441"
+    },
+    "MOHW_PRESS_ATT_COMPARE": {
+      "title": "보건복지부 보도자료(2025-12-31) 별첨 「2025 영양소 섭취기준 대비표(2020년 대비)」 2~4쪽",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488441"
+    },
+    "LAW_SCHOOL_MEAL_ANNEX3": {
+      "title": "학교급식법 시행규칙 [별표 3] 학교급식의 영양관리기준 (2026-06-25 개정, 시행 2027-03-01) — 국가법령정보센터",
+      "url": "https://www.law.go.kr/법령/학교급식법시행규칙"
+    },
+    "SEN_BOGUN_SCHOOL_MEAL": {
+      "title": "서울특별시교육청보건안전진흥원, 학교급식 영양관리기준 (2021년 판 별표 3 게시)",
+      "url": "https://bogun.sen.go.kr/fus/MI000000000000000562/html/cont0010v.do"
+    },
+    "IOM_2003_PLANNING": {
+      "title": "Institute of Medicine (2003). Dietary Reference Intakes: Applications in Dietary Planning, 4장 90~91쪽 (단순 영양밀도법)",
+      "url": "https://nap.nationalacademies.org/read/10609/chapter/6"
+    },
+    "HC_PLANNING_SUMMARY": {
+      "title": "Health Canada, Dietary Planning Summary (2003) — 집단 계획에 RDA를 쓰지 말라는 다른 견해",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/planning-summary.html"
+    },
+    "LAW_FOOD_SANITATION": {
+      "title": "식품위생법 제52조(영양사)·제88조(집단급식소), 시행규칙 [별표 24] 집단급식소의 설치·운영자 준수사항 — 영양소 수치 기준 없음(2026-12-14 원문 확인)",
+      "url": "https://www.law.go.kr/법령/식품위생법"
+    },
+    "MEXT_2018_NOTICE": {
+      "title": "文部科学省 30文科初第643号(2018-07-31) 学校給食実施基準 통지 — 전국 평균값, 탄력적 운용",
+      "url": "https://www.mext.go.jp/content/20210212-mxt_kenshoku-100003357_1.pdf"
+    },
+    "MEXT_2020_REPORT": {
+      "title": "文部科学省 学校給食摂取基準の策定について（報告）(2020-12) — 기준값 설정 근거",
+      "url": "https://www.mext.go.jp/content/20201228-mxt_kenshoku-100003354_01.pdf"
+    },
+    "USDA_7CFR210_10": {
+      "title": "7 CFR 210.10 (미국 학교 점심 기준) — 수치 기준은 열량·포화지방·나트륨·첨가당",
+      "url": "https://www.law.cornell.edu/cfr/text/7/210.10"
+    },
+    "USDA_2012_RULE": {
+      "title": "USDA Final Rule, Nutrition Standards in the NSLP and SBP, 77 FR 4088 (2012-01-26)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2012-01-26/pdf/2012-1010.pdf"
+    }
+  },
+  "sourceCaveat": "에너지·식이섬유·나트륨은 같은 보건복지부 기준표의 두 게시본(한국영양학회·서울시민건강포털)으로 확인했다. 서로 독립된 출처는 아니다.",
+  "assumptions": {
+    "meal_ratio": 0.3333,
+    "kcal_tolerance_pct": 10,
+    "recompose_on_aux": true,
+    "_note": "meal_ratio: 2026-12-14 0.5(근거 없음) → 1/3 (학교급식 영양관리기준이 하루 섭취기준의 1/3을 한 끼 기준으로 씀. 직장 급식 공식 비율은 못 찾음). kcal_tolerance_pct 10: 학교급식법 시행규칙 [별표 3] 에너지 ±10%, 연속 5일 평균 평가.",
+    "_note_fiber": "식이섬유 한 끼 기준도 단순 영양밀도법 적용(2026-12-14). 1/3 비율을 식이섬유에 쓰는 것은 여전히 가정"
+  },
+  "protein_pct_energy": {
+    "label": "단백질 에너지적정비율 (%)",
+    "min": 10,
+    "max": 20,
+    "sources": [
+      "KNS",
+      "MOHW_PRESS_ATT3"
+    ],
+    "verified": true,
+    "note": "2020년 7~20%에서 하한 상향. 두 원문 표에서 2026-12-14 확인"
+  },
+  "fat_pct_energy": {
+    "label": "지방 에너지적정비율 (%)",
+    "min": 15,
+    "max": 30,
+    "sources": [
+      "KNS",
+      "MOHW_PRESS_ATT3"
+    ],
+    "verified": true,
+    "note": "2020년과 같음. 두 원문 표에서 2026-12-14 확인"
+  },
+  "sat_fat_pct_energy_max": {
+    "label": "포화지방산 에너지적정비율 (%, 미만)",
+    "value": 7,
+    "sources": [
+      "KNS",
+      "MOHW_SUMMARY"
+    ],
+    "verified": true,
+    "note": "19세 이상 '7 미만'(3~18세 '8 미만'). 영양학회 요약표 에너지적정비율 표와 복지부 요약본 62쪽 본문 \"19세 이상 성인은 총 에너지의 7% 미만\" 두 곳에서 확인(2026-12-14)"
+  },
+  "micronutrients_30_49": {
+    "label": "비타민·무기질 6종 (하루, 30~49세) [평균필요량, 권장섭취량]",
+    "rule": "5일 평균이 평균필요량 × 한 끼 비율 미만이면 부족, 권장섭취량 × 한 끼 비율 미만이면 최소 기준만 충족 (학교급식법 시행규칙 별표 3 1-가-3: 권장섭취량 이상 원칙, 최소한 평균 필요량 이상)",
+    "rule_sources": [
+      "LAW_SCHOOL_MEAL_ANNEX3",
+      "SEN_BOGUN_SCHOOL_MEAL"
+    ],
+    "values": {
+      "vitamin_a_ug_rae": {
+        "male": [
+          560,
+          800
+        ],
+        "female": [
+          450,
+          650
+        ]
+      },
+      "thiamin_mg": {
+        "male": [
+          1.0,
+          1.2
+        ],
+        "female": [
+          0.9,
+          1.1
+        ]
+      },
+      "riboflavin_mg": {
+        "male": [
+          1.3,
+          1.5
+        ],
+        "female": [
+          1.0,
+          1.2
+        ]
+      },
+      "vitamin_c_mg": {
+        "male": [
+          75,
+          100
+        ],
+        "female": [
+          75,
+          100
+        ]
+      },
+      "calcium_mg": {
+        "male": [
+          650,
+          800
+        ],
+        "female": [
+          500,
+          650
+        ]
+      },
+      "iron_mg": {
+        "male": [
+          6,
+          8
+        ],
+        "female": [
+          7,
+          12
+        ]
+      }
+    },
+    "sources": [
+      "MOHW_PRESS_ATT_COMPARE",
+      "KNS"
+    ],
+    "verified": true,
+    "note": "두 출처(복지부 대비표 2~4쪽, 영양학회 요약표 xii·xiii·xvi·xvii쪽) 값 일치 2026-12-14. 남녀 섞인 집단은 mixed_sex_group 방식. 상한섭취량은 판정하지 않음(40주 시험 5일 평균 최대값은 한 끼 비율 상한보다 낮음)",
+    "planning_use": {
+      "scoring": "평균필요량만 조합 점수에 넣음. 권장섭취량은 화면 표시(최소 기준만 충족)만",
+      "decided": "2026-12-14 사용자",
+      "sources": [
+        "LAW_FOOD_SANITATION",
+        "LAW_SCHOOL_MEAL_ANNEX3",
+        "MOHW_SUMMARY",
+        "MEXT_2018_NOTICE",
+        "MEXT_2020_REPORT",
+        "USDA_7CFR210_10",
+        "USDA_2012_RULE"
+      ],
+      "note": "구내식당은 법적 영양 기준 없음. 학교급식 별표 3도 최소선은 평균필요량. 복지부 요약본 39~40쪽: 집단 평가에 권장섭취량 안 씀, 계획 목표는 평균필요량 미만 비율 최소화"
+    }
+  },
+  "mixed_sex_group": {
+    "energy": "집단 에너지필요추정량 평균(남녀 비율 가중평균) — MOHW_SUMMARY xl쪽 표 7",
+    "sex_specific_nutrients": "식이섬유·비타민·무기질은 단순 영양밀도법: max(남 기준/남 열량, 여 기준/여 열량) × 집단 한 끼 열량 — IOM_2003_PLANNING",
+    "planning_target": "미량영양소는 권장섭취량 기준(MOHW_SUMMARY 표 7, 학교급식법 별표 3). 다른 견해: HC_PLANNING_SUMMARY"
+  }
+}

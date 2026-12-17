@@ -1,0 +1,118 @@
+{
+ "at": "2026-12-16T15:33:45.222Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 45.711,
+ "usage": {
+  "input_tokens": 12062,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12062,
+    "output_tokens": 5665,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 5665,
+  "output_tokens_details": {
+   "thinking_tokens": 5121
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0808,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "5일 평균 열량 초과",
+   "5일 평균 탄수화물 범위 밖"
+  ],
+  "mealKo": "중식",
+  "week": "1월 1주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "현미밥",
+     "맑은콩나물국",
+     "굴미역냉채",
+     "시금치나물",
+     "미나리무침",
+     "오이소박이"
+    ],
+    "note": "현미밥으로 탄수화물 비율을 낮추고 가벼운 해산물 냉채와 나물로 열량을 줄였다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "현미밥",
+     "아욱된장국",
+     "일식달걀찜",
+     "청경채겉절이",
+     "참나물무침",
+     "깍두기(소)"
+    ],
+    "note": "현미밥에 달걀찜을 곁들여 동물성 단백질을 채우고 기름기와 열량 부담은 줄였다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "현미밥",
+     "시금치된장국",
+     "달걀멸치조림",
+     "파래무침",
+     "냉이무침",
+     "쑥갓김치"
+    ],
+    "note": "현미밥과 멸치·달걀 조림으로 칼슘과 단백질을 챙기고 탄수화물 비중을 낮췄다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "오곡밥",
+     "풋고추호박잎국",
+     "동태달래찜",
+     "김무침",
+     "느타리야채볶음",
+     "파김치(소)"
+    ],
+    "note": "기름기 적은 생선찜과 나물 반찬 위주로 가볍게 구성해 한 주 평균 열량을 맞췄다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "고구마밥",
+     "감자양파국",
+     "저당 닭강정",
+     "숙주나물",
+     "시금치들깨무침",
+     "고들빼기김치(소)"
+    ],
+    "note": "특식 닭강정이 고정이라 나머지 칸은 담백한 국과 나물로 그대로 둔다."
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-17T01:38:58.237Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 18.409,
+ "usage": {
+  "input_tokens": 11568,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11568,
+    "output_tokens": 2289,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2289,
+  "output_tokens_details": {
+   "thinking_tokens": 1736
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.046,
+ "stop": "end_turn",
+ "input": {
+  "round": 1,
+  "mealKo": "중식",
+  "week": "1월 4주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "야채보리밥",
+     "쑥무채국",
+     "느타리쇠고기볶음",
+     "참나물무침",
+     "김무침",
+     "오이소박이"
+    ],
+    "note": "소고기 볶음에 버섯의 식이섬유와 김 반찬을 더해 가볍고 균형 있게 짰다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "검정콩보리밥",
+     "아욱된장국",
+     "일식달걀찜",
+     "깻잎전/가지전",
+     "시금치나물",
+     "쑥갓김치"
+    ],
+    "note": "달걀찜을 동물성 단백질로 두고 채소 반찬으로 비타민과 칼슘을 채운 구성이다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "녹두밥",
+     "배추된장국",
+     "대구콩나물찜",
+     "청경채찜",
+     "느타리야채볶음",
+     "부추깍두기"
+    ],
+    "note": "담백한 생선찜 중심으로 국물과 맛이 겹치지 않게 하고 버섯으로 식이섬유를 보충했다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "보리수수밥",
+     "쑥두부된장국",
+     "쇠고기우엉조림",
+     "시금치무침",
+     "애호박표고볶음",
+     "깍두기(소)"
+    ],
+    "note": "조림과 나물 위주로 열량과 나트륨 부담을 낮춘 구성이다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "옥수수찰밥",
+     "건새우시금치된장국",
+     "저당 닭강정 (특식)",
+     "느타리버섯구이",
+     "냉이무침",
+     "파김치(소)"
+    ],
+    "note": "특식 닭강정에 맑은 국과 담백한 나물 반찬을 곁들여 느끼함을 덜었다."
+   }
+  ]
+ }
+}

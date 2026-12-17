@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*.local
+.env
+# AI 허브 데이터는 제3자 제공 금지라 저장소에 올리지 않는다
+data/foods.local.json
+data/raw/
+# 주재료 단가 저장본 (KAMIS 조사 가격). 받을 때마다 바뀌므로 올리지 않는다
+data/prices.json
+next-env.d.ts
+*.tsbuildinfo
+.vercel

@@ -1,0 +1,55 @@
+/* 발표 장표·서비스 설계서 공통 (예시 PDF 형식: 1440×810, 파랑·노랑) */
+@page { size: 1440px 810px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d9dce4; }
+body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: #111827; -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; }
+:root { --blue: #2144dd; --blue-d: #1a36b5; --yellow: #ffd54a; --bg: #f5f6fa; --line: #d6dae5; --mute: #5b6475; --soft: #e8ecf6; }
+
+.slide { width: 1440px; height: 810px; position: relative; overflow: hidden; background: var(--bg); padding: 76px 96px 0; margin: 0 auto 24px; page-break-after: always; break-after: page; }
+@media print { html, body { background: none; } .slide { margin: 0; } }
+.slide.blue { background: var(--blue); color: #fff; }
+
+.foot { position: absolute; left: 96px; right: 96px; bottom: 34px; display: flex; justify-content: space-between; font-size: 15px; color: #4b5563; }
+.foot .mid { font-family: Consolas, "Noto Sans KR", monospace; }
+.foot b { color: var(--blue); }
+.blue .foot { color: #dfe5ff; } .blue .foot b { color: var(--yellow); }
+
+.kicker { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--blue); }
+.kicker .n { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; display: grid; place-items: center; }
+h1.t { font-size: 44px; font-weight: 800; letter-spacing: -1.2px; margin-top: 10px; line-height: 1.2; }
+.sub { font-size: 18px; color: var(--mute); margin-top: 8px; }
+.row { display: flex; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 700; }
+.pill i { font-style: normal; color: var(--blue); font-size: 13px; }
+.pill.y { background: var(--yellow); border-color: var(--yellow); }
+.pill.b { background: var(--blue); color: #fff; border-color: var(--blue); }
+.tr { position: absolute; right: 96px; top: 118px; display: flex; gap: 10px; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+.card.b { background: var(--blue); border-color: var(--blue); color: #fff; }
+.card.y { background: var(--yellow); border-color: var(--yellow); }
+.card.g { background: var(--soft); border-color: var(--soft); }
+.lab { font-size: 15px; font-weight: 700; color: var(--blue); }
+.card.b .lab { color: var(--yellow); }
+.big { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-top: 6px; line-height: 1.15; }
+.mid { font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1.3; }
+.tag { display: inline-block; margin-top: 10px; background: var(--soft); color: #374151; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+.card.b .tag { background: rgba(255,255,255,.18); color: #fff; }
+.small { font-size: 14px; color: var(--mute); line-height: 1.55; }
+.card.b .small { color: #dfe5ff; }
+.note { position: absolute; left: 96px; right: 96px; bottom: 70px; font-size: 13px; color: #6b7280; line-height: 1.5; }
+
+table.tb { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 16px; }
+table.tb th { background: var(--soft); text-align: left; font-size: 14px; color: #374151; padding: 12px 16px; font-weight: 700; }
+table.tb td { padding: 12px 16px; border-top: 1px solid #edf0f6; vertical-align: top; line-height: 1.45; }
+table.tb td.k { font-weight: 800; white-space: nowrap; }
+.st { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.st.ok { background: #dbe4ff; color: var(--blue); }
+.st.part { background: #fff1bf; color: #7a5a00; }
+.st.no { background: #fde2e2; color: #b42318; }
+.mono { font-family: Consolas, monospace; font-size: .92em; }
+.arrow { color: var(--blue); font-size: 30px; font-weight: 800; display: grid; place-items: center; }
+.shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(17,24,39,.08); }
+.shot img { display: block; width: 100%; }
+.cap { font-size: 13px; color: var(--mute); margin-top: 8px; line-height: 1.45; }

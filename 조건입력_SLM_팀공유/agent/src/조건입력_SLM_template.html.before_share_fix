@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조건 한 줄 입력 · 구내식당 식단 설계</title>
+<meta name="claude:search" content="구내식당 식단 조건(기간, 끼니, 요일, 휴무일, 메뉴 수, 단백질 등)을 한 줄 문장으로 적으면 내 컴퓨터의 오픈소스 모델이 조건 표로 바꿔 주고, 확인한 조건으로 주간 식단표를 만드는 업무용 화면입니다. 조건 입력 칸이 많은 식단 설계 도구를 문장 입력으로 줄인 프로토타입입니다. 초록 상단 바와 흰 표 위주의 관리자 화면입니다.">
+<style>
+:root{--ink:#1e1e1e;--muted:#666;--line:#d6d6d6;--line2:#ececec;--page:#f3f3f3;--white:#fff;--pri:#1a7a00;--pri2:#145f00;--lime:#f1f9e4;--lime2:#c9e4a4;--warn:#c62828;--warnbg:#fdecec;--amber:#8a6a10;--amberbg:#fff6d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:#333;font:15px/1.55 "Pretendard","맑은 고딕","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 24px;background:var(--pri);color:#fff}
+.bar h1{font-size:19px;margin:0}
+.bar .tag{margin-left:auto;font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 12px}
+main{max-width:1480px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-direction:column;gap:16px}
+.box{background:var(--white);border:1px solid var(--line2);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+h2{font-size:20px;margin:0 0 4px;color:var(--ink)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--lime)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.btn.pri:hover{background:var(--pri2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:30px;padding:0 12px;font-size:13px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eng{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.eng input{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 8px;width:150px}
+.ex{border:1px dashed var(--line);border-radius:999px;background:#fff;padding:4px 12px;font-size:13px;cursor:pointer;color:#555}
+.ex:hover{border-color:var(--pri);color:var(--pri)}
+.log{font-size:13px;color:var(--muted);background:#fafafa;border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-break:break-all}
+.log b{color:var(--ink)}
+/* 조건 표 */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cf{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.cf.slm{border-color:#9fd16a;background:var(--lime)}
+.cf.fix{border-color:#ead9a6;background:#fffaf0}
+.cf .h{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}
+.src{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:#eee;color:#777}
+.cf.slm .src{background:var(--pri);color:#fff}
+.cf.fix .src{background:#e8c66a;color:#3d2c00}
+.cf input,.cf select{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;width:100%}
+.cf .two{display:flex;gap:6px;align-items:center}
+.cf .two>*{flex:1}
+.cf .note{font-size:12px;color:var(--muted);margin:0}
+.days{display:flex;flex-wrap:wrap;gap:4px}
+.days label{position:relative;cursor:pointer}
+.days input{position:absolute;opacity:0}
+.days span{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:#fff;font-weight:700;font-size:13px}
+.days input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
+.days input:focus-visible+span{outline:2px solid var(--pri);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:0 2px 0 10px;font-size:13px;background:#fff;height:26px}
+.chip button{border:0;background:none;cursor:pointer;width:22px;color:#999}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:8px 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* 결과 */
+.wtabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:8px 0 0}
+.wtabs button{border:0;border-bottom:3px solid transparent;background:none;padding:10px 14px;cursor:pointer;color:#888}
+.wtabs button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--pri)}
+.tw{overflow-x:auto}
+table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line2);padding:9px 8px;text-align:center;vertical-align:middle;font-size:14px}
+thead th{background:var(--lime2);font-weight:700;color:var(--ink)}
+th.rh{background:var(--lime);color:#555;width:90px;font-weight:700}
+td .k{display:block;font-size:11px;color:#999}
+td.bad{background:var(--warnbg);color:var(--warn);font-weight:700}
+td.ok{color:#3f7d12;font-weight:700}
+td.req{box-shadow:inset 0 0 0 2px #9fd16a}
+td.off{background:#f3f4f5;color:#8a8f94}
+.star{color:#d99a00}
+.foot{font-size:12px;color:var(--muted);margin-top:10px}
+.err{color:var(--warn);font-weight:700}
+.meas{font-size:13px}
+.meas td,.meas th{font-size:13px;padding:6px 8px}
+@media (max-width:640px){main{padding:14px}.bar{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><h1>구내식당 주간 식단 설계</h1><span class="tag">조건 한 줄 입력 · 프로토타입</span></header>
+<main>
+<section class="box" aria-labelledby="h1s">
+  <h2 id="h1s">1. 조건을 한 줄로 적기</h2>
+  <p class="sub">평소 말로 적으면 내 컴퓨터의 오픈소스 모델(SLM)이 아래 조건 표로 옮겨 적고, 코드가 값을 검사합니다. Claude 사용량 0.</p>
+  <div style="margin:12px 0 8px"><textarea id="q" aria-label="조건 문장">다음 주 점심 평일만, 남자 70%, 식단가 6,500원에 식재료비 55%. 튀김은 빼고 생선 요리 많이, 수요일은 특식, 금요일 주찬은 제육으로</textarea></div>
+  <div class="row" style="margin-bottom:10px"><span class="sub">예시:</span>
+    <button class="ex" type="button">다음 달 석식, 월~토, 여자 60%, 같은 메뉴는 4일 안에 반복 금지</button>
+    <button class="ex" type="button">이번 주 아침만 매일, 하루 기준의 25%, 돼지고기랑 땅콩 빼 줘</button>
+    <button class="ex" type="button">2주 치 중식, 월화수목, 식단가 7천원, 닭 요리 늘리고 목요일 국은 미역국</button></div>
+  <div class="row"><button class="btn pri" type="button" id="go">조건 읽기</button>
+    <span class="eng"><label for="olm">모델</label><input id="olm" value="exaone"><label for="olu">주소</label><input id="olu" value="http://localhost:11434"></span></div>
+  <p class="log" id="log" hidden></p>
+</section>
+
+<section class="box" aria-labelledby="h2s">
+  <h2 id="h2s">2. 조건 확인</h2>
+  <p class="sub">모델이 채운 칸은 초록, 코드가 보정한 칸은 노랑, 말하지 않아 기본값을 쓴 칸은 흰색입니다. 틀린 칸만 고치면 됩니다.</p>
+  <div class="legend"><span><i style="background:var(--pri)"></i>SLM이 채움</span><span><i style="background:#e8c66a"></i>코드가 보정</span><span><i style="background:#ddd"></i>기본값</span></div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" type="button" id="make">이 조건으로 식단 만들기</button><span class="sub" id="periodtxt"></span></div>
+</section>
+
+<section class="box" aria-labelledby="h3s" id="out" hidden>
+  <h2 id="h3s">3. 식단</h2>
+  <p class="sub" id="outsub"></p>
+  <nav class="wtabs" id="wtabs" aria-label="주 고르기"></nav>
+  <div class="tw" id="tw"></div>
+  <p class="foot">메뉴 영양값: 식약처 통합식품영양성분정보(음식) 산업체급식 1인분 698개, 과일: 도매시장 반입 상위 10종 50kcal 분량 (팀 데이터 폴더와 같은 데이터). 판정 기준: 탄수화물 50~65%, 당류 20% 이하, 식이섬유 1,000kcal당 12.5g 이상, 열량은 한 끼 목표의 70~120%. 단백질(동물성·식물성)은 메뉴 이름으로 추정합니다 (식물성은 밥·과일 제외). 덮밥·카레·비빔밥 같은 한 그릇 메뉴는 밥 자리에 들어가 밥을 대신합니다. 나트륨은 참고값. 메뉴 원가 데이터가 없어 식단가·식재료비는 판정하지 않습니다.</p>
+</section>
+
+<section class="box" aria-labelledby="h4s">
+  <h2 id="h4s">측정</h2>
+  <div class="tw"><table class="meas"><thead><tr><th>작업</th><th>모델</th><th>문장 수</th><th>시간</th><th>로컬 토큰</th><th>Claude 사용량</th><th>결과</th></tr></thead><tbody id="mbody"><tr><td colspan="7" class="sub">아직 없음</td></tr></tbody></table></div>
+</section>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D=JSON.parse($("data").textContent);
+const DAYS=["월","화","수","목","금","토","일"];
+const MEALS={breakfast:"조식",lunch:"중식",dinner:"석식"};
+const MENU=D.menus.map(([name,slot,cat,kcal,carb,sugar,fiber,na])=>({name,slot,cat,kcal,carb,sugar,fiber,na}));
+const FRUIT=D.fruits.map(f=>({name:f.name,slot:"과일",cat:"과일",kcal:f.kcal,carb:f.carb,sugar:f.sugar,fiber:f.fiber,na:0}));
+const SLOTS=[["rice","밥","밥"],["soup","국","국"],["main","주찬","주찬"],["side1","부찬 1","부찬"],["side2","부찬 2","부찬"],["fruit","과일","과일"]];
+const POOL=s=>s==="과일"?FRUIT:MENU.filter(m=>m.slot===s);
+const DEF={month:null,holidays:[],pubHol:false,menuN:6,protein:"animal",period:"다음 주",weeks:null,start:null,meal:"lunch",share:50,days:[0,1,2,3,4],male:60,price:6500,foodPct:55,repeat:3,special:-1,exclude:[],prefer:[],swaps:[]};
+
+/* ===== 오픈소스 모델(SLM)이 조건을 JSON으로 옮겨 적음 ===== */
+const SLOTK=["rice","soup","main","side","fruit"];
+const COND_SCHEMA={type:"object",properties:{
+  period:{type:"string",enum:["이번 주","다음 주","다음 달"]},weeks:{type:"integer"},
+  meal:{type:"string",enum:["breakfast","lunch","dinner"]},meal_share:{type:"number"},
+  days:{type:"array",items:{type:"string",enum:DAYS}},male:{type:"number"},female:{type:"number"},
+  price:{type:"number"},food_pct:{type:"number"},repeat_days:{type:"integer"},special_day:{type:"string",enum:DAYS},
+  menu_count:{type:"integer"},protein:{type:"string",enum:["animal","both","plant"]},
+  exclude:{type:"array",items:{type:"string"}},prefer:{type:"array",items:{type:"string"}},
+  swaps:{type:"array",items:{type:"object",properties:{day:{type:"string",enum:DAYS},slot:{type:"string",enum:SLOTK},keyword:{type:"string"}},required:["day","slot","keyword"]}}}};
+function condPrompt(text){return `너는 구내식당 식단 조건을 JSON으로 옮겨 적는 도우미다. 요청에 나온 것만 적고, 나오지 않은 항목은 쓰지 않는다. JSON만 출력한다.
+항목:
+- period: "이번 주" | "다음 주" | "다음 달" (기간을 말했을 때만)
+- weeks: 짤 주 수 ("2주 치"처럼 말했을 때만)
+- meal: breakfast(조식·아침) | lunch(중식·점심) | dinner(석식·저녁)
+- meal_share: 하루 기준 중 이 끼니 몫 %
+- days: 급식 요일 (월 화 수 목 금 토 일). "평일"=월~금, "매일"·"주말 포함"=월~일, "월~토"=월화수목금토
+- male: 남자 비율 %, female: 여자 비율 % (말한 쪽만 적는다)
+- price: 1인 식단가 (원, 숫자만. "7천원"=7000), food_pct: 식재료비 비율 %
+- repeat_days: 같은 메뉴 반복 금지 일수
+- special_day: 특식 요일
+- exclude: 쓰지 않을 메뉴·재료 단어 (예: 튀김, 돼지고기, 땅콩)
+- prefer: 더 넣고 싶은 메뉴·재료 단어 (예: 생선, 나물)
+- swaps: 특정 요일·자리 지정. slot: rice=밥, soup=국, main=주찬, side=부찬, fruit=과일
+- menu_count: 한 끼 메뉴 수 (4~6)
+- protein: 매끼 단백질. animal=동물성, both=동물성과 식물성 둘 다, plant=식물성
+예시:
+요청: 다음 주 점심 평일만, 남자 70% → {"period":"다음 주","meal":"lunch","days":["월","화","수","목","금"],"male":70}
+요청: 식단가 7천원에 식재료비 50%, 튀김이랑 돼지고기는 빼 줘 → {"price":7000,"food_pct":50,"exclude":["튀김","돼지고기"]}
+요청: 다음 달 석식 월~토, 수요일은 특식, 같은 메뉴는 4일 안에 반복 금지 → {"period":"다음 달","meal":"dinner","days":["월","화","수","목","금","토"],"special_day":"수","repeat_days":4}
+요청: 여자가 60%고 나물 반찬 많이, 금요일 주찬은 불고기 → {"female":60,"prefer":["나물"],"swaps":[{"day":"금","slot":"main","keyword":"불고기"}]}
+요청: 메뉴 5개, 단백질은 동물성이랑 식물성 둘 다 → {"menu_count":5,"protein":"both"}
+요청: ${text}`}
+function splitReq(t){return t.replace(/(\d),(?=\d{3})/g,"$1").split(/[.!?\n]+|,\s*|，/).map(x=>x.trim()).filter(x=>x.length>=2)}
+async function callSLM(text){
+  const t0=performance.now(),model=$("olm").value.trim(),url=$("olu").value.trim().replace(/\/$/,"");
+  const res=await fetch(url+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model,stream:false,format:COND_SCHEMA,options:{temperature:0},messages:[{role:"user",content:condPrompt(text)}]})});
+  if(!res.ok)throw new Error("Ollama 응답 "+res.status+(res.status===404?" (모델이 없으면: ollama pull "+model+")":res.status===403?" (OLLAMA_ORIGINS 설정 필요)":""));
+  const j=await res.json(),raw=j.message?.content||"";
+  return {raw,obj:JSON.parse(raw),pt:j.prompt_eval_count||0,et:j.eval_count||0,ms:performance.now()-t0};
+}
+
+/* ===== 코드 보정: 모델이 놓치거나 틀린 값을 요청 원문과 범위로 바로잡음 ===== */
+function cleanKw(k){let w=String(k||"").trim(),p;do{p=w;w=w.replace(/\s*(요리|메뉴|음식|반찬|종류|위주|것|거|들)$/,"").trim()}while(w!==p);if(/류$/.test(w)&&w.length>=3)w=w.slice(0,-1);return w.replace(/\s+/g,"")}
+const dayList=a=>[...new Set((a||[]).map(d=>DAYS.indexOf(d)).filter(i=>i>=0))].sort((x,y)=>x-y);
+const DAYM_RE=/(?<![가-힣])([월화수목금토일]{1,6})(?=요일|은|는|이랑|랑|과|와|만|도|에|엔|\s|,|~|-|$)/g;
+const daysMentioned=t=>new Set([...t.matchAll(DAYM_RE)].flatMap(m=>[...m[1]]));  // 글에서 실제로 말한 요일
+const NEG_RE=/빼|말고|없이|제외|넣지|쓰지|사용하지|안\s?쓰|안\s?넣/;
+const EXW_RE=/([가-힣]{2,}?)(?:은|는|을|를|이랑|랑|도)?\s*(?:쓰지|넣지|빼|말고|제외|사용하지|안\s?쓰|안\s?넣)/;  // "오리고기는 쓰지 마" → 오리고기
+const NOTMENU_RE=/요일$|^[월화수목금토일]+$|^(평일|주말|매일|반찬|메뉴|음식|요리|같은|건|것|공휴일|휴일|휴무|빨간날|급식)$/;
+const PREFW_RE=/([가-힣]{2,}?)(?:\s*(?:요리|반찬|메뉴))?(?:은|는|을|를|이|가|도|로|으로)?\s*(?:좀\s*)?(?:자주|많이|늘려|위주)/;  // "닭가슴살 자주" → 닭가슴살
+const FOOD_RE=/단백질|넣|같이|자주|많이|나오|반찬|메뉴|위주|과일|국|밥|주찬|부찬/;  // 이런 문장의 "매일"은 급식 요일이 아니라 매끼 뜻
+function partFix(o,p){  /* 문장 하나의 답을 그 문장 글로 검사 */
+  o={...(o||{})};const fx=[];const dt=p.replace(/\d+\s*[월일]/g,"").replace(/금지/g,"");
+  if(o.special_day&&!/특식|특별식|이벤트/.test(p))delete o.special_day;   // 특식이라는 말 없으면 버림
+  if(o.repeat_days&&!/반복|또|겹|연속|중복|다시|나오지|안\s?나오/.test(p))delete o.repeat_days;  // 반복이라는 말 없으면 버림
+  if(Array.isArray(o.swaps)&&o.swaps.length){const keep=[],ex=[];
+    const dm=daysMentioned(dt);for(const s of o.swaps){if(s&&s.day&&dm.has(s.day))keep.push(s);else if(s&&s.keyword&&NEG_RE.test(p))ex.push(s.keyword)}
+    if(keep.length<o.swaps.length)fx.push("swaps");o.swaps=keep;
+    if(ex.length){o.exclude=[...(o.exclude||[]),...ex];fx.push("exclude")}}   // "빼 줘" 문장의 요일 지정은 빼기로 옮김
+  // 빼라는 문장인데 모델이 뺄 말을 하나도 안 적었으면, 글에서 "○○은 쓰지/빼" 앞말을 꺼냄
+  if(NEG_RE.test(p)&&!(o.exclude||[]).length){const m=p.match(EXW_RE);if(m&&!NOTMENU_RE.test(m[1])){o.exclude=[m[1]];fx.push("exclude")}}
+  // "화요일 과일은 사과"를 '더 넣기'로 적었으면 요일·자리 지정으로 바꿈
+  const one=[...new Set(dt.match(/[월화수목금토일](?=요일)/g)||[])],sm=p.match(/(밥|국|주찬|부찬|반찬|과일)(?:은|는)/);
+  if(!(o.swaps||[]).length&&one.length===1&&sm&&(o.prefer||[]).length>=1){
+    o.swaps=[{day:one[0],slot:{"밥":"rice","국":"soup","주찬":"main","부찬":"side","반찬":"side","과일":"fruit"}[sm[1]],keyword:o.prefer[0]}];delete o.prefer;fx.push("swaps")}
+  // 급식 요일을 정하는 말이 없는 문장의 days는 버림 ("목요일 국은 미역국" → 급식 요일을 목요일만으로 바꾸지 않게)
+  // 단백질 문장의 고기·두부는 단백질 규칙이지 '더 넣기'가 아님
+  if(/단백질/.test(p)&&(o.prefer||[]).length){delete o.prefer;fx.push("prefer")}
+  // "○○ 자주/많이/늘려/위주"인데 모델이 더 넣기를 안 적었으면 글에서 꺼냄
+  if(!(o.prefer||[]).length&&!/단백질/.test(p)){const m=p.match(PREFW_RE);if(m&&!NOTMENU_RE.test(m[1])&&!(o.exclude||[]).includes(m[1])){o.prefer=[m[1]];fx.push("prefer")}}
+  const dtd=FOOD_RE.test(p)?dt.replace(/매일/g,""):dt;
+  if(Array.isArray(o.days)&&o.days.length&&!/만|평일|매일|주말|[~\-]|급식|부터|까지|중에|빼고|제외|[월화수목금토일]{2,}/.test(dtd))delete o.days;
+  if(fx.length)o.__fix=fx;return o}
+function mergeParts(objs){  /* 문장별 결과 합치기: 목록은 모으고, 하나짜리 값은 뒤 문장이 이김 */
+  const m={};for(const o of objs)for(const [k,v] of Object.entries(o||{})){
+    if(v===null||v===undefined||v==="")continue;
+    if(Array.isArray(v))m[k]=[...(m[k]||[]),...v];else m[k]=v}
+  return m}
+function normCond(o,text){
+  const c={},src={};const set=(k,v,s)=>{c[k]=v;src[k]=s};
+  // 기간
+  // 요청 글에 근거가 없는 기간·끼니·요일은 모델이 지어낸 것으로 보고 버림
+  const PER_RE=/이번|다음/,MEAL_RE=/아침|조식|점심|중식|저녁|석식/;
+  const dayTxt=text.replace(/\d+\s*[월일]/g,"").replace(/금지/g,""),DAYEV_RE=/[월화수목금토일]|평일|매일|주말/;
+  if(o.period&&PER_RE.test(text))set("period",o.period,"slm");else{const p=/다음\s?달/.test(text)?"다음 달":/이번\s?주/.test(text)?"이번 주":/다음\s?주/.test(text)?"다음 주":null;if(p)set("period",p,"fix")}
+  // "3월 한 달" → 그 달 전체 (기간 칸보다 우선)
+  const mo=text.match(/(\d{1,2})\s*월\s*(?:한\s*달|한달|전체|내내|동안|치)/);if(mo&&+mo[1]>=1&&+mo[1]<=12){set("month",+mo[1],"fix");delete c.period;delete src.period}
+  // 날짜: '휴무·쉬는' 문장의 날짜는 휴무일, '부터'가 붙은 날짜(없으면 휴무 아닌 첫 날짜)는 시작일 — 모두 코드가 읽음
+  const DT_RE=/(\d{1,2})\s*월\s*(\d{1,2})\s*일/g,HOL_RE=/휴무|쉬|쉽|쉰|쉴|휴일|쉼|문\s?닫/;const hol=[],other=[];
+  for(const part of splitReq(text))for(const m of part.matchAll(DT_RE)){const v=[+m[1],+m[2]];(HOL_RE.test(part)&&!/부터/.test(part.slice(m.index,m.index+m[0].length+4))?hol:other).push(v)}
+  const sm0=text.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*부터/),st=sm0?[+sm0[1],+sm0[2]]:other[0];if(st)set("start",st,"fix");
+  if(hol.length)set("holidays",hol,"fix");
+  if(/공휴일|빨간\s?날/.test(text)&&/휴무|쉬|쉽|쉰|쉴|휴일|쉼|문\s?닫|없|안\s?해|안\s?함|빼|제외/.test(text))set("pubHol",true,"fix");
+  // 주 수: 글에 "3주"가 있으면 글의 숫자가 이김
+  const wm=/\d\s*주\s*차/.test(text)?null:text.match(/(\d)\s*주(?!\s*차)/),wt=wm?Math.min(5,Math.max(1,+wm[1])):null;
+  if(wt&&wt!==o.weeks)set("weeks",wt,"fix");else if(Number.isFinite(o.weeks)&&o.weeks>0&&wt)set("weeks",wt,"slm");
+  // 끼니
+  if(o.meal&&MEAL_RE.test(text))set("meal",o.meal,"slm");else{const m=/아침|조식/.test(text)?"breakfast":/저녁|석식/.test(text)?"dinner":/점심|중식/.test(text)?"lunch":null;if(m)set("meal",m,"fix")}
+  if(Number.isFinite(o.meal_share)&&o.meal_share>0){let v=o.meal_share<=1?o.meal_share*100:o.meal_share;set("share",Math.min(100,Math.max(5,Math.round(v))),v===o.meal_share&&v>=5&&v<=100?"slm":"fix")}
+  // 요일: 요청에 '평일·매일·월~토' 같은 말이 분명하면 그쪽을 따름
+  const kwTxt=splitReq(text).map(p=>FOOD_RE.test(p)?p.replace(/매일/g,""):p).join(",");
+  const kw=/매일|주말\s*포함|월\s*[~\-]\s*일/.test(kwTxt)?[0,1,2,3,4,5,6]:/월\s*[~\-]\s*토/.test(kwTxt)?[0,1,2,3,4,5]:/평일|월\s*[~\-]\s*금/.test(kwTxt)?[0,1,2,3,4]:null;
+  const md2=DAYEV_RE.test(dayTxt)?dayList(o.days):[];
+  if(kw&&JSON.stringify(kw)!==JSON.stringify(md2))set("days",kw,"fix");else if(md2.length)set("days",md2,"slm");
+  // "화목은 빼고", "토요일 제외" → 목록에서 그 요일을 뺌
+  const EXD_RE=/(?<![가-힣])([월화수목금토일]{1,5})(?:요일)?(?:은|는|이랑|랑|과|와|만)?\s*(?:빼고|빼|제외|말고|쉬|쉽|쉰|휴무)/g;
+  const exd=[...dayTxt.matchAll(EXD_RE)].flatMap(m=>[...m[1]]).map(d=>DAYS.indexOf(d));
+  if(exd.length){const base=kw||(/[월화수목금토일]{2,}/.test(dayTxt)?c.days:null)||DEF.days,nd=base.filter(i=>!exd.includes(i));if(nd.length&&nd.length<base.length)set("days",nd,"fix")}
+  // 남녀 비율
+  const clampP=v=>Math.min(100,Math.max(0,Math.round(v)));
+  if(Number.isFinite(o.male))set("male",clampP(o.male),"slm");else if(Number.isFinite(o.female))set("male",clampP(100-o.female),"fix");
+  // 식단가·식재료비
+  if(Number.isFinite(o.price)&&o.price>0){let p=o.price;let s="slm";if(p<100){p*=1000;s="fix"}set("price",Math.min(30000,Math.max(1000,Math.round(p))),s)}
+  if(Number.isFinite(o.food_pct)&&o.food_pct>0){let v=o.food_pct<=1?o.food_pct*100:o.food_pct;set("foodPct",Math.min(90,Math.max(10,Math.round(v))),v===o.food_pct?"slm":"fix")}
+  if(Number.isFinite(o.repeat_days)&&o.repeat_days>0)set("repeat",Math.min(7,Math.max(1,o.repeat_days)),"slm");
+  if(o.special_day&&DAYS.includes(o.special_day))set("special",DAYS.indexOf(o.special_day),"slm");
+  // 메뉴 수·단백질
+  const mn=text.match(/메뉴[^,.]*?([4-6])\s*(?:개|가지)|([4-6])\s*(?:개|가지)\s*메뉴/),mnt=mn?+(mn[1]||mn[2]):null;
+  if(Number.isInteger(o.menu_count)&&o.menu_count>=4&&o.menu_count<=6&&/메뉴|가지|개/.test(text))set("menuN",mnt&&mnt!==o.menu_count?mnt:o.menu_count,mnt&&mnt!==o.menu_count?"fix":"slm");else if(mnt)set("menuN",mnt,"fix");
+  if(o.protein&&/단백질|동물성|식물성|채식|두부|콩|고기/.test(text))set("protein",o.protein==="plant"?"both":o.protein,o.protein==="plant"?"fix":"slm");  // 식물성만은 안 됨 → 동물성+식물성
+  else if(/식물성|채식/.test(text))set("protein","both","fix");else if(/동물성/.test(text))set("protein","animal","fix");
+  else if(/단백질/.test(text)){const a=ANI_RE.test(text),b=PLA_RE.test(text);if(a&&b)set("protein","both","fix");else if(a)set("protein","animal","fix")}  // "단백질은 생선이랑 두부로"
+  // 빼기·넣기: 일반어 떼고 중복·모순 제거 (넣기에 있는 말은 빼기에서 지움)
+  // 모델이 '빼기'에 적었어도 글에서 바로 뒤에 "자주·많이·늘려"가 붙은 말은 '더 넣기'로 옮김 ("버섯 넣지 말고 두부 자주")
+  const escRe=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const isPref=w=>new RegExp(escRe(w)+"\\s*(?:요리|반찬|메뉴)?(?:은|는|을|를|이|가|도)?\\s*(?:좀\\s*)?(?:자주|많이|늘|위주|더\\s*넣)").test(text);
+  const okW=w=>String(w).length<=12;o={...o,exclude:(o.exclude||[]).filter(okW),prefer:(o.prefer||[]).filter(okW)};  // 문장째 적은 값은 메뉴 말이 아님
+  const moved=(o.exclude||[]).filter(w=>w&&isPref(String(w)));if(moved.length){o={...o,prefer:[...(o.prefer||[]),...moved],exclude:(o.exclude||[]).filter(w=>!moved.includes(w))}}
+  const pref=[...new Set((o.prefer||[]).map(cleanKw).filter(w=>w&&!NOTMENU_RE.test(w)))];   // "목요일" 같은 요일 말은 메뉴가 아님
+  const ex=[...new Set((o.exclude||[]).map(cleanKw).filter(w=>w&&!NOTMENU_RE.test(w)&&!pref.includes(w)))];
+  if(ex.length)set("exclude",ex,"slm");if(pref.length)set("prefer",pref,moved.length?"fix":"slm");
+  const sw=(o.swaps||[]).filter(s=>s&&DAYS.includes(s.day)&&SLOTK.includes(s.slot)&&s.keyword).map(s=>({d:DAYS.indexOf(s.day),slot:s.slot==="side"?"side1":s.slot,kw:cleanKw(s.keyword)}));
+  if(sw.length)set("swaps",sw,"slm");
+  for(const k of (o.__fix||[]))if(src[k])src[k]="fix";   // 문장 검사에서 고친 칸
+  return {c,src};
+}
+
+/* ===== 조건 상태 ===== */
+let C=JSON.parse(JSON.stringify(DEF)),SRC={};
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const monOf=d=>addD(d,-((d.getDay()+6)%7));
+function monthRange(m){const t=new Date(),y=t.getFullYear()+(m<t.getMonth()+1?1:0);return [new Date(y,m-1,1),new Date(y,m,0)]}  // 지난 달이면 내년
+function periodOf(c){ /* 기간 말 → 실제 날짜 (오늘 날짜는 코드가 앎) */
+  const t=new Date();let start,weeks;
+  if(c.start){let y=t.getFullYear();let d=new Date(y,c.start[0]-1,c.start[1]);if(d<addD(t,-7))d=new Date(y+1,c.start[0]-1,c.start[1]);start=monOf(d);weeks=c.weeks||1}
+  else if(c.month){const [f,l]=monthRange(c.month);start=monOf(f);weeks=c.weeks||Math.ceil((l-start)/864e5/7+1/7)}
+  else if(c.period==="이번 주"){start=monOf(t);weeks=c.weeks||1}
+  else if(c.period==="다음 달"){const f=new Date(t.getFullYear(),t.getMonth()+1,1),l=new Date(t.getFullYear(),t.getMonth()+2,0);start=monOf(f);weeks=c.weeks||Math.ceil((l-start)/864e5/7+1/7)}
+  else{start=addD(monOf(t),7);weeks=c.weeks||1}
+  weeks=Math.min(6,Math.max(1,weeks));
+  let from=start,to=addD(start,weeks*7-1);
+  if(c.period==="다음 달"&&!c.start&&!c.weeks){from=new Date(t.getFullYear(),t.getMonth()+1,1);to=new Date(t.getFullYear(),t.getMonth()+2,0)}  // 달 밖 날짜는 빼고 짬
+  if(c.month&&!c.start&&!c.weeks){[from,to]=monthRange(c.month)}
+  if(c.start){from=new Date(start.getFullYear(),c.start[0]-1,c.start[1]);if(from<start)from=start}
+  return {start,weeks,from,to};
+}
+const srcCls=k=>SRC[k]==="slm"?"slm":SRC[k]==="fix"?"fix":"";
+const srcTxt=k=>SRC[k]==="slm"?"SLM":SRC[k]==="fix"?"코드 보정":"기본값";
+function renderCond(){
+  const f=(k,label,body,note="")=>`<div class="cf ${srcCls(k)}"><div class="h">${label}<span class="src">${srcTxt(k)}</span></div>${body}${note?`<p class="note">${note}</p>`:""}</div>`;
+  const P=periodOf(C),pe=P.to;
+  const chips=(k)=>`<div class="chips">${C[k].map((w,i)=>`<span class="chip">${esc(k==="holidays"?w[0]+"월 "+w[1]+"일":w)}<button type="button" data-del="${k}:${i}" aria-label="${esc(w)} 지우기">×</button></span>`).join("")||'<span class="note">없음</span>'}</div><input data-add="${k}" placeholder="단어 입력 후 Enter" aria-label="${k==="exclude"?"뺄 단어 추가":"넣을 단어 추가"}">`;
+  $("cgrid").innerHTML=[
+    f("period","기간",`<div class="two"><select data-k="period" aria-label="기간">${["이번 주","다음 주","다음 달"].map(p=>`<option ${C.period===p&&!C.start&&!C.month?"selected":""}>${p}</option>`).join("")}${C.month&&!C.start?`<option selected>${C.month}월 한 달</option>`:""}${C.start?`<option selected>${C.start[0]}월 ${C.start[1]}일부터</option>`:""}</select><select data-k="weeks" aria-label="주 수"><option value="">${(C.period==="다음 달"||C.month)&&!C.start?"달 전체":"1주"}</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${C.weeks===n?"selected":""}>${n}주</option>`).join("")}</select></div>`,`${isoD(P.from)} ~ ${isoD(pe)} · ${P.weeks}주`),
+    f("meal","끼니 · 하루 기준 중 몫",`<div class="two"><select data-k="meal" aria-label="끼니">${Object.entries(MEALS).map(([k,v])=>`<option value="${k}" ${C.meal===k?"selected":""}>${v}</option>`).join("")}</select><input type="number" data-k="share" min="5" max="100" value="${C.share}" aria-label="하루 기준 중 몫 %"></div>`,"몫 %는 별도 칸(기본 50%)"),
+    f("days","급식 요일",`<div class="days">${DAYS.map((d,i)=>`<label><input type="checkbox" data-day="${i}" ${C.days.includes(i)?"checked":""}><span>${d}</span></label>`).join("")}</div>`),
+    f("male","식사 대상 (30~49세)",`<div class="two"><input type="number" data-k="male" min="0" max="100" value="${C.male}" aria-label="남자 비율 %"><span class="note">여자 ${100-C.male}%</span></div>`),
+    f("price","식단가 · 식재료비",`<div class="two"><input type="number" data-k="price" step="100" value="${C.price}" aria-label="식단가 원"><input type="number" data-k="foodPct" value="${C.foodPct}" aria-label="식재료비 %"></div>`,`식재료비 한도 ${Math.round(C.price*C.foodPct/100).toLocaleString()}원 · 메뉴 원가 데이터가 없어 판정에는 쓰지 않음`),
+    f("repeat","같은 메뉴 반복 금지",`<select data-k="repeat" aria-label="반복 금지 일수">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${C.repeat===n?"selected":""}>${n}일 안</option>`).join("")}</select>`),
+    f("special","특식 요일",`<select data-k="special" aria-label="특식 요일"><option value="-1">없음</option>${DAYS.map((d,i)=>`<option value="${i}" ${C.special===i?"selected":""}>${d}</option>`).join("")}</select>`,"특식 요일은 열량 상한을 적용하지 않음"),
+    f("menuN","한 끼 메뉴 수",`<select data-k="menuN" aria-label="메뉴 수">${[6,5,4].map(n=>`<option value="${n}" ${C.menuN===n?"selected":""}>${n}개</option>`).join("")}</select>`,"6개: 밥·국·주찬·부찬 2·과일 / 5개: 부찬 1개 / 4개: 부찬 1개, 과일 없음"),
+    f("protein","매끼 단백질",`<select data-k="protein" aria-label="매끼 단백질"><option value="animal" ${C.protein==="animal"?"selected":""}>동물성</option><option value="both" ${C.protein==="both"?"selected":""}>동물성 + 식물성</option></select>`,"동물성은 매끼 필수, 식물성만은 고를 수 없음"),
+    f("holidays","휴무일",`${chips("holidays")}<label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="pubHol" ${C.pubHol?"checked":""} style="width:auto;height:auto">양력 공휴일도 쉼 (설·추석 등 음력 공휴일은 직접 추가)</label>`),
+    f("exclude","쓰지 않을 메뉴·재료",chips("exclude"),"메뉴 이름에 이 말이 들어가면 뺌"),
+    f("prefer","더 넣을 메뉴·재료",chips("prefer"),"이 말이 든 메뉴를 우선"),
+    f("swaps","요일·자리 지정",`<div class="chips">${C.swaps.map((s,i)=>`<span class="chip">${DAYS[s.d]} ${SLOTS.find(x=>x[0]===s.slot)[1]} → ${esc(s.kw)}<button type="button" data-del="swaps:${i}" aria-label="지우기">×</button></span>`).join("")||'<span class="note">없음</span>'}</div>`)
+  ].join("");
+  $("periodtxt").textContent=`${MEALS[C.meal]} · ${C.days.map(i=>DAYS[i]).join("")} · ${isoD(P.from)}부터 ${P.weeks}주`;
+  $("make").disabled=!C.days.length;
+}
+$("cgrid").addEventListener("change",e=>{const el=e.target,k=el.dataset.k;
+  if(el.dataset.day!==undefined){const i=+el.dataset.day;C.days=el.checked?[...new Set([...C.days,i])].sort((a,b)=>a-b):C.days.filter(x=>x!==i);SRC.days="user";renderCond();return}
+  if(!k)return;SRC[k]="user";
+  if(k==="period"){if(DEF.period!==el.value&&["이번 주","다음 주","다음 달"].includes(el.value)){C.period=el.value;C.start=null;C.month=null}}
+  else if(k==="meal")C.meal=el.value;
+  else if(k==="weeks")C.weeks=el.value?+el.value:null;
+  else if(k==="protein")C[k]=el.value;
+  else if(k==="pubHol")C.pubHol=el.checked;
+  else C[k]=+el.value;
+  renderCond()});
+$("cgrid").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const [k,i]=b.dataset.del.split(":");C[k]=C[k].filter((_,x)=>x!==+i);SRC[k]="user";renderCond()});
+$("cgrid").addEventListener("keydown",e=>{const el=e.target;if(el.dataset.add&&e.key==="Enter"){e.preventDefault();const hm=el.value.match(/(\d{1,2})\D+(\d{1,2})/);const w=el.dataset.add==="holidays"?(hm?[+hm[1],+hm[2]]:null):cleanKw(el.value);if(w&&!C[el.dataset.add].some(x=>JSON.stringify(x)===JSON.stringify(w)))C[el.dataset.add].push(w);SRC[el.dataset.add]="user";renderCond();const n=document.querySelector(`[data-add="${el.dataset.add}"]`);n&&n.focus()}});
+
+/* ===== 조건 읽기 ===== */
+const MEAS=[];
+function meas(r){MEAS.push(r);$("mbody").innerHTML=MEAS.map(m=>`<tr><td>${esc(m.task)}</td><td>${esc(m.model)}</td><td>${m.n??"-"}</td><td>${m.sec}</td><td>${m.tok}</td><td>0</td><td style="text-align:left">${esc(m.res)}</td></tr>`).join("")}
+$("go").onclick=async()=>{
+  const text=$("q").value.trim();if(!text)return;
+  const log=$("log"),parts=splitReq(text);log.hidden=false;log.textContent=`문장 ${parts.length}개로 나눠 읽는 중… (처음엔 모델을 불러오느라 10초쯤 걸릴 수 있어요)`;
+  $("go").disabled=true;const t0=performance.now();
+  try{
+    const outs=[];let pt=0,et=0;
+    for(const p of parts){const r=await callSLM(p);outs.push({p,raw:r.raw,obj:r.obj});pt+=r.pt;et+=r.et}
+    const {c,src}=normCond(mergeParts(outs.map(o=>partFix(o.obj,o.p))),text);
+    C=Object.assign(JSON.parse(JSON.stringify(DEF)),c);SRC=src;renderCond();
+    const n=Object.keys(src).length,nf=Object.values(src).filter(s=>s==="fix").length;
+    log.innerHTML=`<b>읽은 조건 ${n}개</b> (코드 보정 ${nf}개) · ${((performance.now()-t0)/1000).toFixed(1)}초 · 로컬 토큰 ${pt}+${et} · Claude 사용량 0\n`+outs.map((o,i)=>`[문장 ${i+1}] ${esc(o.p)}\n  → ${esc(o.raw)}`).join("\n");
+    meas({task:"조건 읽기",model:$("olm").value,n:parts.length,sec:((performance.now()-t0)/1000).toFixed(1)+"초",tok:`${pt}+${et}`,res:`조건 ${n}개 (보정 ${nf})`});
+  }catch(e){
+    log.innerHTML=`<span class="err">오픈소스 모델에 연결하지 못했어요: ${esc(e instanceof SyntaxError?"모델이 올바른 JSON을 만들지 못함":e.message)}</span>\nOllama가 켜져 있는지, 이 HTML을 내 컴퓨터에서 직접 열었는지 확인해 주세요 (claude.ai 아티팩트 안에서는 연결되지 않음). 아래 조건 표는 직접 고쳐서 쓸 수 있습니다.`;
+  }
+  $("go").disabled=false;
+};
+document.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{$("q").value=b.textContent;$("q").focus()});
+
+/* ===== 식단 만들기 (코드): 무작위로 시작해 한 칸씩 바꾸며 기준을 맞춤 ===== */
+const KC={m:2500,f:1900};
+function target(c){const m=c.male/100,k=(KC.m*m+KC.f*(1-m))*c.share/100;return {k,lo:k*.7,hi:k*1.2}}
+function sums(items){const s={kcal:0,carb:0,sugar:0,fiber:0,na:0};items.forEach(x=>{for(const k in s)s[k]+=x[k]});s.cr=s.kcal?s.carb*4/s.kcal*100:0;s.sr=s.kcal?s.sugar*4/s.kcal*100:0;s.fd=s.kcal?s.fiber/s.kcal*1000:0;return s}
+/* 단백질 판정 (메뉴 이름으로 추정) */
+const ANI_RE=/고기|돼지|소불|불고기|제육|갈비|수육|보쌈|목살|삼겹|닭|오리|햄|소시지|베이컨|스테이크|육|계란|달걀|에그|메추리|어묵|참치|연어|고등어|갈치|조기|삼치|꽁치|가자미|동태|명태|북어|북엇|황태|코다리|임연수|이면수|우럭|광어|넙치|대구|도루묵|아귀|장어|생선|멸치|새우|오징어|낙지|주꾸미|쭈꾸미|조개|굴|홍합|전복|해물|꼬막|바지락|소라|꽃게|게살|게장|게조림|맛살|치즈|미트|까스|가스|너비아니|떡갈비|완자|동그랑땡|함박|순대|곱창|쥐포|명란|우렁|골뱅이|문어|미더덕|다슬기|재첩|홍어|과메기|청어|병어|민어|도미|방어|전어|진미채|어포|깐풍기|난자완스|망둥어|소등심|소사태|양미리|적어/;
+const PLA_RE=/두부|비지|유부|청국장|콩(?!나물)|낫토|땅콩|호두|아몬드|견과|잣|캐슈|병아리/;
+const NONE={name:"—",slot:"",cat:"",kcal:0,carb:0,sugar:0,fiber:0,na:0};   // 메뉴 수를 줄였을 때 빈 칸
+const PUB=[[1,1],[3,1],[5,5],[6,6],[8,15],[10,3],[10,9],[12,25]];          // 양력 공휴일
+const isHol=(dt,c)=>[...c.holidays,...(c.pubHol?PUB:[])].some(([m,d])=>dt.getMonth()+1===m&&dt.getDate()===d);
+function judge(items,T,special,protein){const s=sums(items),v=[];
+  const pa=items.some((x,i)=>i!==5&&ANI_RE.test(x.name)),pp=items.some((x,i)=>i!==0&&i!==5&&PLA_RE.test(x.name));  // 식물성은 밥(콩밥)·과일 제외
+  if(!pa)v.push("동물성 단백질 없음");if(protein==="both"&&!pp)v.push("식물성 단백질 없음");
+  if(s.cr<50||s.cr>65)v.push(`탄수화물 ${s.cr.toFixed(0)}%`);if(s.sr>20)v.push(`당류 ${s.sr.toFixed(0)}%`);if(s.fd<12.5)v.push(`식이섬유 부족`);
+  if(s.kcal<T.lo)v.push("열량 부족");if(!special&&s.kcal>T.hi)v.push("열량 초과");return {s,v,pa,pp}}
+/* 넓은 말 → 메뉴 이름에 실제로 들어가는 말 (식단 에이전트와 같은 목록) */
+const WORDMAP={"생선":["고등어","갈치","조기","삼치","꽁치","연어","가자미","동태","명태","북어","코다리","임연수","이면수","우럭","광어","넙치","대구","도루묵","아귀","장어","생선"],
+ "고기":["고기","돼지","소불","불고기","제육","갈비","닭","오리","수육","보쌈","목살","삼겹","스테이크"],"육류":["고기","돼지","소불","불고기","제육","갈비","닭","오리","수육","보쌈"],
+ "해산물":["오징어","낙지","주꾸미","쭈꾸미","새우","조개","굴","홍합","전복","해물","꼬막","바지락"],"해물":["오징어","낙지","주꾸미","새우","조개","굴","홍합","해물"],
+ "국물":["국","탕","찌개"],"튀김":["튀김","까스","가스","커틀릿"],"매운":["매운","고추장","김치찌개","짬뽕","제육","육개장","얼큰"],"돼지고기":["돼지","제육","수육","보쌈","목살","삼겹"],"닭":["닭"],"닭고기":["닭"]};
+const expand=w=>WORDMAP[w]||[w];
+const ONE_RE=/덮밥|카레|비빔밥|볶음밥|짜장|하이라이스|오므라이스|김밥|국밥|리조또|필라프/;  // 밥 자리의 한 그릇 메뉴 → 밥 대신
+const hasKw=(m,ws)=>ws.some(w=>w&&(expand(w).some(x=>m.name.includes(x))||m.cat.startsWith(w)));  // 이름 또는 분류(예: 튀김→튀김류)
+function makeAll(c){
+  const P=periodOf(c),T=target(c),ex=c.exclude,pref=c.prefer,weeks=[];const served=[],servedAll=[];  // served: 앞 급식일 메뉴들 (반복 금지)
+  const pools={};for(const [k,,slot] of SLOTS){const all=POOL(slot);const p=all.filter(m=>!hasKw(m,ex));pools[k]=p.length?p:all}
+  const off=c.menuN>=6?[]:c.menuN===5?["side2"]:["side2","fruit"];off.forEach(k=>pools[k]=[NONE]);let hol=0;  // 메뉴 수 줄이기, 휴무일 수
+  for(let w=0;w<P.weeks;w++){const ws=addD(P.start,w*7),days=[];const mainCats={},prefCnt={};  // prefCnt: 이번 주 자리별 '더 넣기' 메뉴 수
+    for(const d of c.days){const dt=addD(ws,d);if(dt<P.from||dt>P.to)continue;if(isHol(dt,c)){hol++;continue}const sp=d===c.special;
+      const fixed={};c.swaps.filter(s=>s.d===d).forEach(s=>{const hit=pools[s.slot].filter(m=>hasKw(m,[s.kw]));fixed[s.slot]=hit.length?hit:null});
+      const recent=new Set(served.slice(-c.repeat).flat()),recentAll=new Set(servedAll.slice(-c.repeat).flat());  // 밥·과일도 너무 자주 겹치지 않게
+      const pick=k=>{const p=(fixed[k]||pools[k]);return p[Math.floor(Math.random()*p.length)]};
+      const score=items=>{const {s,v}=judge(items,T,sp,c.protein);let sc=v.length*100;
+        sc+=Math.max(0,50-s.cr)+Math.max(0,s.cr-65)+Math.max(0,s.sr-20)*2+Math.max(0,12.5-s.fd)*4+Math.max(0,T.lo-s.kcal)/10+(sp?0:Math.max(0,s.kcal-T.hi)/10);
+        items.forEach((x,i)=>{if(x!==NONE&&i!==0&&i!==5&&recent.has(x.name))sc+=300;if((i===0||i===5)&&recentAll.has(x.name))sc+=15;if(hasKw(x,pref)){const n=prefCnt[i]||0;sc-=i===2?(n<3?10:0):(n<2?2:0)}});  // 더 넣기: 주찬은 한 주 3번, 다른 칸은 2번까지만 가산점
+        if(items[3]===items[4]&&items[3]!==NONE)sc+=500;const mc=items[2].cat;if((mainCats[mc]||0)>=2)sc+=200;
+        SLOTS.forEach(([k],i)=>{if(fixed[k]&&!fixed[k].includes(items[i]))sc+=1000});
+        return sc+s.na/2000};  // 나트륨은 아주 약하게만 (참고값)
+      let best=null,bs=1e9;
+      for(let t=0;t<60;t++){const it=SLOTS.map(([k])=>pick(k));const sc=score(it);if(sc<bs){best=it;bs=sc}}
+      for(let r=0;r<30;r++){let mv=null,ms=bs;SLOTS.forEach(([k],i)=>{const p=fixed[k]||pools[k];for(let q=0;q<40;q++){const n=p[Math.floor(Math.random()*p.length)];if(n===best[i])continue;const it=best.slice();it[i]=n;const sc=score(it);if(sc<ms){mv=it;ms=sc}}});if(!mv)break;best=mv;bs=ms}
+      mainCats[best[2].cat]=(mainCats[best[2].cat]||0)+1;best.forEach((x,i)=>{if(hasKw(x,pref))prefCnt[i]=(prefCnt[i]||0)+1});served.push(best.filter((x,i)=>i!==0&&i!==5&&x!==NONE).map(x=>x.name));servedAll.push([best[0].name,best[5].name]);
+      days.push({d,dt,sp,items:best,fixed:Object.keys(fixed).filter(k=>fixed[k]),miss:Object.keys(fixed).filter(k=>!fixed[k]),...judge(best,T,sp,c.protein)})}
+    if(days.length)weeks.push({ws,days})}
+  return {P,T,weeks,off,hol,protein:c.protein};
+}
+let R=null,WI=0;
+function renderOut(){
+  const W=R.weeks[WI];
+  $("wtabs").innerHTML=R.weeks.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="${i===WI}">${i+1}주차 · ${w.ws.getMonth()+1}.${w.ws.getDate()}~</button>`).join("");
+  const head=W.days.map(x=>`<th scope="col">${x.sp?'<span class="star" title="특식">★</span>':""}${DAYS[x.d]} <span style="font-weight:400;font-size:12px">${x.dt.getMonth()+1}.${x.dt.getDate()}</span></th>`).join("");
+  const rows=SLOTS.map(([k,l],i)=>R.off.includes(k)?"":`<tr><th class="rh" scope="row">${l}</th>${W.days.map(x=>`<td class="${x.fixed.includes(k)?"req":""}">${esc(x.items[i].name)}${x.fixed.includes(k)?'<span class="k">요청 반영</span>':x.miss.includes(k)?'<span class="k">요청한 메뉴 없음</span>':k==="rice"&&ONE_RE.test(x.items[i].name)?'<span class="k">한 그릇 · 밥 대신</span>':""}</td>`).join("")}</tr>`).join("");
+  const nut=(l,f)=>`<tr><th class="rh" scope="row">${l}</th>${W.days.map(x=>`<td>${f(x.s)}</td>`).join("")}</tr>`;
+  $("tw").innerHTML=`<table><thead><tr><th class="rh">구분</th>${head}</tr></thead><tbody>${rows}
+    <tr><th class="rh" scope="row">단백질</th>${W.days.map(x=>`<td>${x.pa?"동물성 ✓":'<span class="err">동물성 없음</span>'}${R.protein==="both"?(x.pp?" · 식물성 ✓":' · <span class="err">식물성 없음</span>'):""}</td>`).join("")}</tr>
+    ${nut("열량",s=>Math.round(s.kcal)+" kcal")}${nut("탄수화물",s=>s.cr.toFixed(1)+"%")}${nut("당류",s=>s.sr.toFixed(1)+"%")}${nut("식이섬유",s=>s.fd.toFixed(1)+" g/1000kcal")}${nut("나트륨(참고)",s=>Math.round(s.na).toLocaleString()+" mg")}
+    <tr><th class="rh" scope="row">판정</th>${W.days.map(x=>x.v.length?`<td class="bad">${esc(x.v.join(", "))}</td>`:`<td class="ok">통과</td>`).join("")}</tr></tbody></table>`;
+}
+$("wtabs").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;WI=+b.dataset.w;renderOut()});
+$("make").onclick=()=>{
+  const t0=performance.now();R=makeAll(C);WI=0;$("out").hidden=false;
+  const all=R.weeks.flatMap(w=>w.days),bad=all.filter(x=>x.v.length).length;
+  $("outsub").textContent=`${MEALS[C.meal]} · 메뉴 ${6-R.off.length}개 · 단백질 ${R.protein==="both"?"동물성+식물성":"동물성"}${R.hol?` · 휴무 ${R.hol}일 제외`:""} · ${R.weeks.length}주 · 급식 ${all.length}일 · 기준 통과 ${all.length-bad}/${all.length}일 · 한 끼 열량 목표 ${Math.round(R.T.lo)}~${Math.round(R.T.hi)} kcal${C.exclude.length?` · 뺀 말: ${C.exclude.join(", ")}`:""}${C.prefer.length?` · 우선: ${C.prefer.join(", ")}`:""}`;
+  renderOut();$("out").scrollIntoView({behavior:"smooth",block:"start"});
+  meas({task:"식단 만들기 (코드)",model:"-",n:null,sec:((performance.now()-t0)/1000).toFixed(1)+"초",tok:"-",res:`통과 ${all.length-bad}/${all.length}일`});
+};
+renderCond();
+}
+</script>
+</body>
+</html>

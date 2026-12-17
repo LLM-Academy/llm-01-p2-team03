@@ -1,0 +1,4 @@
+created new session: UCqoIZdiqJMS63sS
+
+ • Error The claude-code sign-in has expired. Sign in again, or choose another model.
+exit=1

@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-17T02:17:14.744Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 18.395,
+ "usage": {
+  "input_tokens": 11590,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11590,
+    "output_tokens": 2435,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2435,
+  "output_tokens_details": {
+   "thinking_tokens": 1799
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0475,
+ "stop": "end_turn",
+ "input": {
+  "round": 1,
+  "mealKo": "중식",
+  "week": "1월 3주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "오곡밥",
+     "아욱된장국",
+     "갈치양념구이",
+     "시금치나물",
+     "청경채겉절이",
+     "열무김치(소)"
+    ],
+    "note": "생선구이를 동물성 단백질로 두고 녹색 나물 둘로 비타민을 채우며 가벼운 오곡밥으로 열량을 맞춘 구성"
+   },
+   {
+    "day": "화",
+    "menu": [
+     "콩나물밥",
+     "쑥두부된장국",
+     "일식달걀찜",
+     "깻잎줄기볶음",
+     "유채겉절이",
+     "총각김치"
+    ],
+    "note": "계란 단백질에 칼슘과 비타민이 있는 깻잎 계열 부찬을 곁들이고 맑은 된장국으로 담백하게 맞춘 구성"
+   },
+   {
+    "day": "수",
+    "menu": [
+     "고구마밥",
+     "시금치조개살국",
+     "쇠고기야채볶음",
+     "파래무침",
+     "느타리버섯구이",
+     "깍두기"
+    ],
+    "note": "소고기 볶음 중심으로 해조류와 버섯 부찬을 곁들여 식이섬유와 철분을 보충하고 열량을 눌러 준 구성"
+   },
+   {
+    "day": "목",
+    "menu": [
+     "완두콩옥수수밥",
+     "풋고추호박잎국",
+     "닭가슴살토마토볶음",
+     "냉이나물",
+     "시금치들깨무침",
+     "열무김치"
+    ],
+    "note": "저지방 닭고기 주찬에 봄나물 두 가지를 더해 칼슘과 철을 채우고 지방을 낮춘 구성"
+   },
+   {
+    "day": "금",
+    "menu": [
+     "—",
+     "무채국",
+     "저당 로제 마라샹궈 덮밥 (특식)",
+     "시금치무침",
+     "영양부추샐러드",
+     "부추깍두기"
+    ],
+    "note": "특식 덮밥이 한 끼를 책임지므로 국과 부찬은 가볍고 산뜻하게 하고 지난 특식 곁들임은 피한 구성"
+   }
+  ]
+ }
+}

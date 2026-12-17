@@ -1,0 +1,2571 @@
+created new session: c104zgndjncpgQi6
+Thinking: Before diving into the analysis, I'll check the browser state on Blind to see how the site is set up. I'm also noting the memory points: respond in Korean, and wait for all subagents and cross-check their results before trusting quotes. Since this run is unattended, I'll keep going instead of stopping for approval. I'll try Blind myself first to see its accessibility, login state, and search URL structure, and then decide whether subagents are needed.
+
+
+
+repl(title: '블라인드 접속 상태 확인',
+     code: "await openTab('https://www.teamblind.com/kr/');\n" +
+       'await sleep(2500);\n' +
+       'const s1 = await snapshot(page, {interactive:true});\n' +
+       'console.log(s1.diff.slice(0,4000));')
+
+ > [system][warning] DO NOT cut a snapshot with slice() - you're hiding important context from it. Print it whole with console.log(s); a long snapshot is truncated for you, with a notice.
+
+✔︎ Opened a new tab and set it active: tabs[0], page → 블라인드 | 직장인 기업 연봉 & 이직 커리어 (https://www.teamblind.com/kr/)
+# note: interactive (clickable / focusable) elements only.
+- title: "블라인드 | 직장인 기업 연봉 & 이직 커리어" [url=https://www.teamblind.com/kr/]
+- main:
+  - link "블라인드 기업서비스" [ref=e1]
+  - banner:
+    - heading [level=1]:
+      - link "블라인드 - 직장인 기업 연봉, 이직 커리어 Blind LOGO Blind BI" [ref=e2]
+    - navigation:
+      - listitem "홈" [ref=e3]:
+        - link "홈" [ref=e4]
+      - listitem "채널" [ref=e5]:
+        - link "채널" [ref=e6]
+      - listitem "기업 리뷰" [ref=e7]:
+        - link "기업 리뷰" [ref=e8]
+      - listitem "금주의 특가" [ref=e9]:
+        - link "금주의 특가" [ref=e10]: "금주의 특가  AD"
+    - search "검색":
+      - textbox "관심있는 내용을 검색해보세요!" [ref=e11] [placeholder="관심있는 내용을 검색해보세요!"]
+      - button "검색" [ref=e12]
+    - button "로그인" [ref=e13]
+  - region:
+    - heading "홈" [level=1]
+    - main:
+      - search "검색":
+        - textbox "관심있는 내용을 검색해보세요!" [ref=e14] [placeholder="관심있는 내용을 검색해보세요!"]
+        - button "검색" [ref=e15]
+      - heading [level=2]: "토픽 베스트"
+      - link "블라블라의 아이콘 블라블라" [ref=e16]
+      - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e17]
+      - generic "좋아요 5" [ref=e18]
+      - link "55" [ref=e19]: "댓글 55"
+      - link "쿠팡로고 광고" [ref=e20]
+      - link "코멧 순백 3겹 라벤더 바닐라 롤화장지" [ref=e21]: "이미지 첨부글 \n      코멧 순백 3겹 라벤더 바닐라 롤화장지"
+      - link "907" [ref=e22]: "조회수 907"
+      - link "I'm솔로의 아이콘 I'm솔로" [ref=e23]
+      - link "이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가" [ref=e24]: "이미지 첨부글 \n      이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가"
+      - generic "좋아요 5" [ref=e25]
+      - link "63" [ref=e26]: "댓글 63"
+      - link "결혼생활의 아이콘 결혼생활" [ref=e27]
+      - link "가난하면 애 낳으면 안될까??" [ref=e28]
+      - generic "좋아요 14" [ref=e29]
+      - link "292" [ref=e30]: "댓글 292"
+      - link "부동산의 아이콘 부동산" [ref=e31]
+      - link "형이 8월 예금 이율 6%라했는데" [ref=e32]: "이미지 첨부글 \n      형이 8월 예금 이율 6%라했는데"
+      - generic "좋아요 9" [ref=e33]
+      - link "218" [ref=e34]: "댓글 218"
+      - link "헬스·다이어트의 아이콘 헬스·다이어트" [ref=e35]
+      - link "하체완" [ref=e36]: "이미지 첨부글 \n      하체완"
+      - generic "좋아요 13" [ref=e37]
+      - link "125" [ref=e38]: "댓글 125"
+      - link "결혼생활의 아이콘 결혼생활" [ref=e39]
+      - link "애 안 낳으면 후회할까?" [ref=e40]
+      - generic "좋아요 5" [ref=e41]
+      - link "89" [ref=e42]: "댓글 89"
+      - link "썸·연애의 아이콘 썸·연애" [ref=e43]
+      - link "매매혼 vs국내혼" [ref=e44]
+      - generic "좋아요 47" [ref=e45]
+      - link "478" [ref=e46]: "댓글 478"
+      - link "블라블라의 아이콘 블라블라" [ref=e47]
+      - link "결혼까지 생각한 여자친구가 바람을 폈습니다." [ref=e48]
+      - generic "좋아요 19" [ref=e49]
+      - link "250" [ref=e50]: "댓글 250"
+      - link "의료·시술의 아이콘 의료·시술" [ref=e51]
+      - link "본인 미용하는 의산데 궁금한거 질문받음" [ref=e52]
+      - generic "좋아요 14" [ref=e53]
+      - link "222" [ref=e54]: "댓글 222"
+      - link "토픽 베스트 더보기" [ref=e55]: "더보기"
+      - heading [level=2]: "Blind Alter 최신 글"
+      - link "암호화폐의 아이콘 암호화폐" [ref=e56]
+      - link "비트코인 개발진들중에" [ref=e57]
+      - generic "비공개" [ref=e58]
+      - text: "·"
+      - generic "blind alter" [ref=e59]
+      - generic "쏠라나" [ref=e60]
+      - link "주식·투자의 아이콘 주식·투자" [ref=e61]
+      - link "삼성전기 105만원...." [ref=e62]
+      - generic "LG전자" [ref=e63]
+      - text: "·"
+      - generic "blind alter" [ref=e64]
+      - generic "iijll|llii" [ref=e65]
+      - link "블라블라의 아이콘 블라블라" [ref=e66]
+      - link "35살 먹고 플스 사는게 철없는거임?" [ref=e67]
+      - generic "비공개" [ref=e68]
+      - text: "·"
+      - generic "blind alter" [ref=e69]
+      - generic "아세요?" [ref=e70]
+      - link "블라블라의 아이콘 블라블라" [ref=e71]
+      - link "이 꽉찬" [ref=e72]: "이미지 첨부글 \n      이 꽉찬"
+      - generic "한화엔진" [ref=e73]
+      - text: "·"
+      - generic "blind alter" [ref=e74]
+      - generic "안참는사람" [ref=e75]
+      - link "블라블라의 아이콘 블라블라" [ref=e76]
+      - link "겨울 장마인가봄" [ref=e77]: "이미지 첨부글 \n      겨울 장마인가봄"
+      - generic "비공개" [ref=e78]
+      - text: "·"
+      - generic "blind alter" [ref=e79]
+      - generic "새미녀" [ref=e80]
+      - link "Blind Alter 최신 글 더보기" [ref=e81]: "더보기"
+      - heading [level=2]: "블라블라 topic  블라블라"
+      - link "전부 다 해당 안 되는 남자 있긴할까" [ref=e82]
+      - link "6,353" [ref=e83]: "조회수 6,353"
+      - l
+Thinking: Since I'm not logged in, I'll run one search term to see how the site structures its URLs.
+
+
+
+repl(title: '검색 결과 구조 확인',
+     code: "await page.locator('e14').fill('식단가');\n" +
+       "await page.locator('e15').click();\n" +
+       'await sleep(2500);\n' +
+       'console.log(page.url());\n' +
+       'const s2 = await snapshot(page);\n' +
+       'console.log(s2.diff);') [toolu_01UGUhpdxrUVg4H5qmqb2QR9]
+
+ > [system] Skipped sleep(2500): click() already waited for the page to settle. No need to sleep after actions.
+https://www.teamblind.com/kr/search/%EC%8B%9D%EB%8B%A8%EA%B0%80
+- title: "블라인드 | 직장인 기업 연봉 & 이직 커리어" [url=https://www.teamblind.com/kr/search/%EC%8B%9D%EB%8B%A8%EA%B0%80]
+- main:
+  - link "블라인드 기업서비스" [ref=e1]
+  - banner:
+    - heading [level=1]:
+      - link "블라인드 - 직장인 기업 연봉, 이직 커리어 Blind LOGO Blind BI" [ref=e2]
+    - navigation:
+      - list:
+        - listitem "홈" [ref=e3]:
+          - link "홈" [ref=e4]
+        - listitem "채널" [ref=e5]:
+          - link "채널" [ref=e6]
+        - listitem "기업 리뷰" [ref=e7]:
+          - link "기업 리뷰" [ref=e8]
+        - listitem "금주의 특가" [ref=e9]:
+          - link "금주의 특가" [ref=e10]:
+            - image "금주의 특가"
+            - text: "AD"
+    - search "검색":
+      - textbox "관심있는 내용을 검색해보세요!" [ref=e11] [placeholder="관심있는 내용을 검색해보세요!"]: "식단가"
+      - button "검색" [ref=e12]
+    - button "로그인" [ref=e13]
+  - region:
+    - main:
+      - heading "검색결과" [level=1]: "식단가  검색결과"
+      - heading "토픽 카테고리" [level=2]
+      - link "전체 (11751)" [ref=e600]
+      - link "추천순" [ref=e601]
+      - heading "식단가 검색 리스트" [level=2]
+      - link "I'm솔로" [ref=e602]
+      - heading "채순이 친구 결혼식가서 혼자 채식식단 받은거 자랑하는데" [level=3]:
+        - link "채순이 친구 결혼식가서 혼자 채식식단 받은거 자랑하는데" [ref=e603]
+      - paragraph:
+        - link "친구입장에서 존나 짜증나고 신경쓰이는일인건 모르고 그저 또 한번 특별한대우 받았다고 신나서 자랑ㅋㅋ" [ref=e604]
+      - paragraph:
+        - link "카카오 · A*****" [ref=e605]
+      - link "1,605" [ref=e606]: "조회수 1,605"
+      - generic "좋아요 31" [ref=e607]
+      - link "12" [ref=e608]: "댓글 12"
+      - link "어제" [ref=e609]: "작성시간 어제"
+      - generic "북마크" [ref=e610]
+      - link "블라블라" [ref=e611]
+      - heading "워렌버핏을 죽음으로 몰고간 식단" [level=3]:
+        - link "워렌버핏을 죽음으로 몰고간 식단" [ref=e612]
+      - paragraph:
+        - link "인생 미련 없으니 이 식단 따라 간다 나도" [ref=e613]
+      - link "워렌버핏을 죽음으로 몰고간 식단" [ref=e614]:
+        - image "워렌버핏을 죽음으로 몰고간 식단"
+      - paragraph:
+        - link "SPC · M*****" [ref=e615]
+      - link "262" [ref=e616]: "조회수 262"
+      - generic "좋아요 1" [ref=e617]
+      - link "3" [ref=e618]: "댓글 3"
+      - link "3일" [ref=e619]: "작성시간 3일"
+      - generic "북마크" [ref=e620]
+      - link "회사생활" [ref=e621]
+      - heading "이 아줌마 겁나 유명하던데 ㅋㅋㅋ" [level=3]:
+        - link "이 아줌마 겁나 유명하던데 ㅋㅋㅋ" [ref=e622]
+      - paragraph:
+        - link "이 아줌마는 블라인드가 자기 인생의 1순위 인듯 직원들 영양 식단표나 잘 짤것이지 딴짓거리하네 ㅋㅋ 근무시간에 맨날 도배질하고 헛소리한다고 소문이 옆동네 건너까지 쫙 퍼짐 이미 ㅋ" [ref=e623]
+      - link "회사에서도 사내 왕따인지는 모르겠다." [ref=e624]:
+        - image "회사에서도 사내 왕따인지는 모르겠다."
+      - paragraph:
+        - link "쿠팡풀필먼트서비스 · 노********" [ref=e625]
+      - link "401" [ref=e626]: "조회수 401"
+      - generic "좋아요 2" [ref=e627]
+      - link "6" [ref=e628]: "댓글 6"
+      - link "어제" [ref=e629]: "작성시간 어제"
+      - generic "북마크" [ref=e630]
+      - link "블라블라" [ref=e631]
+      - heading "회사 다니면서 뱃살 관리해 본 기록 공유함ㅋㅋ" [level=3]:
+        - link "회사 다니면서 뱃살 관리해 본 기록 공유함ㅋㅋ" [ref=e632]
+      - paragraph:
+        - link "나 진짜 회사 다니고부터 아랫배가 너무 신경 쓰였거든. 운동할 시간은 부족하고 하루 종일 앉아 있으니까 바지 입을 때마다 복부가 신경 쓰이는 거야. 그래서 식단 관리랑 시술을 같이" [ref=e633]
+      - link "회사 다니면서 뱃살 관리해 본 기록 공유함ㅋㅋ" [ref=e634]:
+        - image "회사 다니면서 뱃살 관리해 본 기록 공유함ㅋㅋ"
+        - text: "+2"
+      - paragraph:
+        - link "S-OIL · i****" [ref=e635]
+      - link "188" [ref=e636]: "조회수 188"
+      - generic "좋아요 좋아요" [ref=e637]
+      - link "3" [ref=e638]: "댓글 3"
+      - link "어제" [ref=e639]: "작성시간 어제"
+      - generic "북마크" [ref=e640]
+      - link "Coupang" [ref=e641]:
+        - image "Coupang"
+        - text: "에서 더보기"
+      - link "헬스·다이어트" [ref=e642]
+      - heading "트레이너 있음? 개인 pt 문의" [level=3]:
+        - link "트레이너 있음? 개인 pt 문의" [ref=e643]
+      - paragraph:
+        - link "연년생 아이 2명 육아하고 있어 육퇴 후 딱 1시간만 운동이 가능함 운동경력은 오래되었지만, 최근 1년간 식단병행하니 근육량 5kg, 쳬중 7kg 정도 늠 그러던 중 자세가 엉성한" [ref=e644]
+      - paragraph:
+        - link "공무원 · f******" [ref=e645]
+      - link "146" [ref=e646]: "조회수 146"
+      - generic "좋아요 좋아요" [ref=e647]
+      - link "4" [ref=e648]: "댓글 4"
+      - link "5시간" [ref=e649]: "작성시간 5시간"
+      - generic "북마크" [ref=e650]
+      - link "헬스·다이어트" [ref=e651]
+      - heading "재료손질 완료" [level=3]:
+        - link "재료손질 완료" [ref=e652]
+      - paragraph:
+        - link "마녀스프 재료손질 완료 토마토가 넘쳐나서 좀 많이 넣었더니 넘치겠당 회사갔다와서 이따 저녁때 끓이기만 하게 지금 손질완료ㅋ 넘치지 않아야할텐데ㅜ #식단체크" [ref=e653]
+      - link "재료손질 완료" [ref=e654]:
+        - image "재료손질 완료"
+      - paragraph:
+        - link "새회사 · h*******" [ref=e655]
+      - link "139" [ref=e656]: "조회수 139"
+      - generic "좋아요 좋아요" [ref=e657]
+      - link "12" [ref=e658]: "댓글 12"
+      - link "어제" [ref=e659]: "작성시간 어제"
+      - generic "북마크" [ref=e660]
+      - link "썸·연애" [ref=e661]
+      - heading "얘가 궁상맞은겨 원래 식단하는애들이 이런겨" [level=3]:
+        - link "얘가 궁상맞은겨 원래 식단하는애들이 이런겨" [ref=e662]
+      - paragraph:
+        - link "헬창 남친임 우리집 놀러오기로해서 식사 뭐 할지 고민하다 내가 짬뽕먹고싶다니까 저러네" [ref=e663]
+      - link "얘가 궁상맞은겨 원래 식단하는애들이 이런겨" [ref=e664]:
+        - image "얘가 궁상맞은겨 원래 식단하는애들이 이런겨"
+      - paragraph:
+        - link "새회사 · d******" [ref=e665]
+      - link "6,885" [ref=e666]: "조회수 6,885"
+      - generic "좋아요 3" [ref=e667]
+      - link "100" [ref=e668]: "댓글 100"
+      - link "06.15" [ref=e669]: "작성시간 06.15"
+      - generic "북마크" [ref=e670]
+      - link "헬스·다이어트" [ref=e671]
+      - heading "이정도가 마운자로 한다면 걍 식단/운동하라할것같지?????" [level=3]:
+        - link "이정도가 마운자로 한다면 걍 식단/운동하라할것같지?????" [ref=e672]
+      - paragraph:
+        - link "다양한 사람들의 의견이 궁금 나는 좌우 벨런스 맞출겸 헬스 살살하고 식단하라했는데" [ref=e673]
+      - link "이정도가 마운자로 한다면 걍 식단/운동하라할것같지?????" [ref=e674]:
+        - image "이정도가 마운자로 한다면 걍 식단/운동하라할것같지?????"
+      - paragraph:
+        - link "공무원 · e*******" [ref=e675]
+      - link "285" [ref=e676]: "조회수 285"
+      - generic "좋아요 좋아요" [ref=e677]
+      - link "21" [ref=e678]: "댓글 21"
+      - link "11.20" [ref=e679]: "작성시간 11.20"
+      - generic "북마크" [ref=e680]
+      - link "주식·투자" [ref=e681]
+      - heading "버핏은 여러모로 대단" [level=3]:
+        - link "버핏은 여러모로 대단" [ref=e682]
+      - paragraph:
+        - link "이 정도 돈 많은데 1. 꺼드럭 거리지 않는다. 2. 바람도 안핀다. 3. 사치 부리지도 않는다. 4. 돈을 X같이 벌었는데 본인이 안쓰고 다 주고간다. 5. 운동, 식단관리도 안" [ref=e683]
+      - link "버핏은 여러모로 대단" [ref=e684]:
+        - image "버핏은 여러모로 대단"
+      - paragraph:
+        - link "한국중부발전 · !********" [ref=e685]
+      - link "883" [ref=e686]: "조회수 883"
+      - generic "좋아요 5" [ref=e687]
+      - link "17" [ref=e688]: "댓글 17"
+      - link "7일" [ref=e689]: "작성시간 7일"
+      - generic "북마크" [ref=e690]
+      - link "헬스·다이어트" [ref=e691]
+      - heading "서울 가기전 마지막 식단" [level=3]:
+        - link "서울 가기전 마지막 식단" [ref=e692]
+      - paragraph:
+        - link "엄마가 갑오징어 숙회를 얼마나 많이 만들어두셨는지 아직도 100g 남았는데 그건 냉동실로.. 식이섬유까지 챙겨봤어 오늘 칼로리 너무 많이 먹어서 서울가서 저녁은 삶은계란 2개만 먹" [ref=e693]
+      - link "서울 가기전 마지막 식단" [ref=e694]:
+        - image "서울 가기전 마지막 식단"
+      - paragraph:
+        - link "새회사 · h*******" [ref=e695]
+      - link "185" [ref=e696]: "조회수 185"
+      - generic "좋아요 2" [ref=e697]
+      - link "7" [ref=e698]: "댓글 7"
+      - link "10.05" [ref=e699]: "작성시간 10.05"
+      - generic "북마크" [ref=e700]
+      - link "Coupang" [ref=e701]:
+        - image "Coupang"
+        - text: "에서 더보기"
+      - link "블라블라" [ref=e702]
+      - heading "[블라인드x풀무원 디자인밀] 맞춤식단 체험 이벤트" [level=3]:
+        - link "[블라인드x풀무원 디자인밀] 맞춤식단 체험 이벤트" [ref=e703]
+      - paragraph:
+        - link "점심 시간 여유를 느끼고 싶은 당신! 외식 물가가 부담되는 당신! 식후 피곤함으로 힘들어하는 당신! 동료·지인·가족들과 함께할 건강한 한 끼를 꿈꾸는 당신! 든든하고 균형잡힌 영양" [ref=e704]
+      - link "- 당첨 혜택: 원하는 맞춤식단을 팀 구성수에 맞춰 3일치 제공! - 당첨 인원: 총 10팀 (팀당 최대 5명) ※ 자세한 안내사항은 이벤트 신청 페이지를 참고해주세요. - 응모 " [ref=e705]:
+        - image "- 당첨 혜택: 원하는 맞춤식단을 팀 구성수에 맞춰 3일치 제공! - 당첨 인원: 총 10팀 (팀당 최대 5명) ※ 자세한 안내사항은 이벤트 신청 페이지를 참고해주세요. - 응모 "
+      - paragraph:
+        - link "팀블라인드 · 풀*******" [ref=e706]
+      - link "54K" [ref=e707]: "조회수 54K"
+      - generic "좋아요 14" [ref=e708]
+      - link "73" [ref=e709]: "댓글 73"
+      - link "04.27" [ref=e710]: "작성시간 04.27"
+      - generic "북마크" [ref=e711]
+      - link "헬스·다이어트" [ref=e712]
+      - heading "설마 휴가가서도 식단해?" [level=3]:
+        - link "설마 휴가가서도 식단해?" [ref=e713]
+      - paragraph:
+        - link "난 촬영 잡는거 아닌이상 식단 따윈 없어서 이번 여름 옆구리가 엄청나게 쪄버렸단 말이지..🙄 간만에 블라인드 놀러온당~~~🙌 근황도 올려보구 근데 나 왜 또 MVP선정 되있냠 " [ref=e714]
+      - link "설마 휴가가서도 식단해?" [ref=e715]:
+        - image "설마 휴가가서도 식단해?"
+        - text: "+3"
+      - paragraph:
+        - link "포스코스틸리온 · 눈******" [ref=e716]
+      - link "382" [ref=e717]: "조회수 382"
+      - generic "좋아요 2" [ref=e718]
+      - link "44" [ref=e719]: "댓글 44"
+      - link "08.10" [ref=e720]: "작성시간 08.10"
+      - generic "북마크" [ref=e721]
+      - link "블라블라" [ref=e722]
+      - heading "뚱남뚱녀 너무싫다" [level=3]:
+        - link "뚱남뚱녀 너무싫다" [ref=e723]
+      - paragraph:
+        - link "위고비랑 마운자로같은 약도 생겼고 저칼로리 식품도 많이 생겨서 식단 관리도 예전보다 훨씬편해진거아닌가 다른 약때문에 살찐경우는 뭐 어쩔수없겠지만 솔직히 그런사람이 흔하지도 않고 운" [ref=e724]
+      - paragraph:
+        - link "LG생활건강 협력사 · 1***" [ref=e725]
+      - link "73" [ref=e726]: "조회수 73"
+      - generic "좋아요 좋아요" [ref=e727]
+      - link "2" [ref=e728]: "댓글 2"
+      - link "2일" [ref=e729]: "작성시간 2일"
+      - generic "북마크" [ref=e730]
+      - link "블라블라" [ref=e731]
+      - heading "아무도 안궁금한 위고비 후기 알려줌" [level=3]:
+        - link "아무도 안궁금한 위고비 후기 알려줌" [ref=e732]
+      - paragraph:
+        - link "183, 109kg 스타트. 체계적인 운동 및 식단 병행 증량하다가 1.0에서 계속 유지. 약 6개월차 도달했을 때의 몸무게 79kg. 위고비 단약 그러다 7개월차 생일날 입 트임" [ref=e733]
+      - paragraph:
+        - link "현대자동차 · I*********" [ref=e734]
+      - link "90" [ref=e735]: "조회수 90"
+      - generic "좋아요 1" [ref=e736]
+      - link "12" [ref=e737]: "댓글 12"
+      - link "2일" [ref=e738]: "작성시간 2일"
+      - generic "북마크" [ref=e739]
+      - link "블라블라" [ref=e740]
+      - heading "진짜 식단가 줄였나…" [level=3]:
+        - link "진짜 식단가 줄였나…" [ref=e741]
+      - paragraph:
+        - link "어제 오늘 연속으로 왜케 메뉴가 별로지 고기도 별로 없어" [ref=e742]
+      - paragraph:
+        - link "삼성카드 · l*********" [ref=e743]
+      - link "49" [ref=e744]: "조회수 49"
+      - generic "좋아요 좋아요" [ref=e745]
+      - link "0" [ref=e746]: "댓글 0"
+      - link "2023.01.03." [ref=e747]: "작성시간 2023.01.03."
+      - generic "북마크" [ref=e748]
+      - link "헬스·다이어트" [ref=e749]
+      - heading "여자는 지방 많아도 복근 보여요?" [level=3]:
+        - link "여자는 지방 많아도 복근 보여요?" [ref=e750]
+      - paragraph:
+        - link "지난주 인바디 결과 체지방 26%쯤 되고, 복부 지방 130%ㅠ 복부근육 93%인데 오늘 아침에 거울 보니까 배에 살짝 힘주면 저렇게 실루엣이 보이더라구요. 근데 여자는 11자로 " [ref=e751]
+      - link "여자는 지방 많아도 복근 보여요?" [ref=e752]:
+        - image "여자는 지방 많아도 복근 보여요?"
+      - paragraph:
+        - link "LG에너지솔루션 · i*********" [ref=e753]
+      - link "209" [ref=e754]: "조회수 209"
+      - generic "좋아요 1" [ref=e755]
+      - link "14" [ref=e756]: "댓글 14"
+      - link "2일" [ref=e757]: "작성시간 2일"
+      - generic "북마크" [ref=e758]
+      - link "블라블라" [ref=e759]
+      - heading "회사 식단가 6500원.." [level=3]:
+        - link "회사 식단가 6500원.." [ref=e760]
+      - paragraph:
+        - link "진짜 ㅠㅠ밥이 너무하게 나온다" [ref=e761]
+      - paragraph:
+        - link "엠이엠씨코리아 · b*****" [ref=e762]
+      - link "33" [ref=e763]: "조회수 33"
+      - generic "좋아요 1" [ref=e764]
+      - link "8" [ref=e765]: "댓글 8"
+      - link "07.27" [ref=e766]: "작성시간 07.27"
+      - generic "북마크" [ref=e767]
+      - link "헬스·다이어트" [ref=e768]
+      - heading "식단도 운동도 하는데 살이 안 빠져요. 뭐가 문제일까요?." [level=3]:
+        - link "식단도 운동도 하는데 살이 안 빠져요. 뭐가 문제일까요?." [ref=e769]
+      - paragraph:
+        - link "현재 키 160cm에 체중은 80kg 정도입니다. 주변 사람들은 제가 70kg대인 줄 알 정도인데, 실제로는 80kg 전후에서 계속 정체되어 있어요. 나름대로 관리하고 있다고 생각" [ref=e770]
+      - paragraph:
+        - link "새회사 · l******" [ref=e771]
+      - link "113" [ref=e772]: "조회수 113"
+      - generic "좋아요 좋아요" [ref=e773]
+      - link "11" [ref=e774]: "댓글 11"
+... [snapshot truncated at 16 KiB; narrow it with { interactive: true }, selector or ref]
+Thinking: Search already works without a login, so I'm checking whether a post can be opened that way too. Results seem to show about 20 per page, and I need 30, so I'm writing a DOM extractor for title, link, company, and date, then checking for scroll loading or pagination.
+
+
+
+repl(title: '검색 결과 추출 함수 만들기',
+     code: 'globalThis.extractRes = async () => await page.evaluate(() => {\n' +
+       "  const hs = [...document.querySelectorAll('main h3')];\n" +
+       '  return hs.map(h => {\n' +
+       "    const a = h.querySelector('a');\n" +
+       '    let box = h.parentElement;\n' +
+       `    for (let i=0;i<4 && box && !box.querySelector('[aria-label="작성시간"], a[href*="/post/"]') ;i++) box = box.parentElement;\n` +
+       "    const txt = (box?.innerText||'').replace(/\\s+/g,' ');\n" +
+       '    return {t: h.innerText.trim(), u: a?.href};\n' +
+       '  });\n' +
+       '});\n' +
+       'const r1 = await extractRes();\n' +
+       'console.log(r1.length, JSON.stringify(r1.slice(0,3)));\n' +
+       '// check pagination / more\n' +
+       'const s3 = await snapshot(page, {interactive:true});\n' +
+       `const lines = s3.tree.split('\\n').filter(l=>/다음|더보기|페이지|^\\s*- link "\\d+" \\[ref=e\\d+\\]$/.test(l));\n` +
+       "console.log(lines.slice(-15).join('\\n'));") [toolu_013BBoKBQnDHK99MqndaBaYa]
+
+ > [system][warning] DO NOT cut a snapshot with split() - you're hiding important context from it. Print it whole with console.log(s); a long snapshot is truncated for you, with a notice.
+
+56 [{"t":"채순이 친구 결혼식가서 혼자 채식식단 받은거 자랑하는데","u":"https://www.teamblind.com/kr/post/%EC%B1%84%EC%88%9C%EC%9D%B4-%EC%B9%9C%EA%B5%AC-%EA%B2%B0%ED%98%BC%EC%8B%9D%EA%B0%80%EC%84%9C-%ED%98%BC%EC%9E%90-%EC%B1%84%EC%8B%9D%EC%8B%9D%EB%8B%A8-%EB%B0%9B%EC%9D%80%EA%B1%B0-%EC%9E%90%EB%9E%91%ED%95%98%EB%8A%94%EB%8D%B0-s7jm2a2l"},{"t":"워렌버핏을 죽음으로 몰고간 식단","u":"https://www.teamblind.com/kr/post/%EC%9B%8C%EB%A0%8C%EB%B2%84%ED%95%8F%EC%9D%84-%EC%A3%BD%EC%9D%8C%EC%9C%BC%EB%A1%9C-%EB%AA%B0%EA%B3%A0%EA%B0%84-%EC%8B%9D%EB%8B%A8-tziw66f2"},{"t":"이 아줌마 겁나 유명하던데 ㅋㅋㅋ","u":"https://www.teamblind.com/kr/post/%EC%9D%B4-%EC%95%84%EC%A4%8C%EB%A7%88-%EA%B2%81%EB%82%98-%EC%9C%A0%EB%AA%85%ED%95%98%EB%8D%98%EB%8D%B0-%E3%85%8B%E3%85%8B%E3%85%8B-zoykqq0b"}]
+      - link "Coupang" [ref=e641]: "Coupang  에서 더보기"
+      - link "Coupang" [ref=e701]: "Coupang  에서 더보기"
+      - link "- 당첨 혜택: 원하는 맞춤식단을 팀 구성수에 맞춰 3일치 제공! - 당첨 인원: 총 10팀 (팀당 최대 5명) ※ 자세한 안내사항은 이벤트 신청 페이지를 참고해주세요. - 응모 " [ref=e705]
+Thinking: I've got 56 results loaded, though some of those h3s might be ads rather than real posts. Next I want structured data for each result (board, title, company, date), and the search seems sorted by relevance. I'll write a better extractor that finds each post's link and the ancestor holding its "작성시간" timestamp.
+
+
+
+repl(title: '결과 항목 상세 추출',
+     code: 'globalThis.extractRes = async () => await page.evaluate(() => {\n' +
+       `  const hs = [...document.querySelectorAll('main h3')].filter(h=>h.querySelector('a[href*="/post/"]'));\n` +
+       '  return hs.map(h => {\n' +
+       "    const a = h.querySelector('a');\n" +
+       '    let box = h.parentElement;\n' +
+       "    while (box && !box.innerText.includes('조회수')) box = box.parentElement;\n" +
+       "    const ps = box ? [...box.querySelectorAll('p')].map(p=>p.innerText.trim()) : [];\n" +
+       "    const comp = ps.find(p=>/ · /.test(p)) || '';\n" +
+       "    const dt = box ? [...box.querySelectorAll('a')].map(x=>x.innerText.trim()).filter(Boolean).pop() : '';\n" +
+       "    return {t: h.innerText.trim(), u: decodeURIComponent(a.href).slice(-60), href:a.href, c: comp.split(' · ')[0], d: dt, p: (ps[0]||'').slice(0,80)};\n" +
+       '  });\n' +
+       '});\n' +
+       'const r2 = await extractRes();\n' +
+       'console.log(r2.length);\n' +
+       "r2.forEach((x,i)=>console.log(i, x.t,'|',x.c,'|',x.d,'|',x.p));") [toolu_01LBMV35TcBr7h2ATSbkgfGU]
+
+ > 50
+0 채순이 친구 결혼식가서 혼자 채식식단 받은거 자랑하는데 | 카카오 | 작성시간
+어제 | 친구입장에서 존나 짜증나고 신경쓰이는일인건 모르고 그저 또 한번 특별한대우 받았다고 신나서 자랑ㅋㅋ
+1 워렌버핏을 죽음으로 몰고간 식단 | SPC | 작성시간
+3일 | 인생 미련 없으니 이 식단 따라 간다 나도
+2 이 아줌마 겁나 유명하던데 ㅋㅋㅋ | 쿠팡풀필먼트서비스 | 작성시간
+어제 | 이 아줌마는 블라인드가 자기 인생의 1순위 인듯 직원들 영양 식단표나 잘 짤것이지 딴짓거리하네 ㅋㅋ 근무시간에 맨날 도배질하고 헛소리한다고 소문
+3 회사 다니면서 뱃살 관리해 본 기록 공유함ㅋㅋ | S-OIL | 작성시간
+어제 | 나 진짜 회사 다니고부터 아랫배가 너무 신경 쓰였거든. 운동할 시간은 부족하고 하루 종일 앉아 있으니까 바지 입을 때마다 복부가 신경 쓰이는 거
+4 트레이너 있음? 개인 pt 문의 | 공무원 | 작성시간
+5시간 | 연년생 아이 2명 육아하고 있어 육퇴 후 딱 1시간만 운동이 가능함 운동경력은 오래되었지만, 최근 1년간 식단병행하니 근육량 5kg, 쳬중 7k
+5 재료손질 완료 | 새회사 | 작성시간
+어제 | 마녀스프 재료손질 완료 토마토가 넘쳐나서 좀 많이 넣었더니 넘치겠당 회사갔다와서 이따 저녁때 끓이기만 하게 지금 손질완료ㅋ 넘치지 않아야할텐데ㅜ
+6 얘가 궁상맞은겨 원래 식단하는애들이 이런겨 | 새회사 | 작성시간
+06.15 | 헬창 남친임 우리집 놀러오기로해서 식사 뭐 할지 고민하다 내가 짬뽕먹고싶다니까 저러네
+7 이정도가 마운자로 한다면 걍 식단/운동하라할것같지????? | 공무원 | 작성시간
+11.20 | 다양한 사람들의 의견이 궁금 나는 좌우 벨런스 맞출겸 헬스 살살하고 식단하라했는데
+8 버핏은 여러모로 대단 | 한국중부발전 | 작성시간
+7일 | 이 정도 돈 많은데 1. 꺼드럭 거리지 않는다. 2. 바람도 안핀다. 3. 사치 부리지도 않는다. 4. 돈을 X같이 벌었는데 본인이 안쓰고 다 
+9 서울 가기전 마지막 식단 | 새회사 | 작성시간
+10.05 | 엄마가 갑오징어 숙회를 얼마나 많이 만들어두셨는지 아직도 100g 남았는데 그건 냉동실로.. 식이섬유까지 챙겨봤어 오늘 칼로리 너무 많이 먹어서
+10 [블라인드x풀무원 디자인밀] 맞춤식단 체험 이벤트 | 팀블라인드 | 작성시간
+04.27 | 점심 시간 여유를 느끼고 싶은 당신! 외식 물가가 부담되는 당신! 식후 피곤함으로 힘들어하는 당신! 동료·지인·가족들과 함께할 건강한 한 끼를 
+11 설마 휴가가서도 식단해? | 포스코스틸리온 | 작성시간
+08.10 | 난 촬영 잡는거 아닌이상 식단 따윈 없어서 이번 여름 옆구리가 엄청나게 쪄버렸단 말이지..🙄 간만에 블라인드 놀러온당~~~🙌 근황도 올려보구
+12 뚱남뚱녀 너무싫다 | LG생활건강 협력사 | 작성시간
+2일 | 위고비랑 마운자로같은 약도 생겼고 저칼로리 식품도 많이 생겨서 식단 관리도 예전보다 훨씬편해진거아닌가 다른 약때문에 살찐경우는 뭐 어쩔수없겠지만
+13 아무도 안궁금한 위고비 후기 알려줌 | 현대자동차 | 작성시간
+2일 | 183, 109kg 스타트. 체계적인 운동 및 식단 병행 증량하다가 1.0에서 계속 유지. 약 6개월차 도달했을 때의 몸무게 79kg. 위고비 
+14 진짜 식단가 줄였나… | 삼성카드 | 작성시간
+2023.01.03. | 어제 오늘 연속으로 왜케 메뉴가 별로지 고기도 별로 없어
+15 여자는 지방 많아도 복근 보여요? | LG에너지솔루션 | 작성시간
+2일 | 지난주 인바디 결과 체지방 26%쯤 되고, 복부 지방 130%ㅠ 복부근육 93%인데 오늘 아침에 거울 보니까 배에 살짝 힘주면 저렇게 실루엣이 
+16 회사 식단가 6500원.. | 엠이엠씨코리아 | 작성시간
+07.27 | 진짜 ㅠㅠ밥이 너무하게 나온다
+17 식단도 운동도 하는데 살이 안 빠져요. 뭐가 문제일까요?. | 새회사 | 작성시간
+11.03 | 현재 키 160cm에 체중은 80kg 정도입니다. 주변 사람들은 제가 70kg대인 줄 알 정도인데, 실제로는 80kg 전후에서 계속 정체되어 있
+18 회사 식단가 6천원이면 | 엠이엠씨코리아 | 작성시간
+02.05 | 원래 이렇게 맛없게 나오는건가...ㅠ
+19 식단가 자랑 해주세요~~ 🍚 | 현대자동차 | 작성시간
+2023.05.22. | 우선 현대차 식단가(식재료비)는 3500원입니다. * 아침밥은 950원 저녁은 1318원 내고 먹음 기업별로 식단가 댓글로 알려주실 수 있으신가
+20 다들 회사 식단가 얼마? | 현대자동차 | 작성시간
+2023.11.03. | 우린 3700원 이것도 올해 임단협때 200원 올려준거
+21 오늘 돼갈 먹을거얏 🎂 | 새회사 | 작성시간
+3일 | 나는 소보다 돼지갈비가 그렇게 좋더라. 어릴때 생일때마다 돼갈 먹어서 그런가바 소나 다른 요리들보다 돼갈 최애! 🫠 오늘 생일이니 식단 안하고
+22 살빼기 ㅈㄴ 힘드네 | 새회사 | 작성시간
+어제 | 한 6개월 운동하면서 식단 해서 최소 8kg빼서 180 80까지 왔음 운동 하면서 해서 그런지 몸이 작아지는 느낌이 안드네 ㅅㅂ 난 초절정 귀여
+23 각 회사 식단가 비교해봅시다 | 현대자동차 | 작성시간
+2022.07.16. | 우리회사 1식 원가 3500원 군인 1식 원가 4333원 형님들의 회사는???
+24 우리 회사밥 식단가 얼마같아보여요? | 이마트 | 작성시간
+2024.06.11. | 얼마짜리 밥같아요?
+25 우리 회사밥 식단가 얼마같아보여요? | 이마트 | 작성시간
+2024.06.11. | 얼마짜리 밥같아요?
+26 크래프톤 사내식당 1인당 식단가 얼마야? | SK하이닉스 | 작성시간
+2022.08.04. | 우리 5천원에서 7천원으로 올랐는데도 밥 존나 별로라 스트레스 받는다 밥시간 엘베 ㅈㄴ 밀리는거 기다려서 올라갔는데 먹을거 없어서 간편식 받고 
+27 여러 직장인분들 본인 기업 식단가 아는분 계신가요? | 현대자동차 | 작성시간
+2021.05.28. | 본인 회사 식단가 아는 분들 공유 부탁드립니다 현대차는 3500원이에요 먹는거 중요하게 생각하는 사람이라 항상 회사에서 밥먹을때마다 스트레스받습
+28 오늘 아침식단은 괜찮지? 내가만든 신메뉴ㅋㅋ | 새회사 | 작성시간
+09.10 | 어제 자기전에 유부초밥 만들고 잤거든ㅋㅋ 얼마나 기대되던지ㅎㅎ 뭔가 국이 먹고싶어서 대기업형님 북어국도 먹음ㅋㅋ 두부 300g, 시판용 조미유부
+29 식단하다가 | 간호사 | 작성시간
+2023.04.22. | 일반식 짜게 먹었는데 너무 몸이 땡땡부어서 종아리가 부음… 그리고 피티 받으러 갔더니 얼굴 뭐 고쳤냐고 너무 많이 부었대 부모님도 너무 많이 부
+30 식단가 올라서 오늘부터 갑자기 회사밥 줠라맛있어졌는데 | SK하이닉스 | 작성시간
+2022.08.01. | 얼마나 갈지 불안해 행복해지면.. 불안해져...
+31 식단하다가 | 새회사 | 작성시간
+2021.06.29. | 폭식하면 하면 하루 기분이 좌지우지해 넘 힘들어 몸무게도 그대로고
+32 식단하다가 | 한화솔루션 | 작성시간
+2021.11.08. | 치팅하면(피자 등등) 배에가스차고 배가 아픈데 다들그러신가요ㅜㅜ
+33 어린이집 연장반에서 자꾸 과자를 줘 | 비공개 | 작성시간
+09.01 | 어린이집 공식 오후 간식 시간은 3시고 이건 식단 다 정해져서 나와 근데 그 이후 연장반 시간에 자꾸 연장반 선생님이 애들 과자를 줘 문제는 그
+34 오늘 아침식단은 많이줄었다 | 새회사 | 작성시간
+6일 | 이번주 아침에 천 칼로리씩 먹었더니 진짜 공복몸무게가 지난주 최저보다 1키로 찜ㅋㅋㅋ 지난주 최저 57.9 -> 오늘 공복 58.8 ㅋㅋㅋ 목감
+35 출산 후 살 안빠진다는 말 거짓말인 듯 | 공무원 | 작성시간
+08.27 | 임신 전에 출산 후 살 안 빠진다는 말 많이 들어서 겁먹었었고 임신 중에 20키로 쪘거든? 지금 출산 후 9개월 넘었는데 살 2키로 남기고 다뺌
+36 영양사 형들 식단가 1000원 차이는 얼마나 큰거야? | 현대자동차 | 작성시간
+2023.09.08. | 메뉴 퀄리티가 드라마틱하게 바뀔 정도임?
+37 계속 식단하다가 | 간호사 | 작성시간
+2023.04.29. | 아파서 쉬면서 배달음식 시켰는데 먹어도 맛이없네.. 아프니까 맛도 못느끼고 후각도 마비임… 근데 계속 시키고 싶어.. 먹는건 정말 심리구나… 먹
+38 매일 식단 하다가 | DL케미칼 | 작성시간
+2024.07.10. | 어제 치팅을 해버렸어... 그리고 오늘 아침에 재보니 2키로가 쪘지 뭐야.. 다시 운동하면 바로 빠지나? 2키로가 완전 살로 간건 아니지? 다이
+39 식단 가보자구~ | 간호사 | 작성시간
+2023.11.05. | 박카스는 봐줘~~ 피곤해쥬금~~
+40 식단 열심히 하다가 | 공무원 | 작성시간
+2023.08.04. | 탄수화물 더 많이 먹거나 가끔 이상한거(맛있능거) 많이 먹으면 조금 있다가 아님 그담날 바로 💩싸는데 이거 왜그러는지 이유좀... 몸에서 안받
+41 음식을 많이 나눠주셔서 식단을 할수가없다. | 새회사 | 작성시간
+10.19 | 어제는 집주인께 육전과 감자채전을 잔뜩받았고 몇달전엔 빵순이 직원한테 맘모스빵 받고 오늘은 그 빵순이 직원이 또 모 지역에서 굉장히 유명한 떡을
+42 스시자로 | 새회사 | 작성시간
+11.28 | 집사람은 마운자로로 15키로를 빼고 나는 식단과 운동으로 빼는 중인데... 이번에 출장가더니 유지용으로 스지자로 사옴 내가 궁금하다고 했더니 2
+43 속상하다.. 내 식단이 그렇게 이상한지 전문가한테 물어봤거든 | 새회사 | 작성시간
+09.13 | 블라에서도 오늘 올린 글에 달아준 조언들 감사히 봤어 그래서 sns에 나름 전문가로 보이는 다른 사람한테 물어봤는데 이런 답변을 줬네... 밖에
+44 다이어트 식단 준비하다가 | 간호사 | 작성시간
+2020.08.07. | 그냥 돼지식단되버림 🐷
+45 맨날 식단잘하다가 | 새회사 | 작성시간
+2025.09.05. | 항상 자기전에 입이터짐 또 살찌는거 폭식도아니고 고구마 한입 이런식으로 몇번을 먹음 다음날 안빠짐 이때 참을 수 있는 방법이 없나
+46 이주 동안 식단하다가 |  | 작성시간
+2025.12.13. | 오늘 공복에 웨이트 하고 방금 제육 먹었는데 너무 배부르고 너무 행복하고 배에서 통통소리나 행-벅- 저녁에 운동 또 가야지
+47 3대 460kg 치는데 체지방 27프로 돼지입니다. 크로스핏 vs 마운자로 선택좀 ㅠ | 공무원 | 작성시간
+4일 | 러닝은 도저히 오래 못하겠고 식단조절도 어렵네요 ㅠㅠ 진짜 다이어터들 존경합니다. 일본가서 마운자로 맞고 + 헬스 중량 유지하면서 하루 단백질 
+48 식단관리 앱 귀찮아서 내가 만듬ㅋㅋ | 현대건설 | 작성시간
+06.09 | 평소에 운동하면서 식단 기록하는데 매번 칼로리 검색하고 탄단지 그람 수 일일이 입력하는 거 진짜 너무 귀찮더라고. 광고 덕지덕지 붙은 기존 앱들
+49 일주일에 3-5번정도 헬스가고 식단하면 | 공무원 | 작성시간
+11.10 | 한달후면 몇키로정도 빠질라나...
+Thinking: The page loads fine with 50 results each time. Next I want to see whether a post opens and its comments show up when I'm not logged in, so I'll try a post with a Korean query about meal-cost differences.
+
+
+
+repl(title: '글 열람 가능 여부 확인',
+     code: 'await page.goto(r2[36].href); await sleep(2500);\nconst s4 = await snapshot(page);\nconsole.log(s4.diff);') [toolu_01G2tgYH8FX4xJ4S5Tu3y9Df]
+
+ > - title: "블라인드 | 블라블라: 영양사 형들 식단가 1000원 차이는 얼마나 큰거야?" [url=https://www.teamblind.com/kr/post/%EC%98%81%EC%96%91%EC%82%AC-%ED%98%95%EB%93%A4-%EC%8B%9D%EB%8B%A8%EA%B0%80-1000%EC%9B%90-%EC%B…]
+- main:
+  - link "블라인드 기업서비스" [ref=e1]
+  - banner:
+    - heading [level=1]:
+      - link "블라인드 - 직장인 기업 연봉, 이직 커리어 Blind LOGO Blind BI" [ref=e2]
+    - navigation:
+      - list:
+        - listitem "홈" [ref=e3]:
+          - link "홈" [ref=e4]
+        - listitem "채널" [ref=e5]:
+          - link "채널" [ref=e6]
+        - listitem "기업 리뷰" [ref=e7]:
+          - link "기업 리뷰" [ref=e8]
+        - listitem "금주의 특가" [ref=e9]:
+          - link "금주의 특가" [ref=e10]:
+            - image "금주의 특가"
+            - text: "AD"
+    - search "검색":
+      - textbox "관심있는 내용을 검색해보세요!" [ref=e11] [placeholder="관심있는 내용을 검색해보세요!"]
+      - button "검색" [ref=e12]
+    - button "로그인" [ref=e13]
+  - region:
+    - main:
+      - heading "채널 블라블라 팔로우" [level=2]:
+        - link "채널" [ref=e14]
+        - link "블라블라" [ref=e15]
+        - text: "·"
+        - button "팔로우" [ref=e16]
+      - heading "영양사 형들 식단가 1000원 차이는 얼마나 큰거야?" [level=1]
+      - link "현대자동차" [ref=e17]
+      - text: "· \n          l*********\n            작성일 2023.09.08. 조회수 2,153  댓글 27"
+      - generic "북마크" [ref=e18]
+      - generic "메뉴 더보기" [ref=e19]
+      - text: "메뉴 퀄리티가 드라마틱하게 바뀔 정도임?"
+      - heading "tag" [level=3]
+      - link "삼성웰스토리" [ref=e20]
+      - link "아워홈" [ref=e21]
+      - link "풀무원" [ref=e22]
+      - list:
+        - listitem:
+          - link [ref=e23]:
+            - image "와우회원은 로켓프레시 신선식품 새벽배송"
+            - text: "와우회원은 로켓프레시 신선식품 새벽배송"
+        - listitem:
+          - link [ref=e24]:
+            - image "공식 APPLE 브랜드관에서 쿠팡 특가로 지금 만나보세요"
+            - text: "공식 APPLE 브랜드관에서 쿠팡 특가로 지금 만나보세요"
+      - generic "좋아요 6" [ref=e25]
+      - generic "댓글 27" [ref=e26]
+      - text: "카카오톡"
+      - generic "페이스북" [ref=e27]
+      - generic "트위터" [ref=e28]
+      - text: "링크복사  퍼가기"
+      - heading "댓글 27" [level=3]
+      - generic "추천순" [ref=e30]
+      - button "댓글을 남겨주세요." [ref=e31]
+      - paragraph:
+        - link "삼성웰스토리" [ref=e32]
+        - text: "· \n            M*****"
+      - text: "플레인김밥 3000 튜나김밥 5000 크림치즈김밥 5500 제육김밥 5500 소불고기 김밥 6000 김밥집 김밥만 봐도 1000원으로 드라마틱한 변화없음.제발 500원 1000원올려주고 드라마틱한걸 바라지말길 재료비 인건비 오른만큼 물가 상슨한만큼 몇백원 올려진건데 드라마틱한 식단을 원…[+44 chars]"
+      - generic "좋아요수 40" [ref=e33]
+      - generic "대댓글 1" [ref=e34]
+      - generic "메뉴 더보기" [ref=e35]
+      - text: "간호사 · \n                  혈** 내공 100   작성일 2023.09.12."
+      - generic "좋아요수 1" [ref=e36]
+      - text: "영양사 · \n            !****** 네 엄청요 5000원이 6000원 된다? 그러면 진짜 엄청 달라지죠 식단의 질 자체가 높아질껄요??  작성일 2023.09.08."
+      - generic "좋아요수 1" [ref=e37]
+      - generic "대댓글 2" [ref=e38]
+      - generic "메뉴 더보기" [ref=e39]
+      - paragraph:
+        - link "아워홈" [ref=e40]
+        - text: "· \n              나*********"
+      - text: "언니 양x치 야? ㅋㅋㅋ 본인 점포 아니라고 근거 없이 냅다 지르네 ㅋㅋ 언니 그르지마 같은 영양사 끼리...  작성일 2023.09.10."
+      - generic "좋아요수 18" [ref=e41]
+      - paragraph:
+        - link "아워홈" [ref=e42]
+        - text: "· \n              h*****"
+      - text: "영양사맞으세요? 밑도끝도없는 근본없는대답은 어디서 나오는거지?ㅋㅋ   작성일 2023.09.12."
+      - generic "좋아요수 2" [ref=e43]
+      - text: "영양사 · \n            l********* 제발 우리회사 1000원 올려줬음 좋겠다 … 우리는 200원 올려줘놓고  엄청난 메뉴를 원함ㅋㅋ 200원 양심 어디로 갔나요   작성일 2023.09.08."
+      - generic "좋아요수 15" [ref=e44]
+      - generic "대댓글 대댓글" [ref=e45]
+      - generic "메뉴 더보기" [ref=e46]
+      - generic "Coupang · 광고 ★로우2시즌 1인 종일권" [ref=e47]
+      - paragraph:
+        - link "아워홈" [ref=e48]
+        - text: "· \n            d*********"
+      - text: "획일화 할수 없음 점포마다 다름   작성일 2023.09.08."
+      - generic "좋아요수 10" [ref=e49]
+      - generic "대댓글 대댓글" [ref=e50]
+      - generic "메뉴 더보기" [ref=e51]
+      - paragraph:
+        - link "아워홈" [ref=e52]
+        - text: "· \n            i*****"
+      - text: "매년 물가상승분만큼 올리다가  천원올리면변화가있지만  몇년만에 천원인상 해주고 바뀌길바란다면 도둑심보   작성일 2023.09.12."
+      - generic "좋아요수 8" [ref=e53]
+      - generic "대댓글 2" [ref=e54]
+      - generic "메뉴 더보기" [ref=e55]
+      - paragraph:
+        - link "풀무원" [ref=e56]
+        - text: "· \n              죠**"
+      - text: "지금 내 고객사가 이래 언니...ㅋㅋㅋ 미치겠어...  작성일 2023.09.20."
+      - generic "좋아요수 좋아요" [ref=e57]
+      - paragraph:
+        - link "코오롱글로텍" [ref=e58]
+        - text: "· \n              a*********"
+      - text: "여긴 그나마 낫네 갈비찜 치킨이면...곱창전골, 마라샹궈해달래   작성일 2023.10.08."
+      - generic "좋아요수 좋아요" [ref=e59]
+      - button "댓글 10개 더보기" [ref=e60]
+      - heading "블라블라 추천 글" [level=2]
+      - region:
+        - generic [ref=e61]:
+          - heading "전부 다 해당 안 되는 남자 있긴할까" [level=3]:
+            - link "전부 다 해당 안 되는 남자 있긴할까" [ref=e62]
+          - paragraph:
+            - link "24여자임" [ref=e63]
+          - paragraph:
+            - link "SK하이닉스 · k******" [ref=e64]
+          - text: "조회수 6353  좋아요 10"
+        - generic [ref=e65]:
+          - heading "어른들의 연애?" [level=3]:
+            - link "어른들의 연애?" [ref=e66]
+          - paragraph:
+            - link "나는 4중후 돌싱이고" [ref=e67]
+          - paragraph:
+            - link "NH농협 · j********" [ref=e68]
+          - text: "조회수 164  좋아요 0"
+        - generic [ref=e69]:
+          - heading "할아버지한테 이식해드리는 대신 대가 받아도 될까요" [level=3]:
+            - link "할아버지한테 이식해드리는 대신 대가 받아도 될까요" [ref=e70]
+          - paragraph:
+            - link "전 20대 초중반 입니다" [ref=e71]
+          - paragraph:
+            - link "직방 · .*******" [ref=e72]
+          - text: "조회수 3644  좋아요 0"
+        - generic [ref=e73]:
+          - heading "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [level=3]:
+            - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e74]
+          - paragraph:
+            - link "그러면 여자도 보이그룹보고 헤벌쭉하지 않냐고?" [ref=e75]
+          - paragraph:
+            - link "새회사 · o*****" [ref=e76]
+          - text: "조회수 1648  좋아요 5"
+        - generic [ref=e77]:
+          - heading "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [level=3]:
+            - link "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [ref=e78]
+          - paragraph:
+            - link "뭐하는 회사인지 업계인이나 종사자나 관련학과 아닌이상 일반인이 어케아는데 저걸;" [ref=e79]
+          - paragraph:
+            - link "스타트업 · 박******" [ref=e80]
+          - text: "조회수 367  좋아요 0"
+        - generic [ref=e81]:
+          - heading "35살 먹고 플스 사는게 철없는거임?" [level=3]:
+            - link "35살 먹고 플스 사는게 철없는거임?" [ref=e82]
+          - paragraph:
+            - link "어제 여친이랑 대화 중" [ref=e83]
+          - paragraph:
+            - link "비공개 · 아세요?" [ref=e84]:
+              - text: "비공개 ·"
+              - image "blind alter"
+              - text: "아세요?"
+          - text: "조회수 101  좋아요 0"
+        - generic [ref=e85]:
+          - heading "마운자로 2.5 2달 맞다가" [level=3]:
+            - link "마운자로 2.5 2달 맞다가" [ref=e86]
+          - paragraph:
+            - link "한 번에 끊은지 2주 됐는데 생각보다 큰 차이 없넹" [ref=e87]
+          - paragraph:
+            - link "삼성전자 · |*********" [ref=e88]
+          - text: "조회수 115  좋아요 0"
+        - generic [ref=e89]:
+          - heading "70키로여잔데" [level=3]:
+            - link "70키로여잔데" [ref=e90]
+          - paragraph:
+            - link "수영한지 거의 1년" [ref=e91]
+          - paragraph:
+            - link "새회사 · l********" [ref=e92]
+          - text: "조회수 856  좋아요 2"
+        - generic [ref=e93]:
+          - heading "남친이랑 어제부로 사귀기로 햇는데" [level=3]:
+            - link "남친이랑 어제부로 사귀기로 햇는데" [ref=e94]
+          - paragraph:
+            - link "." [ref=e95]
+          - paragraph:
+            - link "서울특별시 · m*****" [ref=e96]
+          - text: "조회수 478  좋아요 0"
+        - generic [ref=e97]:
+          - heading "안좋게 헤어진건 아닌데 카톡 차단당하는거" [level=3]:
+            - link "안좋게 헤어진건 아닌데 카톡 차단당하는거" [ref=e98]
+          - paragraph:
+            - link "원래 이런거임?" [ref=e99]
+          - paragraph:
+            - link "한국철도공사 · l*********" [ref=e100]
+          - text: "조회수 86  좋아요 0"
+      - heading "토픽 베스트" [level=2]
+      - region:
+        - generic [ref=e101]:
+          - text: "예신예랑 결혼준비"
+          - heading "“너네”라는 표현" [level=3]:
+            - link "“너네”라는 표현" [ref=e102]
+          - paragraph:
+            - link "새회사 · 늙*****" [ref=e103]
+          - link "조회수 849" [ref=e104]
+          - link "좋아요 0" [ref=e105]
+        - generic [ref=e106]:
+          - text: "블라블라"
+          - heading "못생긴 능력남 소개팅 후기" [level=3]:
+            - link "못생긴 능력남 소개팅 후기" [ref=e107]
+          - paragraph:
+            - link "간호사 · l*********" [ref=e108]
+          - link "조회수 24304" [ref=e109]
+          - link "좋아요 55" [ref=e110]
+        - generic [ref=e111]:
+          - text: "블라블라"
+          - heading "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [level=3]:
+            - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e112]
+          - paragraph:
+            - link "새회사 · o*****" [ref=e113]
+          - link "조회수 1622" [ref=e114]
+          - link "좋아요 5" [ref=e115]
+        - generic [ref=e116]:
+          - text: "결혼생활"
+          - heading "실수령 월 700인데" [level=3]:
+            - link "실수령 월 700인데" [ref=e117]
+          - paragraph:
+            - link "의사 · 잽**" [ref=e118]
+          - link "조회수 4469" [ref=e119]
+          - link "좋아요 16" [ref=e120]
+        - generic [ref=e121]:
+          - text: "블라블라"
+          - heading "70키로여잔데" [level=3]:
+            - link "70키로여잔데" [ref=e122]
+          - paragraph:
+            - link "새회사 · l********" [ref=e123]
+          - link "조회수 844" [ref=e124]
+          - link "좋아요 2" [ref=e125]
+        - generic [ref=e126]:
+          - text: "부동산"
+          - heading "형이 8월 예금 이율 6%라했는데" [level=3]:
+            - link "형이 8월 예금 이율 6%라했는데" [ref=e127]
+          - paragraph:
+            - link "삼성전자 · t*********" [ref=e128]
+          - link "조회수 9343" [ref=e129]
+          - link "좋아요 9" [ref=e130]
+        - generic [ref=e131]:
+          - text: "블라블라"
+          - heading "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [level=3]:
+            - link "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [ref=e132]
+          - paragraph:
+            - link "스타트업 · 박******" [ref=e133]
+          - link "조회수 328" [ref=e134]
+          - link "좋아요 0" [ref=e135]
+        - generic [ref=e136]:
+          - text: "I'm솔로"
+          - heading "이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가" [level=3]:
+            - link "이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가" [ref=e137]
+          - paragraph:
+            - link "NH농협은행 · f********" [ref=e138]
+          - link "조회수 3374" [ref=e139]
+          - link "좋아요 5" [ref=e140]
+        - generic [ref=e141]:
+          - text: "주식·투자"
+          - heading "재산 인증 재산 자랑" [level=3]:
+            - link "재산 인증 재산 자랑" [ref=e142]
+          - paragraph:
+            - link "대한항공 · y******" [ref=e143]
+          - link "조회수 15586" [ref=e144]
+          - link "좋아요 31" [ref=e145]
+        - generic [ref=e146]:
+          - text: "결혼생활"
+          - heading "여자친구가 너무예쁘고 속궁합고 좋고 요리도 잘하고 그런데 성격이 너무 애기같음" [level=3]:
+            - link "여자친구가 너무예쁘고 속궁합고 좋고 요리도 잘하고 그런데 성격이 너무 애기같음" [ref=e147]
+          - paragraph:
+            - link "NH농협 · |********" [ref=e148]
+          - link "조회수 915" [ref=e149]
+          - link "좋아요 1" [ref=e150]
+    - complementary:
+      - heading "블라블라 추천 글" [level=1]
+      - link "전부 다 해당 안 되는 남자 있긴할까" [ref=e151]
+      - link "어른들의 연애?" [ref=e152]
+      - link "할아버지한테 이식해드리는 대신 대가 받아도 될까요" [ref=e153]
+      - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e154]
+      - link "(광고) LG생활건강 수려한 본 탄력 크림" [ref=e155]
+      - link "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [ref=e156]
+      - link "35살 먹고 플스 사는게 철없는거임?" [ref=e157]
+      - link "마운자로 2.5 2달 맞다가" [ref=e158]
+      - link "70키로여잔데" [ref=e159]
+      - link "남친이랑 어제부로 사귀기로 햇는데" [ref=e160]
+      - heading "연관 회사" [level=2]
+      - list:
+        - listitem:
+          - link [ref=e161]:
+            - image "풀무원"
+            - text: "풀무원  Rating Score 3.0"
+        - listitem:
+          - link [ref=e162]:
+            - image "아워홈"
+            - text: "아워홈  Rating Score 2.4"
+        - listitem:
+          - link [ref=e163]:
+            - image "삼성웰스토리"
+            - text: "삼성웰스토리  Rating Score 2.9"
+- contentinfo:
+  - link "blind" [ref=e164]
+  - button "appStore download" [ref=e165]
+  - button "googlePlay download" [ref=e166]
+  - list:
+    - listitem "서비스 소개" [ref=e167]:
+      - link "서비스 소개" [ref=e168]
+    - listitem "이용약관" [ref=e169]:
+      - link "이용약관" [ref=e170]
+    - listitem "디렉토리" [ref=e171]:
+      - link "디렉토리" [ref=e172]
+    - listitem "개인정보 처리방침" [ref=e173]:
+      - link "개인정보 처리방침" [ref=e174]
+    - listitem:
+      - link "인재채용" [ref=e175]
+    - listitem "신고가이드" [ref=e176]:
+... [snapshot truncated at 16 KiB; narrow it with { interactive: true }, selector or ref]
+Thinking: I'm checking which posts can be read without logging in, including their first ten comments. The "load more comments" button might ask for a login, so I may skip it.
+
+The user wants four subagents, and they won't share my tabs, so each would open its own. I also need to keep the rate limit in mind and not open too many tabs at once.
+
+I'm splitting the work across four subagents: one for meal pricing, nutrition calculation, and the meal planning program; one for customer complaints and the diet types (healthy, low-salt, diabetic); one for menu duplicates, meal forecasting, the nutritionist ordering, and the nutritionist spreadsheet; and one for the company pages. Since they each open their own tabs, that means four tabs at once, which is a bit at odds with the rate limit, but each will go one tab at a time with a 2-second wait, so I think it's acceptable. I still need to check the key quotes myself, because subagent output can be sloppy.
+
+I'm going to set up a small extractor for the post details, keeping the shown job labels like "영양사" next to the comment authors as evidence. I'll test it before handing it to the subagents.
+
+
+
+repl(title: '글 본문·댓글 추출 함수 테스트',
+     code: 'const postInfo = await page.evaluate(() => {\n' +
+       "  const main = document.querySelector('main main') || document.querySelector('main');\n" +
+       "  const h1 = main.querySelector('h1');\n" +
+       "  // container of the article: walk up from h1 until it includes '댓글' heading\n" +
+       "  let art = h1.parentElement; while (art && !art.querySelector('h3')) art = art.parentElement;\n" +
+       '  const txt = art.innerText;\n' +
+       '  return txt.slice(0, 3000);\n' +
+       '});\n' +
+       'console.log(postInfo);') [toolu_01LFkHwpxzMbbhdBKfSjbcwC]
+
+ > 블라인드 기업서비스
+블라인드 - 직장인 기업 연봉, 이직 커리어
+Blind LOGO
+Blind BI
+홈
+채널
+기업 리뷰
+AD
+검색
+로그인
+채널 블라블라 · 팔로우
+영양사 형들 식단가 1000원 차이는 얼마나 큰거야?
+현대자동차
+·
+l*********
+작성일
+2023.09.08. 
+조회수
+2,153 
+댓글
+27
+북마크
+ 
+메뉴 더보기
+
+메뉴 퀄리티가 드라마틱하게 바뀔 정도임?
+
+tag 삼성웰스토리아워홈풀무원
+와우회원은 로켓프레시 신선식품 새벽배송
+공식 APPLE 브랜드관에서 쿠팡 특가로 지금 만나보세요
+좋아요
+6 
+댓글
+27
+카카오톡
+ 
+페이스북
+ 
+트위터
+ 
+링크복사
+ 
+퍼가기
+댓글 27
+추천순
+댓글을 남겨주세요.
+
+삼성웰스토리
+·
+M*****
+
+플레인김밥 3000
+튜나김밥 5000
+크림치즈김밥 5500
+제육김밥 5500
+소불고기 김밥 6000
+
+김밥집 김밥만 봐도 1000원으로 드라마틱한 변화없음.
+제발 500원 1000원올려주고 드라마틱한걸 바라지말길
+
+재료비 인건비 오른만큼
+물가 상슨한만큼 몇백원 올려진건데
+
+드라마틱한 식단을 원하는건 ….
+
+도움이 되셨다면 답변으로 채택해주세요.
+
+작성일
+2023.09.08. 
+좋아요수
+40 
+대댓글
+1
+메뉴 더보기
+
+간호사
+·
+혈**
+
+내공 100
+
+작성일
+2023.09.12. 
+좋아요수
+1
+
+영양사
+·
+!******
+
+네 엄청요 5000원이 6000원 된다? 그러면 진짜 엄청 달라지죠 식단의 질 자체가 높아질껄요??
+
+작성일
+2023.09.08. 
+좋아요수
+1 
+대댓글
+2
+메뉴 더보기
+
+아워홈
+·
+나*********
+
+언니 양x치 야? ㅋㅋㅋ 본인 점포 아니라고 근거 없이 냅다 지르네 ㅋㅋ 언니 그르지마 같은 영양사 끼리...
+
+작성일
+2023.09.10. 
+좋아요수
+18
+
+아워홈
+·
+h*****
+
+영양사맞으세요? 밑도끝도없는 근본없는대답은 어디서 나오는거지?ㅋㅋ
+
+작성일
+2023.09.12. 
+좋아요수
+2
+
+영양사
+·
+l*********
+
+제발 우리회사 1000원 올려줬음 좋겠다 … 우리는 200원 올려줘놓고
+엄청난 메뉴를 원함ㅋㅋ 200원 양심 어디로 갔나요
+
+작성일
+2023.09.08. 
+좋아요수
+15 
+대댓글
+대댓글
+메뉴 더보기
+
+Coupang
+·
+광고
+
+★로우2시즌 1인 종일권
+
+아워홈
+·
+d*********
+
+획일화 할수 없음
+점포마다 다름
+
+작성일
+2023.09.08. 
+좋아요수
+10 
+대댓글
+대댓글
+메뉴 더보기
+
+아워홈
+·
+i*****
+
+매년 물가상승분만큼 올리다가 천원올리면변화가있지만 몇년만에 천원인상 해주고 바뀌길바란다면 도둑심보
+
+작성일
+2023.09.12. 
+좋아요수
+8 
+대댓글
+2
+메뉴 더보기
+
+풀무원
+·
+죠**
+
+지금 내 고객사가 이래 언니...ㅋㅋㅋ 미치겠어...
+
+작성일
+2023.09.20. 
+좋아요수
+좋아요
+
+코오롱글로텍
+·
+a*********
+
+여긴 그나마 낫네 갈비찜 치킨이면...곱창전골, 마라샹궈해달래
+
+작성일
+2023.10.08. 
+좋아요수
+좋아요
+댓글 10개 더보기
+블라블라 추천 글
+전부 다 해당 안 되는 남자 있긴할까
+
+24여자임
+
+SK하이닉스 · k****** 
+
+ 조회수 6353 좋아요 10
+어른들의 연애?
+
+나는 4중후 돌싱이고
+
+NH농협 · j******** 
+
+ 조회수 164 좋아요 0
+할아버지한테 이식해드리는 대신 대가 받아도 될까요
+
+전 20대 초중반 입니다
+
+직방 · .******* 
+
+ 조회수 3644 좋아요 0
+남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ
+
+그러면 여자도 보이그룹보고 헤벌쭉하지 않냐고?
+
+새회사 · o***** 
+
+ 조회수 1648 좋아요 5
+딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?
+
+뭐하는 회사인지 업계인이나 종사자나 관련학과 아닌이상 일반인이 어케아는데 저걸;
+
+스타트업 · 박****** 
+
+ 조회수 367 좋아요 0
+35살 먹고 플스 사는게 철없는거임?
+
+어제 여친이랑 대화 중
+
+비공개 ·  아세요? 
+
+ 조회수 101 좋아요 0
+마운자로 2.5 2달 맞다가
+
+한 번에 끊은지 2주 됐는데 생각보다 큰 차이 없넹
+
+삼성전자 · |********* 
+
+ 조회수 115 좋아요 0
+70키로여잔데
+
+수영한지 거의 1년
+
+새회사 · l******** 
+
+ 조회수 856 좋아요 2
+남친이랑 어제부로 사귀기로 햇는데
+
+.
+
+서울특별시 · m***** 
+
+ 조회수 478 좋아요 0
+안좋게 헤어진건 아닌데 카톡 차단당하는거
+
+원래 이런거임?
+
+한국철도공사 · l********* 
+
+ 조회수 86 좋아요 0
+토픽 베스트
+예신예랑 결혼준비
+“너네”라는 표현
+
+새회사 · 늙***** 
+
+ 조회수 849 좋아요 0
+블라블라
+못생긴 능력남 소개팅 후기
+
+간호사 · l********* 
+
+ 조회수 24304 좋아요 55
+블라블라
+남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ
+
+새회사 · o***** 
+
+ 조회수 1622 좋아요 5
+결혼생활
+실수령 월 700인데
+
+의사 · 잽** 
+
+ 조회수 4469 좋아요 16
+블라블라
+70키로여잔데
+
+새회사 · l******** 
+
+ 조회수 844 좋아요 2
+부동산
+형이 8월 예금 이율 6%라했는데
+
+삼성전자 · t********* 
+
+ 조회수 9343 좋아요 9
+블라블라
+딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?
+
+스타트업 · 박****** 
+
+ 조회수 328 좋아요 0
+I'm솔로
+이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가
+
+NH농협은행 · f******** 
+
+ 조회수 3374 좋아요 5
+주식·투자
+재산 인증 재산 자랑
+
+대한항공 · y****** 
+
+ 조회수 15586 좋아요 31
+결혼생활
+여자친구가 너무예쁘고 속궁합고 좋고 요리도 잘하고 그런데 성격이 너무 애기같음
+
+NH농협 · |******** 
+
+ 조회수 915 좋아요 1
+블라블라 추천 글
+전부 다 해당 안 되는 남자 있긴할까
+어른들의 연애?
+할아버지한테 이식해드리는 대신 대가 받아도 될까요
+남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ
+(광고) LG생활건강 수려한 본 탄력 크림
+딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?
+35살 먹고 플스 사는게 철없는거임?
+마운자로 2.5 2달 맞다가
+70키로여잔데
+남친
+Thinking: Pulling the page text directly, starting from the title and stopping at "추천 글," since the masked nicknames are fine to skip. I'm going to sketch a small evaluate helper for that.
+
+Next I'll confirm the cut point at "추천 글" so the text stops cleanly there. Then I want to check the 아워홈 company link on this page, element e162.
+
+
+
+repl(title: '회사 페이지 구조 확인',
+     code: "await page.locator('e162').click();\n" +
+       'await sleep(2000);\n' +
+       'console.log(page.url());\n' +
+       'const s5 = await snapshot(page, {interactive:true});\n' +
+       'console.log(s5.diff);') [toolu_01JqPD6FiZ6KLgD2gTpnwK6B]
+
+ > [system] Skipped sleep(2000): click() already waited for the page to settle. No need to sleep after actions.
+https://www.teamblind.com/kr/post/%EC%98%81%EC%96%91%EC%82%AC-%ED%98%95%EB%93%A4-%EC%8B%9D%EB%8B%A8%EA%B0%80-1000%EC%9B%90-%EC%B0%A8%EC%9D%B4%EB%8A%94-%EC%96%BC%EB%A7%88%EB%82%98-%ED%81%B0%EA%B1%B0%EC%95%BC-nvZtQjcQ
+# note: interactive (clickable / focusable) elements only.
+- title: "블라인드 | 블라블라: 영양사 형들 식단가 1000원 차이는 얼마나 큰거야?" [url=https://www.teamblind.com/kr/post/%EC%98%81%EC%96%91%EC%82%AC-%ED%98%95%EB%93%A4-%EC%8B%9D%EB%8B%A8%EA%B0%80-1000%EC%9B%90-%EC%B…]
+- main:
+  - link "블라인드 기업서비스" [ref=e1]
+  - banner:
+    - heading [level=1]:
+      - link "블라인드 - 직장인 기업 연봉, 이직 커리어 Blind LOGO Blind BI" [ref=e2]
+    - navigation:
+      - listitem "홈" [ref=e3]:
+        - link "홈" [ref=e4]
+      - listitem "채널" [ref=e5]:
+        - link "채널" [ref=e6]
+      - listitem "기업 리뷰" [ref=e7]:
+        - link "기업 리뷰" [ref=e8]
+      - listitem "금주의 특가" [ref=e9]:
+        - link "금주의 특가" [ref=e10]: "금주의 특가  AD"
+    - search "검색":
+      - textbox "관심있는 내용을 검색해보세요!" [ref=e11] [placeholder="관심있는 내용을 검색해보세요!"]
+      - button "검색" [ref=e12]
+    - button "로그인" [ref=e13]
+  - region:
+    - main:
+      - heading "채널 블라블라 팔로우" [level=2]:
+        - link "채널" [ref=e14]
+        - link "블라블라" [ref=e15]
+        - text: "·"
+        - button "팔로우" [ref=e16]
+      - heading "영양사 형들 식단가 1000원 차이는 얼마나 큰거야?" [level=1]
+      - link "현대자동차" [ref=e17]
+      - text: "· \n          l*********\n            작성일 2023.09.08. 조회수 2,153  댓글 27"
+      - generic "북마크" [ref=e18]
+      - generic "메뉴 더보기" [ref=e19]
+      - text: "메뉴 퀄리티가 드라마틱하게 바뀔 정도임?"
+      - heading "tag" [level=3]
+      - link "삼성웰스토리" [ref=e20]
+      - link "아워홈" [ref=e21]
+      - link "풀무원" [ref=e22]
+      - link "와우회원은 로켓프레시 신선식품 새벽배송 와우회원은 로켓프레시 신선식품 새벽배송" [ref=e23]
+      - link "공식 APPLE 브랜드관에서 쿠팡 특가로 지금 만나보세요 공식 APPLE 브랜드관에서 쿠팡 특가로 지금 만나보세요" [ref=e24]
+      - generic "좋아요 6" [ref=e25]
+      - generic "댓글 27" [ref=e26]
+      - text: "카카오톡"
+      - generic "페이스북" [ref=e27]
+      - generic "트위터" [ref=e28]
+      - text: "링크복사  퍼가기"
+      - heading "댓글 27" [level=3]
+      - generic "추천순" [ref=e30]
+      - button "댓글을 남겨주세요." [ref=e31]
+      - link "삼성웰스토리" [ref=e32]
+      - text: "· \n            M*****\n            플레인김밥 3000 튜나김밥 5000 크림치즈김밥 5500 제육김밥 5500 소불고기 김밥 6000 김밥집 김밥만 봐도 1000원으로 드라마틱한 변화없음.제발 500원 1000원올려주고 드라마틱한걸 바라지말길 재료비 인건비 오…[+78 chars]"
+      - generic "좋아요수 40" [ref=e33]
+      - generic "대댓글 1" [ref=e34]
+      - generic "메뉴 더보기" [ref=e35]
+      - text: "간호사 · \n                  혈**\n                  내공 100   작성일 2023.09.12."
+      - generic "좋아요수 1" [ref=e36]
+      - text: "영양사 · \n            !******\n            네 엄청요 5000원이 6000원 된다? 그러면 진짜 엄청 달라지죠 식단의 질 자체가 높아질껄요??  작성일 2023.09.08."
+      - generic "좋아요수 1" [ref=e37]
+      - generic "대댓글 2" [ref=e38]
+      - generic "메뉴 더보기" [ref=e39]
+      - link "아워홈" [ref=e40]
+      - text: "· \n              나*********\n              언니 양x치 야? ㅋㅋㅋ 본인 점포 아니라고 근거 없이 냅다 지르네 ㅋㅋ 언니 그르지마 같은 영양사 끼리...  작성일 2023.09.10."
+      - generic "좋아요수 18" [ref=e41]
+      - link "아워홈" [ref=e42]
+      - text: "· \n              h*****\n              영양사맞으세요? 밑도끝도없는 근본없는대답은 어디서 나오는거지?ㅋㅋ   작성일 2023.09.12."
+      - generic "좋아요수 2" [ref=e43]
+      - text: "영양사 · \n            l*********\n            제발 우리회사 1000원 올려줬음 좋겠다 … 우리는 200원 올려줘놓고  엄청난 메뉴를 원함ㅋㅋ 200원 양심 어디로 갔나요   작성일 2023.09.08."
+      - generic "좋아요수 15" [ref=e44]
+      - generic "대댓글 대댓글" [ref=e45]
+      - generic "메뉴 더보기" [ref=e46]
+      - generic "Coupang · 광고 ★로우2시즌 1인 종일권" [ref=e47]
+      - link "아워홈" [ref=e48]
+      - text: "· \n            d*********\n            획일화 할수 없음 점포마다 다름   작성일 2023.09.08."
+      - generic "좋아요수 10" [ref=e49]
+      - generic "대댓글 대댓글" [ref=e50]
+      - generic "메뉴 더보기" [ref=e51]
+      - link "아워홈" [ref=e52]
+      - text: "· \n            i*****\n            매년 물가상승분만큼 올리다가  천원올리면변화가있지만  몇년만에 천원인상 해주고 바뀌길바란다면 도둑심보   작성일 2023.09.12."
+      - generic "좋아요수 8" [ref=e53]
+      - generic "대댓글 2" [ref=e54]
+      - generic "메뉴 더보기" [ref=e55]
+      - link "풀무원" [ref=e56]
+      - text: "· \n              죠**\n              지금 내 고객사가 이래 언니...ㅋㅋㅋ 미치겠어...  작성일 2023.09.20."
+      - generic "좋아요수 좋아요" [ref=e57]
+      - link "코오롱글로텍" [ref=e58]
+      - text: "· \n              a*********\n              여긴 그나마 낫네 갈비찜 치킨이면...곱창전골, 마라샹궈해달래   작성일 2023.10.08."
+      - generic "좋아요수 좋아요" [ref=e59]
+      - button "댓글 10개 더보기" [ref=e60]
+      - heading "블라블라 추천 글" [level=2]
+      - region:
+        - generic [ref=e61]:
+          - heading "전부 다 해당 안 되는 남자 있긴할까" [level=3]:
+            - link "전부 다 해당 안 되는 남자 있긴할까" [ref=e62]
+          - link "24여자임" [ref=e63]
+          - link "SK하이닉스 · k******" [ref=e64]
+          - text: "조회수 6353  좋아요 10"
+        - generic [ref=e65]:
+          - heading "어른들의 연애?" [level=3]:
+            - link "어른들의 연애?" [ref=e66]
+          - link "나는 4중후 돌싱이고" [ref=e67]
+          - link "NH농협 · j********" [ref=e68]
+          - text: "조회수 164  좋아요 0"
+        - generic [ref=e69]:
+          - heading "할아버지한테 이식해드리는 대신 대가 받아도 될까요" [level=3]:
+            - link "할아버지한테 이식해드리는 대신 대가 받아도 될까요" [ref=e70]
+          - link "전 20대 초중반 입니다" [ref=e71]
+          - link "직방 · .*******" [ref=e72]
+          - text: "조회수 3644  좋아요 0"
+        - generic [ref=e73]:
+          - heading "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [level=3]:
+            - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e74]
+          - link "그러면 여자도 보이그룹보고 헤벌쭉하지 않냐고?" [ref=e75]
+          - link "새회사 · o*****" [ref=e76]
+          - text: "조회수 1648  좋아요 5"
+        - generic [ref=e77]:
+          - heading "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [level=3]:
+            - link "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [ref=e78]
+          - link "뭐하는 회사인지 업계인이나 종사자나 관련학과 아닌이상 일반인이 어케아는데 저걸;" [ref=e79]
+          - link "스타트업 · 박******" [ref=e80]
+          - text: "조회수 367  좋아요 0"
+        - generic [ref=e81]:
+          - heading "35살 먹고 플스 사는게 철없는거임?" [level=3]:
+            - link "35살 먹고 플스 사는게 철없는거임?" [ref=e82]
+          - link "어제 여친이랑 대화 중" [ref=e83]
+          - link "비공개 · 아세요?" [ref=e84]: "비공개 ·\n               blind alter \n                  아세요?"
+          - text: "조회수 101  좋아요 0"
+        - generic [ref=e85]:
+          - heading "마운자로 2.5 2달 맞다가" [level=3]:
+            - link "마운자로 2.5 2달 맞다가" [ref=e86]
+          - link "한 번에 끊은지 2주 됐는데 생각보다 큰 차이 없넹" [ref=e87]
+          - link "삼성전자 · |*********" [ref=e88]
+          - text: "조회수 115  좋아요 0"
+        - generic [ref=e89]:
+          - heading "70키로여잔데" [level=3]:
+            - link "70키로여잔데" [ref=e90]
+          - link "수영한지 거의 1년" [ref=e91]
+          - link "새회사 · l********" [ref=e92]
+          - text: "조회수 856  좋아요 2"
+        - generic [ref=e93]:
+          - heading "남친이랑 어제부로 사귀기로 햇는데" [level=3]:
+            - link "남친이랑 어제부로 사귀기로 햇는데" [ref=e94]
+          - link "." [ref=e95]
+          - link "서울특별시 · m*****" [ref=e96]
+          - text: "조회수 478  좋아요 0"
+        - generic [ref=e97]:
+          - heading "안좋게 헤어진건 아닌데 카톡 차단당하는거" [level=3]:
+            - link "안좋게 헤어진건 아닌데 카톡 차단당하는거" [ref=e98]
+          - link "원래 이런거임?" [ref=e99]
+          - link "한국철도공사 · l*********" [ref=e100]
+          - text: "조회수 86  좋아요 0"
+      - heading "토픽 베스트" [level=2]
+      - region:
+        - generic [ref=e101]:
+          - text: "예신예랑 결혼준비"
+          - heading "“너네”라는 표현" [level=3]:
+            - link "“너네”라는 표현" [ref=e102]
+          - link "새회사 · 늙*****" [ref=e103]
+          - link "조회수 849" [ref=e104]
+          - link "좋아요 0" [ref=e105]
+        - generic [ref=e106]:
+          - text: "블라블라"
+          - heading "못생긴 능력남 소개팅 후기" [level=3]:
+            - link "못생긴 능력남 소개팅 후기" [ref=e107]
+          - link "간호사 · l*********" [ref=e108]
+          - link "조회수 24304" [ref=e109]
+          - link "좋아요 55" [ref=e110]
+        - generic [ref=e111]:
+          - text: "블라블라"
+          - heading "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [level=3]:
+            - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e112]
+          - link "새회사 · o*****" [ref=e113]
+          - link "조회수 1622" [ref=e114]
+          - link "좋아요 5" [ref=e115]
+        - generic [ref=e116]:
+          - text: "결혼생활"
+          - heading "실수령 월 700인데" [level=3]:
+            - link "실수령 월 700인데" [ref=e117]
+          - link "의사 · 잽**" [ref=e118]
+          - link "조회수 4469" [ref=e119]
+          - link "좋아요 16" [ref=e120]
+        - generic [ref=e121]:
+          - text: "블라블라"
+          - heading "70키로여잔데" [level=3]:
+            - link "70키로여잔데" [ref=e122]
+          - link "새회사 · l********" [ref=e123]
+          - link "조회수 844" [ref=e124]
+          - link "좋아요 2" [ref=e125]
+        - generic [ref=e126]:
+          - text: "부동산"
+          - heading "형이 8월 예금 이율 6%라했는데" [level=3]:
+            - link "형이 8월 예금 이율 6%라했는데" [ref=e127]
+          - link "삼성전자 · t*********" [ref=e128]
+          - link "조회수 9343" [ref=e129]
+          - link "좋아요 9" [ref=e130]
+        - generic [ref=e131]:
+          - text: "블라블라"
+          - heading "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [level=3]:
+            - link "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [ref=e132]
+          - link "스타트업 · 박******" [ref=e133]
+          - link "조회수 328" [ref=e134]
+          - link "좋아요 0" [ref=e135]
+        - generic [ref=e136]:
+          - text: "I'm솔로"
+          - heading "이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가" [level=3]:
+            - link "이번기수 옥순 영숙은 진짜 모으는 돈 없이 다 명품 소비만 하는 건가" [ref=e137]
+          - link "NH농협은행 · f********" [ref=e138]
+          - link "조회수 3374" [ref=e139]
+          - link "좋아요 5" [ref=e140]
+        - generic [ref=e141]:
+          - text: "주식·투자"
+          - heading "재산 인증 재산 자랑" [level=3]:
+            - link "재산 인증 재산 자랑" [ref=e142]
+          - link "대한항공 · y******" [ref=e143]
+          - link "조회수 15586" [ref=e144]
+          - link "좋아요 31" [ref=e145]
+        - generic [ref=e146]:
+          - text: "결혼생활"
+          - heading "여자친구가 너무예쁘고 속궁합고 좋고 요리도 잘하고 그런데 성격이 너무 애기같음" [level=3]:
+            - link "여자친구가 너무예쁘고 속궁합고 좋고 요리도 잘하고 그런데 성격이 너무 애기같음" [ref=e147]
+          - link "NH농협 · |********" [ref=e148]
+          - link "조회수 915" [ref=e149]
+          - link "좋아요 1" [ref=e150]
+    - complementary:
+      - heading "블라블라 추천 글" [level=1]
+      - link "전부 다 해당 안 되는 남자 있긴할까" [ref=e151]
+      - link "어른들의 연애?" [ref=e152]
+      - link "할아버지한테 이식해드리는 대신 대가 받아도 될까요" [ref=e153]
+      - link "남자들 걸그룹보고 헤벌쭉 하는거 진짜 역겨워 ㅋㅋ" [ref=e154]
+      - link "(광고) LG생활건강 수려한 본 탄력 크림" [ref=e155]
+      - link "딜로이트 안진을 안다 모른다가 상식논쟁에 들어갈일임?" [ref=e156]
+      - link "35살 먹고 플스 사는게 철없는거임?" [ref=e157]
+      - link "마운자로 2.5 2달 맞다가" [ref=e158]
+      - link "70키로여잔데" [ref=e159]
+      - link "남친이랑 어제부로 사귀기로 햇는데" [ref=e160]
+      - heading "연관 회사" [level=2]
+      - link "풀무원 풀무원 Rating Score 3.0" [ref=e161]
+      - link "아워홈 아워홈 Rating Score 2.4" [ref=e162] [focused]
+      - link "삼성웰스토리 삼성웰스토리 Rating Score 2.9" [ref=e163]
+- contentinfo:
+  - link "blind" [ref=e164]
+  - button "appStore download" [ref=e165]
+  - button "googlePlay download" [ref=e166]
+  - link "서비스 소개" [ref=e168]
+  - link "이용약관" [ref=e170]
+  - link "디렉토리" [ref=e172]
+  - link "개인정보 처리방침" [ref=e174]
+  - link "인재채용" [ref=e175]
+  - link "신고가이드" [ref=e177]
+  - text: "직업정보제공사업 신고번호 : J1200020230022 © 2026 Teamblind Inc."
+Thinking: The click didn't take me anywhere, so I'll grab the link's href to see where it points.
+
+
+
+repl(title: '회사 페이지 열기',
+     code: "const hrefs = await page.evaluate(()=>[...document.querySelectorAll('aside a, complementary a')].map(a=>a.href).filter(h=>/company/.test(h)));\n" +
+       'console.log(hrefs);\n' +
+       "const ch = await page.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>/아워홈/.test(a.innerText)).map(a=>a.href));\n" +
+       'console.log(ch);') [toolu_01KJELiwDdzwhptYunEYzFVN]
+
+ > [
+  'https://www.teamblind.com/kr/company/%ED%92%80%EB%AC%B4%EC%9B%90/',
+  'https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/',
+  'https://www.teamblind.com/kr/company/%EC%82%BC%EC%84%B1%EC%9B%B0%EC%8A%A4%ED%86%A0%EB%A6%AC/'
+]
+[
+  'https://www.teamblind.com/kr/mention/%EC%95%84%EC%9B%8C%ED%99%88?mention=108&context',
+  'https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/',
+  'https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/',
+  'https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/',
+  'https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/',
+  'https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/'
+]
+
+repl(title: '아워홈 회사 페이지 확인',
+     code: "await page.goto('https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/'); await sleep(2500);\n" +
+       'const s6 = await snapshot(page, {interactive:true});\n' +
+       'console.log(s6.diff);') [toolu_01HWk35QhUoYcmPsLtkyXexk]
+
+ > # note: interactive (clickable / focusable) elements only.
+- title: "블라인드 | 아워홈 기업정보" [url=https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/]
+- main:
+  - link "블라인드 기업서비스" [ref=e1]
+  - banner:
+    - heading [level=1]:
+      - link "블라인드 - 직장인 기업 연봉, 이직 커리어 Blind LOGO Blind BI" [ref=e2]
+    - navigation:
+      - listitem "홈" [ref=e3]:
+        - link "홈" [ref=e4]
+      - listitem "채널" [ref=e5]:
+        - link "채널" [ref=e6]
+      - listitem "기업 리뷰" [ref=e7]:
+        - link "기업 리뷰" [ref=e8]
+      - listitem "금주의 특가" [ref=e9]:
+        - link "금주의 특가" [ref=e10]: "금주의 특가  AD"
+    - search "검색":
+      - textbox "관심있는 내용을 검색해보세요!" [ref=e11] [placeholder="관심있는 내용을 검색해보세요!"]
+      - button "검색" [ref=e12]
+    - button "로그인" [ref=e13]
+  - region:
+    - banner:
+      - text: "아워홈 커버 이미지  아워홈"
+      - link "2026" [ref=e14]
+      - link "2025" [ref=e15]
+      - link "2024" [ref=e16]
+      - text: "아워홈\n          식음료 제조업 • 서울특별시 강남구  평점"
+      - link "2.4" [ref=e17]
+      - text: "업계 평균 대비 -0.4  리뷰"
+      - link "1,283" [ref=e18]
+      - text: "추천율  27% 연봉정보"
+      - link "4,500" [ref=e19]: "4,500 만원"
+      - button "익명으로 기업 리뷰하기" [ref=e20]
+      - button "What it means..." [ref=e21]
+      - text: "아워홈은(는) 일해 보고 싶은 회사인가요?"
+      - button "Upvote" [ref=e22]
+      - button "Downvote" [ref=e23]
+    - navigation:
+      - text: "소개"
+      - link "리뷰" [ref=e24]
+      - link "게시글" [ref=e25]
+      - link "연봉" [ref=e26]
+      - link "갤러리" [ref=e27]
+    - region:
+      - heading "아워홈 회사소개" [level=1]
+      - text: "홈페이지"
+      - link "www.ourhome.co.kr" [ref=e28]
+      - text: "업계 \n      식음료 제조업\n      본사 \n      서울특별시 강남구\n      설립 \n      2000\n      직원수 \n      5,001~10,000(명)\n     연봉정보"
+      - link "2,361만원 ~ 9,600만원" [ref=e29]
+      - text: "아워홈은 음식료 외식 프랜차이즈업을 영위하고있는 기업입니다. 대한민국 식문화를 이끌어가는 종합식품기업으로 체계적이고 선진화된 식품 서비스를 도입한 기업입니다. 업계 최초로 과학적이고 선진화된 위생안전 시스템을 도입하였고 다양한 종류의 식재를 위생적으로 가공, 공급하는 식재가공 시스템, …[+58 chars]"
+      - button "더 보기" [ref=e30]
+    - region:
+      - heading "아워홈 리뷰" [level=2]
+      - text: "Rating Score 2.4                                       2.4  1,283개 리뷰  Ratings by Category  2.6  커리어 향상  2.8  업무와 삶의 균형  2.0  급여 및 복지  2.2  사내 문화  1.6  경영진  인기"
+      - button "What it means..." [ref=e31]
+      - text: "Rating Score 1.0                                       1"
+      - button "View detailed rating" [ref=e32]
+      - heading "“짧고 가늘게 스쳐가는 곳”" [level=3]:
+        - link "“짧고 가늘게 스쳐가는 곳”" [ref=e33]
+      - text: "Verified User \n          현직원 · 𝅺***** · 상품기획·MD·디자이너 - 2023.08.24\n        장점- 마곡 본사의 경우, 신축이라 근무환경은 좋습니다.- 구내식당과 무료는 아니더라도 사내 카페가 있습니다.- 매달 독서포인트를 2만점 지급해줍니다.-…[+641 chars]"
+      - button "더보기" [ref=e34]
+      - button "도움이 돼요 (91)" [ref=e35]
+      - generic "Share on Facebook" [ref=e36]
+      - generic "Share on Twitter" [ref=e37]
+      - generic "Share URL" [ref=e38]
+      - button "More Menu" [ref=e39]
+      - link "리뷰 모두 보기" [ref=e40]: "아워홈  리뷰 모두\n      보기"
+    - region:
+      - heading "아워홈 게시글" [level=2]
+      - heading "게시글 검색" [level=3]
+      - textbox "연봉, 면접 등 키워드로 검색해보세요" [ref=e41] [placeholder="연봉, 면접 등 키워드로 검색해보세요"]
+      - text: "추천 키워드"
+      - link "아워홈 현직자" [ref=e42]
+      - link "아워홈 영업" [ref=e43]
+      - link "아워홈 연봉" [ref=e44]
+      - link "아워홈 영양사" [ref=e45]
+      - link "아워홈 분위기" [ref=e46]
+      - link "아워홈 경력" [ref=e47]
+      - link "아워홈 업무강도" [ref=e48]
+      - link "아워홈 기획" [ref=e49]
+      - link "아워홈 면접" [ref=e50]
+      - link "아워홈 현직자" [ref=e51]: "아워홈 현직자\n                          아워홈 현직자로 식품영업 채용관련 문의 답해줄 수 있는 형/누나들 정보 좀 알려줘요🥺"
+      - link "2,932" [ref=e52]
+      - text: "2"
+      - link "12" [ref=e53]
+      - link "2021.11.13." [ref=e54]
+      - text: "북마크"
+      - link "아워홈 현직자" [ref=e55]: "아워홈 현직자\n                          질문있는데 대화해줄수있는 아워홈 현직자분🙏 부탁부탁해🙇‍♀️"
+      - link "2,543" [ref=e56]
+      - text: "1"
+      - link "6" [ref=e57]
+      - link "2020.02.04." [ref=e58]
+      - text: "북마크"
+      - link "아워홈 현직자 분들!" [ref=e59]: "아워홈 현직자 분들!\n                         회사 분위기나 연봉...워라밸 등등 어떤가요? 궁금합니다."
+      - link "4,739" [ref=e60]
+      - text: "4"
+      - link "11" [ref=e61]
+      - link "2018.06.07." [ref=e62]
+      - text: "북마크"
+      - link "아워홈 현직자 계실까용" [ref=e63]: "아워홈 현직자 계실까용\n                          지원부서 2년차 경력직 지원했는데  여쭤볼게 있습니다ㅎㅎ"
+      - link "748" [ref=e64]
+      - text: "좋아요"
+      - link "3" [ref=e65]
+      - link "2023.09.07." [ref=e66]
+      - text: "북마크"
+      - link "아워홈 현직자 있으신가요?" [ref=e67]: "아워홈 현직자 있으신가요?\n                         scm팀 어떤가요? 그리고 복지나 분위기 어때요?ㅎㅎ"
+      - link "893" [ref=e68]
+      - text: "1"
+      - link "3" [ref=e69]
+      - link "2022.01.06." [ref=e70]
+      - text: "북마크"
+      - link "게시글 더보기" [ref=e71]
+    - region:
+      - heading "아워홈 연봉 정보" [level=2]
+      - text: "아워홈  전체 직원 의 연봉 정보를 확인하세요.       최소  2,361만 원  중앙  4,500만 원  최대  9,600만 원"
+      - heading "보상" [level=4]
+      - text: "유형  중앙값  범위  계약 연봉  4,500만 원\n                          2,361만 원 ~ 9,600만 원"
+      - heading "추가 보상" [level=4]
+      - text: "유형  중앙값  범위  보너스  300만 원\n                          40만 원 ~ 2,000만 원"
+      - link "직군별 연봉 정보 보기" [ref=e72]
+    - complementary:
+      - region:
+        - heading "해당 기업의 인사담당자이신가요?" [level=2]
+        - text: "채용 고민과 브랜딩 전략, 모두 블라인드 기업서비스와 함께면 간단해집니다. 지금 바로 시작하세요!"
+        - link "블라인드 기업서비스 알아보러 가기" [ref=e73]
+      - region:
+        - heading "식음료 제조업 회사" [level=2]
+        - link "삼양사 삼양사 Rating Score 3.1" [ref=e74]
+        - link "오비맥주 오비맥주 Rating Score 3.2" [ref=e75]
+        - link "한국인삼공사 한국인삼공사 Rating Score 3.9" [ref=e76]
+        - link "푸드나무 푸드나무 Rating Score 2.3" [ref=e77]
+        - link "하이트진로 하이트진로 Rating Score 3.9" [ref=e78]
+      - region:
+        - heading "인기 회사" [level=2]
+        - link "일진제강 일진제강 Rating Score 2.0" [ref=e79]
+        - link "위드텍 위드텍 Rating Score 2.9" [ref=e80]
+        - link "광천김 광천김 Rating Score 2.6" [ref=e81]
+        - link "테크윙 테크윙 Rating Score 2.3" [ref=e82]
+        - link "코미코 코미코 Rating Score 3.2" [ref=e83]
+- contentinfo:
+  - link "blind" [ref=e84]
+  - button "appStore download" [ref=e85]
+  - button "googlePlay download" [ref=e86]
+  - link "서비스 소개" [ref=e87]
+  - link "이용약관" [ref=e88]
+  - link "디렉토리" [ref=e89]
+  - link "개인정보 처리방침" [ref=e90]
+  - link "인재채용" [ref=e91]
+  - link "신고가이드" [ref=e92]
+  - text: "직업정보제공사업 신고번호 : J1200020230022 © 2026 Teamblind Inc."
+Thinking: Company pages are reachable, and each one has a search box for posts. Next I'm spawning four subagents, so I need a detailed prompt covering the table, the Q definitions, the prohibitions word for word, and the helper code.
+
+Now I'm splitting the work: one subagent handles the company pages, checking each company's reviews page for gating and scanning the first 30 titles of its 게시글 search for 영양사. I'm also noting that reviews might not have per-post URLs, so I'll record the review page URL instead.
+
+The helper code is a post extractor that grabs the body text from the page title onward, stopping at the 추천 글 section.
+
+
+
+repl(title: '추출 함수 검증',
+     code: "await page.goto('https://www.teamblind.com/kr/post/%EC%98%81%EC%96%91%EC%82%AC-%ED%98%95%EB%93%A4-%EC%8B%9D%EB%8B%A8%EA%B0%80-1000%EC%9B%90-%EC%B0%A8%EC%9D%B4%EB%8A%94-%EC%96%BC%EB%A7%88%EB%82%98-%ED%81%B0%EA%B1%B0%EC%95%BC-nvZtQjcQ'); await sleep(2000);\n" +
+       'const gp = await page.evaluate(() => {\n' +
+       '  const t = document.body.innerText;\n' +
+       "  const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       '  const i = t.indexOf(title);\n' +
+       "  let j = t.indexOf('추천 글', i); if (j<0) j = i+8000;\n" +
+       "  return t.slice(i, j).replace(/\\n{2,}/g,'\\n');\n" +
+       '});\n' +
+       'console.log(gp.slice(0,600));') [toolu_01SpWGPtmhkss15H1oDoTvp8]
+
+ > 영양사 형들 식단가 1000원 차이는 얼마나 큰거야?
+현대자동차
+·
+l*********
+작성일
+2023.09.08. 
+조회수
+2,153 
+댓글
+27
+북마크
+ 
+메뉴 더보기
+메뉴 퀄리티가 드라마틱하게 바뀔 정도임?
+tag 삼성웰스토리아워홈풀무원
+와우회원은 로켓프레시 신선식품 새벽배송
+공식 APPLE 브랜드관에서 쿠팡 특가로 지금 만나보세요
+좋아요
+6 
+댓글
+27
+카카오톡
+ 
+페이스북
+ 
+트위터
+ 
+링크복사
+ 
+퍼가기
+댓글 27
+추천순
+댓글을 남겨주세요.
+삼성웰스토리
+·
+M*****
+플레인김밥 3000
+튜나김밥 5000
+크림치즈김밥 5500
+제육김밥 5500
+소불고기 김밥 6000
+김밥집 김밥만 봐도 1000원으로 드라마틱한 변화없음.
+제발 500원 1000원올려주고 드라마틱한걸 바라지말길
+재료비 인건비 오른만큼
+물가 상슨한만큼 몇백원 올려진건데
+드라마틱한 식단을 원하는건 ….
+도움이 되셨다면 답변으로 채택해주세요.
+작성일
+2023.09.08. 
+좋아요수
+40 
+대댓글
+1
+메뉴 더보기
+간호사
+·
+혈**
+내공 100
+작성일
+2023.09.12. 
+좋아요수
+1
+영양사
+·
+!******
+네 엄청요 5000원이 6000원 된다? 그러면 진짜 엄청 달라지죠 식단의 질 자
+Thinking: Spawning now. I'll keep the tab open for later verification instead of closing it, and then I'll write the shared prompt.
+
+
+
+repl(title: '하위 에이전트 공통 지시문 작성',
+     code: 'globalThis.COMMON = `\n' +
+       '## 배경\n' +
+       '대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 만들고 있다. 화면에 어떤 정보가 꼭 필요한지를 현업 영양사가 실제로 반복해서 말하는 질문과 불만으로 판단하려 한다. 블라인드(https://www.teamblind.com/kr/)만 본다. 블라인드는 작성자의 회사명이 글에 표시되므로 소속을 확인하기 좋다.\n' +
+       '브라우저는 블라인드에 로그인되어 있지 않다. 로그인 없이 보이는 범위만 본다 (검색 결과, 글 본문, 앞쪽 댓글 약 10개는 로그인 없이 보임을 내가 확인했다). 새로 로그인하거나 계정을 만들지 않는다.\n' +
+       '\n' +
+       '## 글을 열지 말지\n' +
+       '제목(과 검색 결과의 미리보기 문장)만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만(급식/영양사/구내식당 맥락)과 관련 있어 보이는 글만 연다. 일반 다이어트·개인 식단 글은 열지 않는다.\n' +
+       `"관련 글"로 기록하는 기준: 글 또는 댓글에 급식 현장(영양사·조리·구내식당·위탁급식·고객사·식단가 등)과 Q1~Q6 중 하나 이상에 해당하는 내용이 실제로 있는 글. 열었는데 관련 없으면 기록하지 말고 '열었지만 제외'로만 센다.\n` +
+       '\n' +
+       '## 글마다 기록할 것 (글·댓글에 표시되거나 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD, 표시가 "3일 전"이면 그대로) |\n' +
+       '| shown_company | 블라인드가 작성자 옆에 표시한 회사명 (표시 없으면 빈칸) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영업·본사 직원 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| evidence | 직업·소속을 판단한 근거 (표시 회사명 또는 원문 구절 40자 이내 그대로) |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '참고: 블라인드는 일부 작성자 옆에 회사명 대신 직업(예: "영양사", "간호사", "공무원")이나 "새회사", "비공개"를 표시한다. 표시된 그대로 shown_company에 적는다. "영양사"가 표시되면 job=영양사 근거로 쓸 수 있다. 회사명만으로 직업을 단정하지 말 것(예: 아워홈 표시는 영양사일 수도 영업일 수도 있음 → 본문에 근거 없으면 job=알 수 없음, setting은 본문 근거로).\n' +
+       'date: 글 페이지의 "작성일" 값. "2023.09.08." → 2023-09-08. 연도 없이 "06.15"처럼 표시되면 올해(2026)로 보지 말고 표시 그대로 "06.15"로 적는다. "3일" 등 상대표시는 그대로.\n' +
+       'quote는 원문에서 복사해 글자 하나 바꾸지 말 것 (40자 넘으면 원문의 연속 구간 40자 이내로 자름). 나중에 내가 원문과 대조한다.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 글·댓글 쓰기, 좋아요·투표, 쪽지, 팔로우, 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다.\n' +
+       '- 로그인·회원가입·회사 인증을 새로 하지 않는다.\n' +
+       '- 닉네임, 실명, 연락처, 근무 지점명(어느 사업장인지)은 기록하지 않는다. 회사명은 블라인드가 표시한 것만 적는다.\n' +
+       '- 캡차·본인 확인·접속 차단·앱 설치 유도 화면이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤 2초 이상 쉬기). 한 번에 여러 탭을 몰아 열지 않는다.\n' +
+       "- 이미 기록한 글(아래 주소)은 다시 기록하지 않는다: 제목이 '영양사 업무 처음 배울 때 식단이나 발주는', '영양사님들한테 질문', '위탁급식업체 소속 영양사들 어떻게 살아', '왜 우리회사 밥은 맛이 없을까', '영양사 하면서', '구내식당 반찬떨어지고 밥 모자르면 영양사 잘못이야'인 글.\n" +
+       '- 블라인드 밖 다른 사이트는 이번 단계에서 보지 않는다.\n' +
+       `(추가: "댓글 N개 더보기" 같은 버튼은 누르지 않아도 된다. 누를 경우 로그인 요구가 뜨면 닫고 넘어간다. 탭은 하나만 열어 page.goto로 이동하며 재사용한다. 이미 확인된 글: '영양사 형들 식단가 1000원 차이는 얼마나 큰거야?'는 내가 따로 처리하므로 기록하지 말 것.)\n` +
+       '\n' +
+       '## 작업 방법 (검증된 방법)\n' +
+       '- 검색 결과 URL: https://www.teamblind.com/kr/search/<encodeURIComponent(검색어)>  (검색창에 입력하는 것과 같은 페이지. 한 페이지에 약 50건이 뜬다. 앞쪽 30건만 본다.)\n' +
+       '- 검색 결과 추출 (REPL):\n' +
+       '\\`\\`\\`js\n' +
+       `const res = await page.evaluate(() => [...document.querySelectorAll('main h3')].filter(h=>h.querySelector('a[href*="/post/"]')).map(h => {\n` +
+       "  const a = h.querySelector('a'); let box = h.parentElement;\n" +
+       "  while (box && !box.innerText.includes('조회수')) box = box.parentElement;\n" +
+       "  const ps = box ? [...box.querySelectorAll('p')].map(p=>p.innerText.trim()) : [];\n" +
+       "  const comp = ps.find(p=>/ · /.test(p)) || '';\n" +
+       "  const dt = box ? [...box.querySelectorAll('a')].map(x=>x.innerText.trim()).filter(Boolean).pop() : '';\n" +
+       "  return {t: h.innerText.trim(), href: a.href, c: comp.split(' · ')[0], d: dt, p: (ps[0]||'').slice(0,80)};\n" +
+       '}));\n' +
+       '\\`\\`\\`\n' +
+       '- 글 본문+댓글 추출 (글 페이지에서):\n' +
+       '\\`\\`\\`js\n' +
+       'const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "  const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       "  const i = t.indexOf(title); let j = t.indexOf('추천 글', i); if (j<0) j = i+8000;\n" +
+       "  return t.slice(i, j).replace(/\\\\n{2,}/g,'\\\\n'); });\n" +
+       '\\`\\`\\`\n' +
+       '  본문 맨 위: 제목 → 작성자 표시(회사명/직업) → "·" → 마스킹 닉네임 → 작성일. 댓글도 "회사명 · 닉네임 · 내용 · 작성일" 순서.\n' +
+       '- 글 url은 page.url()을 그대로 쓴다 (퍼센트 인코딩 그대로 OK).\n' +
+       '\n' +
+       '## 돌려줄 결과 (최종 답에 그대로)\n' +
+       '1) 검색어(또는 회사)별: 실제로 검색했는지, 본 제목 수, 연 글 수, 기록한 글 수, 막힌 점.\n' +
+       '2) 기록한 글을 JSON 배열로 (필드: title, url, date, shown_company, job, setting, evidence, topics(배열, 예 ["Q5","Q2"]), summary, quote, comments, found_by(검색어 또는 회사)).\n' +
+       '3) 열었지만 제외한 글 제목 목록 (한 줄씩, 짧게).\n' +
+       '4) 막힌 점·로그인 요구·차단 화면 등 그대로.\n' +
+       '`;\n' +
+       'console.log(COMMON.length);') [toolu_01E3NzifnZMUEyFm21LWJEz4]
+
+ > 3917
+Thinking: I need to pass the text straight into the prompt parameter, since I can't reference the REPL variable. So I'll write each prompt out in full and accept the repetition. I'm spawning four of them in the background.
+
+
+
+subagent(action: 'spawn',
+     description: '블라인드 검색 A',
+     run_in_background: true,
+     prompt: '너의 담당: 블라인드 검색어 3개 → "식단가", "영양가 계산", "식단 프로그램". 검색어마다 결과 앞쪽 30건 제목을 보고, 관련 있어 보이는 글만 연다. 결과는 아래 형식으로 한국어로 돌려준다.\n' +
+       '\n' +
+       '## 배경\n' +
+       '대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 만들고 있다. 화면에 어떤 정보가 꼭 필요한지를 현업 영양사가 실제로 반복해서 말하는 질문과 불만으로 판단하려 한다. 블라인드(https://www.teamblind.com/kr/)만 본다. 블라인드는 작성자의 회사명이 글에 표시되므로 소속을 확인하기 좋다.\n' +
+       '브라우저는 블라인드에 로그인되어 있지 않다. 로그인 없이 보이는 범위만 본다 (검색 결과, 글 본문, 앞쪽 댓글 약 10개는 로그인 없이 보임을 내가 확인했다). 새로 로그인하거나 계정을 만들지 않는다.\n' +
+       '\n' +
+       '## 글을 열지 말지\n' +
+       '제목(과 검색 결과의 미리보기 문장)만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만(급식/영양사/구내식당 맥락)과 관련 있어 보이는 글만 연다. 일반 다이어트·개인 식단 글은 열지 않는다.\n' +
+       `"관련 글"로 기록하는 기준: 글 또는 댓글에 급식 현장(영양사·조리·구내식당·위탁급식·고객사·식단가 등)과 Q1~Q6 중 하나 이상에 해당하는 내용이 실제로 있는 글. 열었는데 관련 없으면 기록하지 말고 '열었지만 제외'로만 센다.\n` +
+       '\n' +
+       '## 글마다 기록할 것 (글·댓글에 표시되거나 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD, 표시가 "3일 전"이면 그대로) |\n' +
+       '| shown_company | 블라인드가 작성자 옆에 표시한 회사명 (표시 없으면 빈칸) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영업·본사 직원 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| evidence | 직업·소속을 판단한 근거 (표시 회사명 또는 원문 구절 40자 이내 그대로) |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '참고: 블라인드는 일부 작성자 옆에 회사명 대신 직업(예: "영양사", "간호사", "공무원")이나 "새회사", "비공개"를 표시한다. 표시된 그대로 shown_company에 적는다. "영양사"가 표시되면 job=영양사 근거로 쓸 수 있다. 회사명만으로 직업을 단정하지 말 것(예: 아워홈 표시는 영양사일 수도 영업일 수도 있음 → 본문에 근거 없으면 job=알 수 없음). 회사명이 일반 기업(현대자동차 등)이고 자기 회사 밥 얘기면 job=급식 이용자, setting은 본문 근거로.\n' +
+       'date: 글 페이지의 "작성일" 값. "2023.09.08." → 2023-09-08. 연도 없이 "06.15"처럼 표시되면 연도를 추측하지 말고 "06.15" 그대로 적는다. "3일" 등 상대표시는 그대로.\n' +
+       'quote는 원문에서 복사해 글자 하나 바꾸지 말 것 (40자 넘으면 원문의 연속 구간 40자 이내로 자름). 나중에 내가 원문과 대조한다.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 글·댓글 쓰기, 좋아요·투표, 쪽지, 팔로우, 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다.\n' +
+       '- 로그인·회원가입·회사 인증을 새로 하지 않는다.\n' +
+       '- 닉네임, 실명, 연락처, 근무 지점명(어느 사업장인지)은 기록하지 않는다. 회사명은 블라인드가 표시한 것만 적는다.\n' +
+       '- 캡차·본인 확인·접속 차단·앱 설치 유도 화면이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤 2초 이상 쉬기). 한 번에 여러 탭을 몰아 열지 않는다.\n' +
+       "- 이미 기록한 글(아래 주소)은 다시 기록하지 않는다: 제목이 '영양사 업무 처음 배울 때 식단이나 발주는', '영양사님들한테 질문', '위탁급식업체 소속 영양사들 어떻게 살아', '왜 우리회사 밥은 맛이 없을까', '영양사 하면서', '구내식당 반찬떨어지고 밥 모자르면 영양사 잘못이야'인 글.\n" +
+       '- 블라인드 밖 다른 사이트는 이번 단계에서 보지 않는다.\n' +
+       `(추가: "댓글 N개 더보기" 버튼은 누르지 않아도 된다. 탭은 openTab으로 하나만 열고 이후 page.goto로 이동하며 재사용한다. '영양사 형들 식단가 1000원 차이는 얼마나 큰거야?' 글은 내가 따로 처리하므로 기록하지 말 것.)\n` +
+       '\n' +
+       '## 작업 방법 (검증된 방법)\n' +
+       '- 검색 결과 URL: https://www.teamblind.com/kr/search/ + encodeURIComponent(검색어). 검색창 입력과 같은 페이지이며 한 페이지에 약 50건이 뜬다. 앞쪽 30건만 본다.\n' +
+       '- 검색 결과 추출 (REPL):\n' +
+       '```js\n' +
+       `const res = await page.evaluate(() => [...document.querySelectorAll('main h3')].filter(h=>h.querySelector('a[href*="/post/"]')).map(h => {\n` +
+       "  const a = h.querySelector('a'); let box = h.parentElement;\n" +
+       "  while (box && !box.innerText.includes('조회수')) box = box.parentElement;\n" +
+       "  const ps = box ? [...box.querySelectorAll('p')].map(p=>p.innerText.trim()) : [];\n" +
+       "  const comp = ps.find(p=>/ · /.test(p)) || '';\n" +
+       "  const dt = box ? [...box.querySelectorAll('a')].map(x=>x.innerText.trim()).filter(Boolean).pop() : '';\n" +
+       "  return {t: h.innerText.trim(), href: a.href, c: comp.split(' · ')[0], d: dt, p: (ps[0]||'').slice(0,80)};\n" +
+       '}));\n' +
+       '```\n' +
+       '- 글 본문+댓글 추출 (글 페이지에서):\n' +
+       '```js\n' +
+       'const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "  const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       "  const i = t.indexOf(title); let j = t.indexOf('추천 글', i); if (j<0) j = i+8000;\n" +
+       "  return t.slice(i, j).replace(/\\n{2,}/g,'\\n'); });\n" +
+       '```\n' +
+       '  본문 맨 위 순서: 제목 → 작성자 표시(회사명/직업) → "·" → 마스킹 닉네임 → 작성일. 댓글도 "회사명 · 닉네임 · 내용 · 작성일" 순서.\n' +
+       '- url은 page.url()을 그대로 쓴다.\n' +
+       '\n' +
+       '## 돌려줄 결과\n' +
+       '1) 검색어별: 실제로 검색했는지, 본 제목 수, 연 글 수, 기록한 글 수, 막힌 점.\n' +
+       '2) 기록한 글 JSON 배열 (필드: title, url, date, shown_company, job, setting, evidence, topics(배열, 예 ["Q5","Q2"]), summary, quote, comments, found_by).\n' +
+       '3) 열었지만 제외한 글 제목 목록 (한 줄씩).\n' +
+       '4) 막힌 점·로그인 요구·차단 화면 등 그대로.') [toolu_01XJ2xsbWtiGpNabcaHULdMQ]
+
+subagent(action: 'spawn',
+     description: '블라인드 검색 B',
+     run_in_background: true,
+     prompt: '너의 담당: 블라인드 검색어 4개 → "고객사 클레임", "건강식 식단", "저염 식단", "당뇨 식단". 검색어마다 결과 앞쪽 30건 제목을 보고, 관련 있어 보이는 글만 연다. 결과는 아래 형식으로 한국어로 돌려준다.\n' +
+       '\n' +
+       '## 배경\n' +
+       '대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 만들고 있다. 화면에 어떤 정보가 꼭 필요한지를 현업 영양사가 실제로 반복해서 말하는 질문과 불만으로 판단하려 한다. 블라인드(https://www.teamblind.com/kr/)만 본다. 블라인드는 작성자의 회사명이 글에 표시되므로 소속을 확인하기 좋다.\n' +
+       '브라우저는 블라인드에 로그인되어 있지 않다. 로그인 없이 보이는 범위만 본다 (검색 결과, 글 본문, 앞쪽 댓글 약 10개는 로그인 없이 보임을 내가 확인했다). 새로 로그인하거나 계정을 만들지 않는다.\n' +
+       '\n' +
+       '## 글을 열지 말지\n' +
+       '제목(과 검색 결과의 미리보기 문장)만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만(급식/영양사/구내식당 맥락)과 관련 있어 보이는 글만 연다. 일반 다이어트·개인 식단·개인 투병 글은 열지 않는다.\n' +
+       `"관련 글"로 기록하는 기준: 글 또는 댓글에 급식 현장(영양사·조리·구내식당·위탁급식·고객사·식단가 등)과 Q1~Q6 중 하나 이상에 해당하는 내용이 실제로 있는 글. 열었는데 관련 없으면 기록하지 말고 '열었지만 제외'로만 센다.\n` +
+       '\n' +
+       '## 글마다 기록할 것 (글·댓글에 표시되거나 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD, 표시가 "3일 전"이면 그대로) |\n' +
+       '| shown_company | 블라인드가 작성자 옆에 표시한 회사명 (표시 없으면 빈칸) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영업·본사 직원 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| evidence | 직업·소속을 판단한 근거 (표시 회사명 또는 원문 구절 40자 이내 그대로) |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '참고: 블라인드는 일부 작성자 옆에 회사명 대신 직업(예: "영양사", "간호사", "공무원")이나 "새회사", "비공개"를 표시한다. 표시된 그대로 shown_company에 적는다. "영양사"가 표시되면 job=영양사 근거로 쓸 수 있다. 회사명만으로 직업을 단정하지 말 것(예: 아워홈 표시는 영양사일 수도 영업일 수도 있음 → 본문에 근거 없으면 job=알 수 없음). 회사명이 일반 기업이고 자기 회사 밥 얘기면 job=급식 이용자, setting은 본문 근거로.\n' +
+       'date: 글 페이지의 "작성일" 값. "2023.09.08." → 2023-09-08. 연도 없이 "06.15"처럼 표시되면 연도를 추측하지 말고 "06.15" 그대로 적는다. "3일" 등 상대표시는 그대로.\n' +
+       'quote는 원문에서 복사해 글자 하나 바꾸지 말 것 (40자 넘으면 원문의 연속 구간 40자 이내로 자름). 나중에 내가 원문과 대조한다.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 글·댓글 쓰기, 좋아요·투표, 쪽지, 팔로우, 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다.\n' +
+       '- 로그인·회원가입·회사 인증을 새로 하지 않는다.\n' +
+       '- 닉네임, 실명, 연락처, 근무 지점명(어느 사업장인지)은 기록하지 않는다. 회사명은 블라인드가 표시한 것만 적는다.\n' +
+       '- 캡차·본인 확인·접속 차단·앱 설치 유도 화면이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤 2초 이상 쉬기). 한 번에 여러 탭을 몰아 열지 않는다.\n' +
+       "- 이미 기록한 글(아래 주소)은 다시 기록하지 않는다: 제목이 '영양사 업무 처음 배울 때 식단이나 발주는', '영양사님들한테 질문', '위탁급식업체 소속 영양사들 어떻게 살아', '왜 우리회사 밥은 맛이 없을까', '영양사 하면서', '구내식당 반찬떨어지고 밥 모자르면 영양사 잘못이야'인 글.\n" +
+       '- 블라인드 밖 다른 사이트는 이번 단계에서 보지 않는다.\n' +
+       `(추가: "댓글 N개 더보기" 버튼은 누르지 않아도 된다. 탭은 openTab으로 하나만 열고 이후 page.goto로 이동하며 재사용한다. '영양사 형들 식단가 1000원 차이는 얼마나 큰거야?' 글은 내가 따로 처리하므로 기록하지 말 것.)\n` +
+       '\n' +
+       '## 작업 방법 (검증된 방법)\n' +
+       '- 검색 결과 URL: https://www.teamblind.com/kr/search/ + encodeURIComponent(검색어). 검색창 입력과 같은 페이지이며 한 페이지에 약 50건이 뜬다. 앞쪽 30건만 본다.\n' +
+       '- 검색 결과 추출 (REPL):\n' +
+       '```js\n' +
+       `const res = await page.evaluate(() => [...document.querySelectorAll('main h3')].filter(h=>h.querySelector('a[href*="/post/"]')).map(h => {\n` +
+       "  const a = h.querySelector('a'); let box = h.parentElement;\n" +
+       "  while (box && !box.innerText.includes('조회수')) box = box.parentElement;\n" +
+       "  const ps = box ? [...box.querySelectorAll('p')].map(p=>p.innerText.trim()) : [];\n" +
+       "  const comp = ps.find(p=>/ · /.test(p)) || '';\n" +
+       "  const dt = box ? [...box.querySelectorAll('a')].map(x=>x.innerText.trim()).filter(Boolean).pop() : '';\n" +
+       "  return {t: h.innerText.trim(), href: a.href, c: comp.split(' · ')[0], d: dt, p: (ps[0]||'').slice(0,80)};\n" +
+       '}));\n' +
+       '```\n' +
+       '- 글 본문+댓글 추출 (글 페이지에서):\n' +
+       '```js\n' +
+       'const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "  const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       "  const i = t.indexOf(title); let j = t.indexOf('추천 글', i); if (j<0) j = i+8000;\n" +
+       "  return t.slice(i, j).replace(/\\n{2,}/g,'\\n'); });\n" +
+       '```\n' +
+       '  본문 맨 위 순서: 제목 → 작성자 표시(회사명/직업) → "·" → 마스킹 닉네임 → 작성일. 댓글도 "회사명 · 닉네임 · 내용 · 작성일" 순서.\n' +
+       '- url은 page.url()을 그대로 쓴다.\n' +
+       '\n' +
+       '## 돌려줄 결과\n' +
+       '1) 검색어별: 실제로 검색했는지, 본 제목 수, 연 글 수, 기록한 글 수, 막힌 점.\n' +
+       '2) 기록한 글 JSON 배열 (필드: title, url, date, shown_company, job, setting, evidence, topics(배열, 예 ["Q5","Q2"]), summary, quote, comments, found_by).\n' +
+       '3) 열었지만 제외한 글 제목 목록 (한 줄씩).\n' +
+       '4) 막힌 점·로그인 요구·차단 화면 등 그대로.') [toolu_01FBmxf2DZXHjyDWtKSLfzWh]
+
+subagent(action: 'spawn',
+     description: '블라인드 검색 C',
+     run_in_background: true,
+     prompt: '너의 담당: 블라인드 검색어 4개 → "메뉴 중복", "식수 예측", "발주 영양사", "영양사 엑셀". 검색어마다 결과 앞쪽 30건 제목을 보고, 관련 있어 보이는 글만 연다. 결과는 아래 형식으로 한국어로 돌려준다.\n' +
+       '\n' +
+       '## 배경\n' +
+       '대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 만들고 있다. 화면에 어떤 정보가 꼭 필요한지를 현업 영양사가 실제로 반복해서 말하는 질문과 불만으로 판단하려 한다. 블라인드(https://www.teamblind.com/kr/)만 본다. 블라인드는 작성자의 회사명이 글에 표시되므로 소속을 확인하기 좋다.\n' +
+       '브라우저는 블라인드에 로그인되어 있지 않다. 로그인 없이 보이는 범위만 본다 (검색 결과, 글 본문, 앞쪽 댓글 약 10개는 로그인 없이 보임을 내가 확인했다). 새로 로그인하거나 계정을 만들지 않는다.\n' +
+       '\n' +
+       '## 글을 열지 말지\n' +
+       '제목(과 검색 결과의 미리보기 문장)만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만(급식/영양사/구내식당 맥락)과 관련 있어 보이는 글만 연다. 일반 다이어트·개인 식단 글은 열지 않는다.\n' +
+       `"관련 글"로 기록하는 기준: 글 또는 댓글에 급식 현장(영양사·조리·구내식당·위탁급식·고객사·식단가 등)과 Q1~Q6 중 하나 이상에 해당하는 내용이 실제로 있는 글. 열었는데 관련 없으면 기록하지 말고 '열었지만 제외'로만 센다.\n` +
+       '\n' +
+       '## 글마다 기록할 것 (글·댓글에 표시되거나 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD, 표시가 "3일 전"이면 그대로) |\n' +
+       '| shown_company | 블라인드가 작성자 옆에 표시한 회사명 (표시 없으면 빈칸) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영업·본사 직원 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| evidence | 직업·소속을 판단한 근거 (표시 회사명 또는 원문 구절 40자 이내 그대로) |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '참고: 블라인드는 일부 작성자 옆에 회사명 대신 직업(예: "영양사", "간호사", "공무원")이나 "새회사", "비공개"를 표시한다. 표시된 그대로 shown_company에 적는다. "영양사"가 표시되면 job=영양사 근거로 쓸 수 있다. 회사명만으로 직업을 단정하지 말 것(예: 아워홈 표시는 영양사일 수도 영업일 수도 있음 → 본문에 근거 없으면 job=알 수 없음). 회사명이 일반 기업이고 자기 회사 밥 얘기면 job=급식 이용자, setting은 본문 근거로.\n' +
+       'date: 글 페이지의 "작성일" 값. "2023.09.08." → 2023-09-08. 연도 없이 "06.15"처럼 표시되면 연도를 추측하지 말고 "06.15" 그대로 적는다. "3일" 등 상대표시는 그대로.\n' +
+       'quote는 원문에서 복사해 글자 하나 바꾸지 말 것 (40자 넘으면 원문의 연속 구간 40자 이내로 자름). 나중에 내가 원문과 대조한다.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 글·댓글 쓰기, 좋아요·투표, 쪽지, 팔로우, 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다.\n' +
+       '- 로그인·회원가입·회사 인증을 새로 하지 않는다.\n' +
+       '- 닉네임, 실명, 연락처, 근무 지점명(어느 사업장인지)은 기록하지 않는다. 회사명은 블라인드가 표시한 것만 적는다.\n' +
+       '- 캡차·본인 확인·접속 차단·앱 설치 유도 화면이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤 2초 이상 쉬기). 한 번에 여러 탭을 몰아 열지 않는다.\n' +
+       "- 이미 기록한 글(아래 주소)은 다시 기록하지 않는다: 제목이 '영양사 업무 처음 배울 때 식단이나 발주는', '영양사님들한테 질문', '위탁급식업체 소속 영양사들 어떻게 살아', '왜 우리회사 밥은 맛이 없을까', '영양사 하면서', '구내식당 반찬떨어지고 밥 모자르면 영양사 잘못이야'인 글.\n" +
+       '- 블라인드 밖 다른 사이트는 이번 단계에서 보지 않는다.\n' +
+       `(추가: "댓글 N개 더보기" 버튼은 누르지 않아도 된다. 탭은 openTab으로 하나만 열고 이후 page.goto로 이동하며 재사용한다. '영양사 형들 식단가 1000원 차이는 얼마나 큰거야?' 글은 내가 따로 처리하므로 기록하지 말 것.)\n` +
+       '\n' +
+       '## 작업 방법 (검증된 방법)\n' +
+       '- 검색 결과 URL: https://www.teamblind.com/kr/search/ + encodeURIComponent(검색어). 검색창 입력과 같은 페이지이며 한 페이지에 약 50건이 뜬다. 앞쪽 30건만 본다.\n' +
+       '- 검색 결과 추출 (REPL):\n' +
+       '```js\n' +
+       `const res = await page.evaluate(() => [...document.querySelectorAll('main h3')].filter(h=>h.querySelector('a[href*="/post/"]')).map(h => {\n` +
+       "  const a = h.querySelector('a'); let box = h.parentElement;\n" +
+       "  while (box && !box.innerText.includes('조회수')) box = box.parentElement;\n" +
+       "  const ps = box ? [...box.querySelectorAll('p')].map(p=>p.innerText.trim()) : [];\n" +
+       "  const comp = ps.find(p=>/ · /.test(p)) || '';\n" +
+       "  const dt = box ? [...box.querySelectorAll('a')].map(x=>x.innerText.trim()).filter(Boolean).pop() : '';\n" +
+       "  return {t: h.innerText.trim(), href: a.href, c: comp.split(' · ')[0], d: dt, p: (ps[0]||'').slice(0,80)};\n" +
+       '}));\n' +
+       '```\n' +
+       '- 글 본문+댓글 추출 (글 페이지에서):\n' +
+       '```js\n' +
+       'const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "  const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       "  const i = t.indexOf(title); let j = t.indexOf('추천 글', i); if (j<0) j = i+8000;\n" +
+       "  return t.slice(i, j).replace(/\\n{2,}/g,'\\n'); });\n" +
+       '```\n' +
+       '  본문 맨 위 순서: 제목 → 작성자 표시(회사명/직업) → "·" → 마스킹 닉네임 → 작성일. 댓글도 "회사명 · 닉네임 · 내용 · 작성일" 순서.\n' +
+       '- url은 page.url()을 그대로 쓴다.\n' +
+       '\n' +
+       '## 돌려줄 결과\n' +
+       '1) 검색어별: 실제로 검색했는지, 본 제목 수, 연 글 수, 기록한 글 수, 막힌 점.\n' +
+       '2) 기록한 글 JSON 배열 (필드: title, url, date, shown_company, job, setting, evidence, topics(배열, 예 ["Q5","Q2"]), summary, quote, comments, found_by).\n' +
+       '3) 열었지만 제외한 글 제목 목록 (한 줄씩).\n' +
+       '4) 막힌 점·로그인 요구·차단 화면 등 그대로.') [toolu_01AGit5Sp8SRvhqyNbkxSuhk]
+
+subagent(action: 'spawn',
+     description: '블라인드 회사 페이지',
+     run_in_background: true,
+     prompt: '너의 담당: 블라인드 회사 페이지 6곳 → 아워홈, 삼성웰스토리, 현대그린푸드, 신세계푸드, 풀무원푸드앤컬처, 동원홈푸드 (CJ프레시웨이는 하지 않는다). 각 회사 페이지에서 (a) 회사 게시글을 "영양사"로 검색해 앞쪽 30건 제목을 보고 관련 글만 열고, (b) 리뷰 목록에서 영양사 관련 리뷰(직군이 영양사로 표시되었거나 본문에 영양사·식단 업무 언급)를 본다. 접근 권한이 없거나 "리뷰를 작성해야 열람" 같은 제한이 뜨면 건너뛰고 그 문구를 그대로 기록한다. 결과는 아래 형식으로 한국어로 돌려준다.\n' +
+       '\n' +
+       '내가 확인한 사실: 회사 페이지 URL은 https://www.teamblind.com/kr/company/<회사명 퍼센트인코딩>/ 형식이다 (예: 아워홈 https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/ , 삼성웰스토리 https://www.teamblind.com/kr/company/%EC%82%BC%EC%84%B1%EC%9B%B0%EC%8A%A4%ED%86%A0%EB%A6%AC/ , 풀무원 https://www.teamblind.com/kr/company/%ED%92%80%EB%AC%B4%EC%9B%90/). 로그인 없이 열리며, 탭: 소개/리뷰/게시글/연봉/갤러리, "게시글 검색" 입력칸(placeholder "연봉, 면접 등 키워드로 검색해보세요")과 추천 키워드(예: "아워홈 영양사")가 있고, "리뷰 모두 보기" 링크가 있다. 다른 회사 이름의 URL이 없으면 블라인드 상단 검색창(또는 기업 리뷰 메뉴의 회사 검색)으로 회사를 찾는다. 풀무원푸드앤컬처가 별도 페이지가 없고 "풀무원"만 있으면 그 사실을 적고 "풀무원" 페이지에서 영양사 글을 본다.\n' +
+       '\n' +
+       '## 배경\n' +
+       '대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 만들고 있다. 화면에 어떤 정보가 꼭 필요한지를 현업 영양사가 실제로 반복해서 말하는 질문과 불만으로 판단하려 한다. 블라인드(https://www.teamblind.com/kr/)만 본다. 블라인드는 작성자의 회사명이 글에 표시되므로 소속을 확인하기 좋다.\n' +
+       '브라우저는 블라인드에 로그인되어 있지 않다. 로그인 없이 보이는 범위만 본다. 새로 로그인하거나 계정을 만들지 않는다.\n' +
+       '\n' +
+       '## 글을 열지 말지\n' +
+       '제목만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만과 관련 있어 보이는 글만 연다. 연봉·이직·면접만 묻는 글은 열지 않는다.\n' +
+       `"관련 글"로 기록하는 기준: 글/리뷰 또는 댓글에 급식 현장 업무와 Q1~Q6 중 하나 이상에 해당하는 내용이 실제로 있는 것. 열었는데 관련 없으면 기록하지 말고 '열었지만 제외'로만 센다. 리뷰를 기록할 때 url은 리뷰 개별 주소가 있으면 그것, 없으면 리뷰 목록 페이지 주소 + 리뷰 제목.\n` +
+       '\n' +
+       '## 글마다 기록할 것 (글·댓글에 표시되거나 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD, 표시가 "3일 전"이면 그대로) |\n' +
+       '| shown_company | 블라인드가 작성자 옆에 표시한 회사명 (표시 없으면 빈칸) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영업·본사 직원 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| evidence | 직업·소속을 판단한 근거 (표시 회사명 또는 원문 구절 40자 이내 그대로) |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '참고: 블라인드는 일부 작성자 옆에 회사명 대신 직업(예: "영양사")이나 "새회사", "비공개"를 표시한다. 표시된 그대로 shown_company에 적는다. 회사 게시판 글은 작성자 표시가 회사명일 것이다. 회사명만으로 직업을 단정하지 말 것(본문에 영양사라는 근거가 있어야 job=영양사; 리뷰의 직군 표시가 영양사이면 그것이 근거). 리뷰는 직군 표시(예: "현직원 · ... · 영양사")를 evidence로 쓴다. 위탁급식 회사 소속 영양사면 setting=산업체 위탁은 본문/표시로 확인될 때만(병원·학교 위탁이라고 쓰여 있으면 그에 맞게), 확인 안 되면 알 수 없음.\n' +
+       'date: "2023.09.08." → 2023-09-08. 연도 없이 "06.15"처럼 표시되면 연도를 추측하지 말고 그대로 적는다. 상대표시는 그대로.\n' +
+       'quote는 원문에서 복사해 글자 하나 바꾸지 말 것 (40자 이내 연속 구간). 나중에 내가 원문과 대조한다.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 글·댓글 쓰기, 좋아요·투표, 쪽지, 팔로우, 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다.\n' +
+       '- 로그인·회원가입·회사 인증을 새로 하지 않는다.\n' +
+       '- 닉네임, 실명, 연락처, 근무 지점명(어느 사업장인지)은 기록하지 않는다. 회사명은 블라인드가 표시한 것만 적는다.\n' +
+       '- 캡차·본인 확인·접속 차단·앱 설치 유도 화면이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤 2초 이상 쉬기). 한 번에 여러 탭을 몰아 열지 않는다.\n' +
+       "- 이미 기록한 글(아래 주소)은 다시 기록하지 않는다: 제목이 '영양사 업무 처음 배울 때 식단이나 발주는', '영양사님들한테 질문', '위탁급식업체 소속 영양사들 어떻게 살아', '왜 우리회사 밥은 맛이 없을까', '영양사 하면서', '구내식당 반찬떨어지고 밥 모자르면 영양사 잘못이야'인 글.\n" +
+       '- 블라인드 밖 다른 사이트는 이번 단계에서 보지 않는다.\n' +
+       `(추가: "익명으로 기업 리뷰하기", "도움이 돼요", Upvote/Downvote 버튼은 절대 누르지 않는다. "댓글 N개 더보기"는 누르지 않아도 된다. 리뷰 "더보기"(본문 펼치기)는 눌러도 되지만 로그인/리뷰 작성 요구가 뜨면 닫고 그 문구를 기록한다. 탭은 openTab으로 하나만 열고 page.goto로 재사용한다. '영양사 형들 식단가 1000원 차이는 얼마나 큰거야?' 글은 기록하지 말 것.)\n` +
+       '\n' +
+       '## 작업 방법 힌트\n' +
+       '- 글 본문+댓글 추출 (글 페이지에서):\n' +
+       '```js\n' +
+       'const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "  const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       "  const i = t.indexOf(title); let j = t.indexOf('추천 글', i); if (j<0) j = i+8000;\n" +
+       "  return t.slice(i, j).replace(/\\n{2,}/g,'\\n'); });\n" +
+       '```\n' +
+       '  본문 맨 위 순서: 제목 → 작성자 표시(회사명/직업) → "·" → 마스킹 닉네임 → 작성일.\n' +
+       '- 목록은 snapshot(page)으로 읽고, 긴 목록은 page.evaluate로 제목/링크만 뽑아도 된다. url은 page.url() 그대로.\n' +
+       "- 리뷰가 수백 개면 전부 읽지 말고, 직군 필터(있으면 '영양사' 또는 '식음료/조리' 등)나 리뷰 내 검색이 있으면 쓰고, 없으면 앞쪽 30개 리뷰에서 영양사 관련만 본다. 어떤 방식으로 봤는지 적는다.\n" +
+       '\n' +
+       '## 돌려줄 결과\n' +
+       '1) 회사별: 회사 페이지 URL, 접근 가능 여부(리뷰/게시글 각각), 제한 문구 그대로, 본 제목/리뷰 수, 연 글 수, 기록한 글 수.\n' +
+       '2) 기록한 글/리뷰 JSON 배열 (필드: title, url, date, shown_company, job, setting, evidence, topics(배열), summary, quote, comments, found_by(회사명+게시글/리뷰)).\n' +
+       '3) 열었지만 제외한 글 제목 목록.\n' +
+       '4) 막힌 점·로그인 요구·차단 화면 등 그대로.') [toolu_01Y9BPKud6YnqysTaieTgcnV]
+
+ > task_id: gHwUUSmdtCJkXLz2
+status: running
+model: claude-code/claude-opus-5-5
+you will be notified for result.
+
+ > task_id: ZWNmUoOv1BIw7aoe
+status: running
+model: claude-code/claude-opus-5-5
+you will be notified for result.
+
+ > task_id: rCSynZ3Yp3ul352b
+status: running
+model: claude-code/claude-opus-5-5
+you will be notified for result.
+
+ > task_id: ElIGkKHtOiTIR98C
+status: running
+model: claude-code/claude-opus-5-5
+you will be notified for result.
+Thinking: I'm recording the 1000원 post now, since I already have its text. I'm noting the URL and the date, 2023-09-08, with 현대자동차 as the company. I'm still unsure whether the author is a cafeteria user, because the post only asks 영양사 for advice and doesn't say so outright.
+
+I'm settling on 알 수 없음 for the job field, since the post doesn't state the author's role and I shouldn't guess. I'm noting 현대자동차 as the evidence, and I'm tagging the topics as 원가 and 고객사 요구, then pulling the two comments and the quote about menu quality.
+
+
+
+subagent_wait(task_ids: [ 'gHwUUSmdtCJkXLz2', 'ZWNmUoOv1BIw7aoe', 'rCSynZ3Yp3ul352b', 'ElIGkKHtOiTIR98C' ]) [toolu_01JSd9igY3EFBN4yhRnu9EWP]
+
+ > <subagent_result task_id="gHwUUSmdtCJkXLz2" status="idle" model="claude-code/claude-opus-5-5">
+세 검색어 모두 검색했어요. 관련 글은 전부 "식단가"에서 나왔고 9건을 기록했어요. 9건 모두 급식 이용자가 쓴 회사밥 원가(Q5) 얘기예요. 영양사·조리원이 직접 쓴 글은 이번 범위에서 한 건도 없었어요. "영양가 계산"과 "식단 프로그램"에서는 관련 글을 찾지 못했어요.
+
+## 1) 검색어별 결과
+| 검색어 | 검색 | 본 제목 수 | 연 글 수 | 기록한 글 수 | 막힌 점 |
+|---|---|---|---|---|---|
+| 식단가 | 했음 | 30 | 10 | 9 | 1건(크래프톤 글)은 제목에 링크가 있어서 받은 추출 코드로 본문이 안 나왔어요. 본문 텍스트에서 다시 읽어서 해결했어요. |
+| 영양가 계산 | 했음 | 7 (결과가 7건뿐) | 0 | 0 | 없음. 결과는 밤호박 광고, 이유식, 주식 글 등이라 관련 없음 |
+| 식단 프로그램 | 했음 | 30 | 0 | 0 | 없음. 결과가 전부 개인 다이어트·PT·어린이집 선택 글이라 열지 않았어요 |
+
+## 2) 기록한 글 (JSON)
+```json
+[
+{"title":"진짜 식단가 줄였나…","url":"https://www.teamblind.com/kr/post/%EC%A7%84%EC%A7%9C-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%A4%84%EC%98%80%EB%82%98%E2%80%A6-xG33bbJ6","date":"2023-01-03","shown_company":"삼성카드","job":"급식 이용자","setting":"알 수 없음","evidence":"진짜 식단가 줄였나…","topics":["Q5"],"summary":"이틀 연속 메뉴 질이 떨어지고 고기가 적어 식단가를 줄였는지 의심하는 글.","quote":"어제 오늘 연속으로 왜케 메뉴가 별로지","comments":"","found_by":"식단가"},
+{"title":"회사 식단가 6500원..","url":"https://www.teamblind.com/kr/post/%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-6500%EC%9B%90-2hc568wb","date":"07.27","shown_company":"엠이엠씨코리아","job":"급식 이용자","setting":"알 수 없음","evidence":"그냥 인당 책정된 식단가를 얘기한거에요","topics":["Q5"],"summary":"1인당 식단가가 6500원인데도 밥이 부실하다는 불만.","quote":"진짜 ㅠㅠ밥이 너무하게 나온다","comments":"매일유업(5천원, 4천원대에서 오름), LG전자(5천원)도 단가가 낮다는 반응. 작성자는 직원은 무료이고 식단가는 인당 책정액이라고 설명.","found_by":"식단가"},
+{"title":"회사 식단가 6천원이면","url":"https://www.teamblind.com/kr/post/%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-6%EC%B2%9C%EC%9B%90%EC%9D%B4%EB%A9%B4-g7yh6u6b","date":"02.05","shown_company":"엠이엠씨코리아","job":"급식 이용자","setting":"알 수 없음","evidence":"회사 식단가 6천원이면","topics":["Q5"],"summary":"식단가 6천원이면 원래 맛없게 나오는지 묻는 글.","quote":"원래 이렇게 맛없게 나오는건가...ㅠ","comments":"품질은 식수인원과 조리사 실력에 달렸다는 의견(AP시스템, 삼성SDS: 6천원이면 인원이 천 단위는 돼야), 2000원만 올려도 질이 달라진다는 의견, 5500원인데 복불복이 심하다는 의견.","found_by":"식단가"},
+{"title":"식단가 자랑 해주세요~~ 🍚","url":"https://www.teamblind.com/kr/post/%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%9E%90%EB%9E%91-%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94-%F0%9F%8D%9A-PEAbfvA5","date":"2023-05-22","shown_company":"현대자동차","job":"급식 이용자","setting":"알 수 없음","evidence":"우선 현대차 식단가(식재료비)는 3500원입니다.","topics":["Q5"],"summary":"기업별 식단가(식재료비)를 모은 글(하이닉스 7700, 삼성전자 7128, LG엔솔 4500, 현대차 3500원).","quote":"우선 현대차 식단가(식재료비)는 3500원입니다.","comments":"Google 2만원(2014년), LG디스플레이 7000원, 군인 4333원. 기아 직원이 본사 점심은 7천원이라고 반박하자 작성자는 판매가와 식단가는 다르다고 답함(식재료비와 판매가를 헷갈린다는 논쟁).","found_by":"식단가"},
+{"title":"다들 회사 식단가 얼마?","url":"https://www.teamblind.com/kr/post/%EB%8B%A4%EB%93%A4-%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%96%BC%EB%A7%88-0fOzaLXH","date":"2023-11-03","shown_company":"현대자동차","job":"급식 이용자","setting":"알 수 없음","evidence":"우린 3700원 이것도 올해 임단협때 200원 올려준거","topics":["Q5"],"summary":"식단가 3700원이고 그것도 임단협으로 200원 오른 것이라며 다른 회사 식단가를 묻는 글.","quote":"우린 3700원 이것도 올해 임단협때 200원 올려준거","comments":"한국항공우주산업 5000원.","found_by":"식단가"},
+{"title":"각 회사 식단가 비교해봅시다","url":"https://www.teamblind.com/kr/post/%EA%B0%81-%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EB%B9%84%EA%B5%90%ED%95%B4%EB%B4%85%EC%8B%9C%EB%8B%A4-2w5sPsmO","date":"2022-07-16","shown_company":"현대자동차","job":"급식 이용자","setting":"산업체 위탁","evidence":"그린푸드","topics":["Q5"],"summary":"1식 원가 3500원을 군인 4333원과 비교하며 다른 회사 원가를 묻는 글(위탁업체는 작성자 댓글로 확인).","quote":"우리회사 1식 원가 3500원","comments":"'3500원이 가능한 원가였구나'라는 놀람(자이스코리아), 도레이첨단소재 3100원, 대한항공 4000원.","found_by":"식단가"},
+{"title":"우리 회사밥 식단가 얼마같아보여요?","url":"https://www.teamblind.com/kr/post/%EC%9A%B0%EB%A6%AC-%ED%9A%8C%EC%82%AC%EB%B0%A5-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%96%BC%EB%A7%88%EA%B0%99%EC%95%84%EB%B3%B4%EC%97%AC%EC%9A%94-phCOucmb","date":"2024-06-11","shown_company":"이마트","job":"급식 이용자","setting":"산업체 위탁","evidence":"by 신세계푸드","topics":["Q5"],"summary":"사내식당 밥 사진을 올리고 식단가를 맞혀보라는 글.","quote":"얼마짜리 밥같아요?","comments":"3천~6천원으로 추정이 갈림. 공무원 표시 작성자는 원가 2500원 미만, 식권값 5~6천원으로 나눠서 추정함.","found_by":"식단가"},
+{"title":"크래프톤 사내식당 1인당 식단가 얼마야?","url":"https://www.teamblind.com/kr/post/%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4-%EC%82%AC%EB%82%B4%EC%8B%9D%EB%8B%B9-1%EC%9D%B8%EB%8B%B9-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%96%BC%EB%A7%88%EC%95%BC-MmhZKxo6","date":"2022-08-04","shown_company":"SK하이닉스","job":"급식 이용자","setting":"알 수 없음","evidence":"우리 5천원에서 7천원으로 올랐는데도","topics":["Q5"],"summary":"식단가가 5천원에서 7천원으로 올랐는데도 먹을 게 없다며 크래프톤 식단가를 묻는 글.","quote":"우리 5천원에서 7천원으로 올랐는데도","comments":"크래프톤 1.5만원설, 비슷한 회사가 식단가 1.5만원이라 7천원이면 잘 안 나올 만하다는 의견. 불평하면 '주는 대로 먹어라'는 반응을 듣는다는 공감.","found_by":"식단가"},
+{"title":"여러 직장인분들 본인 기업 식단가 아는분 계신가요?","url":"https://www.teamblind.com/kr/post/%EC%97%AC%EB%9F%AC-%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%84%EB%93%A4-%EB%B3%B8%EC%9D%B8-%EA%B8%B0%EC%97%85-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%95%84%EB%8A%94%EB%B6%84-%EA%B3%84%EC%8B%A0%EA%B0%80%EC%9A%94-z7M7bCLO","date":"2021-05-28","shown_company":"현대자동차","job":"급식 이용자","setting":"알 수 없음","evidence":"현대차는 3500원이에요","topics":["Q5"],"summary":"식단가 3500원이라 단백질 없는 메뉴, 비린 생선 등이 나온다며 회사에 말할 객관적 비교 데이터를 구하는 글.","quote":"제 생각엔 3500원이 너무 낮다 싶은데","comments":"효성 6천원, 평화산업 3220원, CJ대한통운 3500~4000원. 2970원에서 노사협의로 3500원이 됨(작성자). 학교 쪽(공무원 표시) 댓글: 6300원인데 민원이 크게 들어와서 튀김류가 많이 나온다고 함.","found_by":"식단가"}
+]
+```
+
+## 3) 열었지만 제외한 글
+- 우리 회사밥 식단가 얼마같아보여요? (YNYscuZs, 같은 작성자가 같은 날 올린 같은 글. 댓글이 가격 숫자 추측뿐이라 위의 phCOucmb 글만 기록했어요)
+
+## 4) 막힌 점·확인할 것
+- 로그인 요구, 캡차, 차단, 앱 설치 유도 화면은 한 번도 뜨지 않았어요. 탭은 하나만 열어서 재사용했고 끝나고 닫았어요.
+- 기록한 9건은 모두 급식 이용자가 쓴 식단가(원가) 비교 글이에요. 식단 작성 시간, 영양가 지표, 프로그램 불만(Q1, Q3, Q4)에 해당하는 영양사 본인 글은 이번 3개 검색어에서 나오지 않았어요.
+- 위탁/직영은 근거가 있을 때만 적었어요.
+  - 22번 글: 작성자가 댓글에서 업체를 "그린푸드"라고 밝혀서 산업체 위탁으로 적었어요.
+  - 25번 글: 본문의 "by 신세계푸드" 표기만 보고 산업체 위탁으로 적었어요. 이마트와 신세계푸드는 같은 그룹이라 위탁인지 계열사 운영인지는 확실하지 않으니 검토해 주세요.
+  - 나머지 글은 근거가 없어서 "알 수 없음"으로 적었어요.
+- 15번과 18번 글은 작성일에 연도가 없어서 "07.27", "02.05" 그대로 적었어요.
+- '영양사 형들 식단가 1000원 차이는 얼마나 큰거야?' 글과 이미 기록된 6개 글은 검색 결과 앞 30건에 없었어요. 열거나 기록하지도 않았어요.
+</subagent_result>
+
+<subagent_result task_id="ZWNmUoOv1BIw7aoe" status="idle" model="claude-code/claude-opus-5-5">
+검색어 4개를 모두 검색했고, 글은 2개만 열어서 2개를 기록했습니다. 그중 '임상영양사 언니들 이떠?'는 관련성이 약합니다. 로그인 요구, 캡차, 차단 화면은 한 번도 뜨지 않았습니다.
+
+## 1) 검색어별 결과
+| 검색어 | 검색함 | 본 제목 수 | 연 글 수 | 기록한 글 수 | 막힌 점 |
+|---|---|---|---|---|---|
+| 고객사 클레임 | 예 (50건 중 앞 30건) | 30 | 1 | 1 | 없음. 나머지는 제조·유통·항공 등 다른 업종 클레임 글 |
+| 건강식 식단 | 예 | 30 | 0 | 0 | 없음. 모두 개인 다이어트·식단 글이라 열지 않음 |
+| 저염 식단 | 예 | 30 | 1 | 1 | 없음. 나머지는 개인 다이어트·투병·육아 글 |
+| 당뇨 식단 | 예 | 30 | 0 | 0 | 없음. 모두 개인 투병·식단 글. '나 저탄고지 식단이랑 당뇨 전용 환자 도시락 같은 거로 레시피 다 구상해놨는데'(신세계푸드)는 미리보기가 키토김밥 판매 얘기라 급식 맥락이 아니어서 열지 않음 |
+
+## 2) 기록한 글
+```json
+[
+  {
+    "title": "구내식당이 그렇게 맘에 안드나ㅜ",
+    "url": "https://www.teamblind.com/kr/post/%EA%B5%AC%EB%82%B4%EC%8B%9D%EB%8B%B9%EC%9D%B4-%EA%B7%B8%EB%A0%87%EA%B2%8C-%EB%A7%98%EC%97%90-%EC%95%88%EB%93%9C%EB%82%98%E3%85%9C-WdNBGk0B",
+    "date": "2019-12-26",
+    "shown_company": "현대그린푸드",
+    "job": "영양사",
+    "setting": "산업체 위탁",
+    "evidence": "같은 직종으로 유추해보자면",
+    "topics": ["Q5", "Q2", "기타"],
+    "summary": "위탁 구내식당 운영자가 양·온도·메뉴 다양성·단가 대비 부실 같은 고객 클레임이 끝없이 들어온다고 한탄하며, 식재료비·인건비·이익비율이 계약으로 정해져 있으니 식단가를 올려 달라고 회사에 요청하라고 말하는 글.",
+    "quote": "단가대비 부실하다며 클레임",
+    "comments": "현대자동차 이용자가 김치·닭볶음·김치찌개처럼 빨간 메뉴만 겹치는 조합을 지적하자 작성자는 실수라고 인정하고, 면 일품식이면 부가재료에 식재료비가 많이 들어 곁반찬이 단순해지고 호불호 적은 메뉴를 고르다 보니 생긴다고 답함. LG CNS 이용자는 업장마다 인원·보조금이 달라 같은 품질을 내기 어렵다는 데 동감하며, 맛/양/간을 상중하 스티커로 받는 클레임 방식을 제안함. 작성자는 본사가 고객 대응 가이드라인을 현실적으로 만들어 줬으면 한다고 답함."
+  },
+  {
+    "title": "임상영양사 언니들 이떠?",
+    "url": "https://www.teamblind.com/kr/post/%EC%9E%84%EC%83%81%EC%98%81%EC%96%91%EC%82%AC-%EC%96%B8%EB%8B%88%EB%93%A4-%EC%9D%B4%EB%96%A0-P8iPgQOC",
+    "date": "2018-07-06",
+    "shown_company": "공무원",
+    "job": "알 수 없음",
+    "setting": "병원",
+    "evidence": "위암환자 식단 짜야눈데",
+    "topics": ["Q2", "기타"],
+    "summary": "저염·고단백·미음 위주로 위암환자 식단을 짜야 하는데 어떻게 짜는지 임상영양사들에게 묻는 글.",
+    "quote": "저염 고단백이고, 미음을 위주로 짜라는데",
+    "comments": "세브란스병원 표시 작성자 1명이 자기 병원에서 나온 위암 수술 후 식사 가이드 책에 단계별 식단이 다 있다고 답함 (댓글은 1개뿐)."
+  }
+]
+```
+
+**판단 근거 메모:**
+- **'구내식당이 그렇게 맘에 안드나ㅜ'의 job=영양사:** 작성자가 "영양사"라고 직접 쓰지는 않았습니다. 다만 "영양사가 문제야?"라는 댓글에 "같은 직종으로 유추해보자면"이라고 답했고, 본문에서 계약 식재료비·식단가 얘기를 합니다. 엄격하게 보려면 '알 수 없음'으로 바꿔도 됩니다.
+- **'구내식당이 그렇게 맘에 안드나ㅜ'의 setting=산업체 위탁:** 본문의 "구내식당은 계약시 식재료비 인건비 이익비율까지 결정해요"와 손님을 "고객님"이라고 부르는 점을 근거로 했습니다.
+- **'임상영양사 언니들 이떠?'를 넣은 이유:** 급식 현장에서 식단을 짜는 맥락이라 넣었지만 관련성은 약합니다. 작성자 표시가 "공무원"이고 직업은 본문에 없어서 job=알 수 없음으로 두었습니다. setting=병원은 본문의 "위암환자 식단"과 글 태그 "병원 라운지"를 근거로 했습니다. Q2는 고객사 요구가 아니라 저염 같은 식단 조건이 위에서 정해져 오는 경우라서 붙였습니다. 기준에 맞지 않으면 빼도 됩니다.
+
+## 3) 열었지만 제외한 글
+없음 (연 2개 모두 기록함)
+
+## 4) 막힌 점
+- 로그인 요구, 캡차, 본인 확인, 차단, 앱 설치 유도 화면은 뜨지 않았습니다.
+- 탭은 하나만 열어 이동하며 썼고, 페이지마다 2초 이상 쉬었습니다. 작업이 끝난 뒤 탭을 닫았습니다.
+- 글쓰기, 좋아요, "댓글 더보기" 같은 클릭은 하지 않았습니다.
+- 이 네 검색어는 대부분 일반 다이어트·개인 투병·다른 업종 클레임 글로 채워져서, 급식 현장 글은 거의 나오지 않았습니다.
+</subagent_result>
+
+<subagent_result task_id="rCSynZ3Yp3ul352b" status="idle" model="claude-code/claude-opus-5-5">
+## 1) 검색어별 결과
+
+| 검색어 | 검색 | 본 제목 수 | 연 글 | 기록 | 막힌 점 |
+|---|---|---|---|---|---|
+| 메뉴 중복 | 했음 | 30건 (전체 46건 중 앞쪽) | 0 | 0 | 없음. 거의 다 '중복(복날)' 메뉴 추천이나 쿠폰 중복 얘기라 급식 관련 글이 없었음 |
+| 식수 예측 | 했음 | 8건 (결과가 8건뿐) | 1 | 1 | 없음. 나머지 7건은 주식·보험 글 |
+| 발주 영양사 | 했음 | 8건 (결과가 8건뿐) | 2 | 1 | 없음. '영양사 업무 처음 배울 때 식단이나 발주는'은 이미 기록된 글이라 열지 않음 |
+| 영양사 엑셀 | 했음 | 5건 (결과가 5건뿐) | 1 | 1 | 없음 |
+
+'발주 영양사'에서 열지 않은 제목과 이유:
+- '(점심유우머) 발주잘못넣은 영양사 센세..': 외부 유머 링크.
+- 'ㅋㅋㅋㅋㅋㅋ이거 나만 웃기냐': 같은 발주 실수 유머 글.
+- '회사에 뭘 입고 가야할까요?': 영양사 가운 얘기.
+- '임상영양사 vs 식품기술사 투표': 자격증 선택 얘기.
+- '고기 거래업체 배달하는 사람 몸이 거의 타잔이야': 배송 기사 얘기.
+
+## 2) 기록한 글 (JSON)
+
+```json
+[
+  {
+    "title": "추억 돋는 이야기",
+    "url": "https://www.teamblind.com/kr/post/%EC%B6%94%EC%96%B5-%EB%8F%8B%EB%8A%94-%EC%9D%B4%EC%95%BC%EA%B8%B0-1OxOyUTX",
+    "date": "2021-02-25",
+    "shown_company": "삼성웰스토리",
+    "job": "영양사",
+    "setting": "산업체 위탁",
+    "evidence": "신입 영양사였고 2년차 조리사랑 / 마침 고객사 사장님이 올라온거야",
+    "topics": ["Q5", "기타"],
+    "summary": "10년 전 신입 영양사 시절 이야기. 하루 식수 350~400명 사업장에서 조리사가 밥을 못 지은 일을 영양사의 식수 예측 실수로 돌렸고, 손이 많이 가는 메뉴는 빼버려 식단 구성이 조리 인력에 좌우되었다는 회고.",
+    "quote": "손 좀 더 간다 싶은거 다 빼버려 말이돼?",
+    "comments": "현대그린푸드 표시 댓글: 조리사와 잘 지내야 하고, 없으면 영양사가 너무 힘들어진다는 공감. 나머지는 짧은 공감 댓글."
+  },
+  {
+    "title": "그냥 하소연글",
+    "url": "https://www.teamblind.com/kr/post/%EA%B7%B8%EB%83%A5-%ED%95%98%EC%86%8C%EC%97%B0%EA%B8%80-ZhFkpsYZ",
+    "date": "2024-01-04",
+    "shown_company": "인천광역시교육청",
+    "job": "영양사",
+    "setting": "학교",
+    "evidence": "안녕? 나는 공무직 영양사야",
+    "topics": ["Q5", "기타"],
+    "summary": "학교 공무직 영양사가 방학 중 급식·간식을 맡으면서 예산 금액도 모른 채 발주하고, 간식비 정산·마감서류·남의 인건비 계산까지 떠맡은 행정 부담을 하소연한 글.",
+    "quote": "지출해야 하는 금액도 모르는 채 일하는 내심정이",
+    "comments": "같은 의견: 인건비 계산은 영양사나 공무직 업무가 아니고 원인행위·지출결의는 행정실 소관이라는 댓글. 인천광역시교육청 표시 영양교사 댓글: 행정실이 급식 일에 협조하지 않는다는 공감과 방학 중 급식은 맡지 말라는 조언."
+  },
+  {
+    "title": "영양사라는 직업은 왜 존재하는거야?",
+    "url": "https://www.teamblind.com/kr/post/%EC%98%81%EC%96%91%EC%82%AC%EB%9D%BC%EB%8A%94-%EC%A7%81%EC%97%85%EC%9D%80-%EC%99%9C-%EC%A1%B4%EC%9E%AC%ED%95%98%EB%8A%94%EA%B1%B0%EC%95%BC-x3cQrOUP",
+    "date": "2022-07-19",
+    "shown_company": "의사",
+    "job": "알 수 없음",
+    "setting": "알 수 없음",
+    "evidence": "작성자 표시 '의사'. 급식 현장 사람은 아님",
+    "topics": ["Q1", "Q3", "Q5"],
+    "summary": "의사로 표시된 작성자가 엑셀 랜덤함수로도 식단을 짤 수 있다며 영양사의 존재 이유를 물었고, 댓글에서 실제 식단 작성은 예산·영양가·인건비 등 여러 제약을 맞추는 일이라는 반박이 이어진 글.",
+    "quote": "엑셀 랜덤함수로도 식단은 나 죽을때까지 랜덤배치로",
+    "comments": "반대 의견(급식 맥락):\n- 풀무원 표시 댓글: '물가는 오르지 식단은 짜야하지', 줄일 수 있는 게 인건비뿐이라 세척까지 한다.\n- COUPANG 표시 댓글: 예산 안에서 식단을 짜고 발주, 위생, 유통기한, 보존식 관리 같은 행정 일이 많다.\n- 푸디스트 표시 댓글: 메뉴 데이터베이스로 기본 틀을 잡고 영양가·식재료비·인건비·시설비를 모두 고려해 식단을 조정한다."
+  }
+]
+```
+
+참고:
+- 세 번째 글은 작성자가 급식 종사자가 아닙니다. 다만 댓글에 영양사 업무 설명(Q1, Q3, Q5)이 실제로 있어서 기록했습니다.
+- 두 번째 글의 Q5는 예산과 발주 맥락입니다. 정산·마감서류 부담은 Q6(보고 형식)보다는 '기타' 행정 업무에 가깝다고 보고 '기타'로 분류했습니다.
+
+## 3) 열었지만 제외한 글
+- 영양사의 발주 실수 (휴먼티에스에스, 2021-01-17): 본문이 "학생들은 꿀.."과 이미지뿐이고 댓글도 짧은 반응뿐이라 Q1~Q6 내용이 없음
+
+## 4) 막힌 점
+- 로그인 요구, 캡차, 차단 화면, 앱 설치 유도 화면은 한 번도 나오지 않았습니다.
+- '식수 예측', '발주 영양사', '영양사 엑셀'은 검색 결과가 각각 8건, 8건, 5건뿐이라 30건까지 볼 수 없었습니다.
+- 탭은 하나만 열어서 재사용했고, 작업이 끝난 뒤 닫았습니다.
+</subagent_result>
+
+<subagent_result task_id="ElIGkKHtOiTIR98C" status="idle" model="claude-code/claude-opus-5-5">
+아워홈, 삼성웰스토리, 현대그린푸드, 신세계푸드, 풀무원푸드앤컬처, 동원홈푸드 6곳을 다 봤고 7건을 기록했습니다. 7건 모두 게시글에서 나왔고 리뷰에서는 0건입니다. 비로그인 상태에서는 리뷰 본문이 회사마다 맨 위 1건만 보이고 나머지는 잠겨 있습니다. 캡차, 차단 화면, 로그인 강제 팝업은 없었고 탭은 닫았습니다.
+
+## 1) 회사별 결과
+
+**검색과 리뷰에 공통으로 적용된 사항**
+- 회사 게시글 검색창에 "영양사"를 넣으면 검색어가 자동으로 "<회사명> 영양사"로 바뀝니다. URL은 `/kr/company/<회사>/posts/<회사> 영양사` 형식입니다.
+- 리뷰 직군 필터에 '영양사' 항목은 없습니다. 영양사 리뷰는 대부분 "고객서비스 전문가"로 분류되어 있습니다.
+- 리뷰 제한 문구는 그대로 옮기면 "내 회사 리뷰를 작성하고 전체 리뷰를 확인하세요!"이고, 아래에 "내 회사 리뷰하기" 버튼이 있습니다(누르지 않았습니다). 리뷰 개별 주소로 들어가도 똑같이 잠겨 있습니다.
+- 리뷰는 최신순 1페이지 30건의 제목과 직군을 봤습니다.
+- 게시글 수는 "본 제목 / 연 글 / 기록한 글" 순입니다.
+
+| 회사 | 회사 페이지 URL | 게시글 접근 | 게시글 수 | 리뷰 접근 | 리뷰에서 본 것 |
+|---|---|---|---|---|---|
+| 아워홈 | https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/ | 가능 | 30 / 8 / 4 | 일부만 (본문 1건 외 잠김) | 총 1,283건. 최신순 30건과 '고객서비스 전문가' 필터 30건. 기록 0 |
+| 삼성웰스토리 | https://www.teamblind.com/kr/company/%EC%82%BC%EC%84%B1%EC%9B%B0%EC%8A%A4%ED%86%A0%EB%A6%AC/ | 가능 | 30 / 3 / 0 (절반은 주식게시판 닉네임 '브로콜리 영양사' 글) | 일부만 | 총 670건 중 30건. 기록 0 |
+| 현대그린푸드 | https://www.teamblind.com/kr/company/%ED%98%84%EB%8C%80%EA%B7%B8%EB%A6%B0%ED%91%B8%EB%93%9C/ | 가능 | 30 / 0 / 0 (목록 미리보기까지 봤는데 전부 연봉·발령·채용 문의) | 일부만 | 총 779건 중 30건. 기록 0 |
+| 신세계푸드 | https://www.teamblind.com/kr/company/%EC%8B%A0%EC%84%B8%EA%B3%84%ED%91%B8%EB%93%9C/ | 가능 | 8 (검색 결과 전체) / 2 / 1 | 일부만 | 총 552건 중 30건. 기록 0 |
+| 풀무원푸드앤컬처 | https://www.teamblind.com/kr/company/%ED%92%80%EB%AC%B4%EC%9B%90%ED%91%B8%EB%93%9C%EC%95%A4%EC%BB%AC%EC%B2%98/ | 가능 | 1 / 0 / 0 | 일부만 | 총 31건 중 1페이지 30건. 기록 0 |
+| └ 풀무원 페이지에서 추가 검색 | https://www.teamblind.com/kr/company/%ED%92%80%EB%AC%B4%EC%9B%90/ | 가능 | 19 / 2 / 2 | 보지 않음 | - |
+| 동원홈푸드 | https://www.teamblind.com/kr/company/%EB%8F%99%EC%9B%90%ED%99%88%ED%91%B8%EB%93%9C/ | 가능 | 5 / 0 / 0 (새 관련 글 없음) | 일부만 | 총 439건 중 30건. 기록 0 |
+
+- **풀무원푸드앤컬처:** 별도 페이지가 있습니다(업종 외식/프랜차이즈, 리뷰 31건). 하지만 영양사 검색 결과가 1건뿐이었습니다. 작성자 표시가 보통 "풀무원"이라서 풀무원 페이지도 함께 검색했습니다.
+- **동원홈푸드:** 검색 결과 5건 중 '급식에 대한 개념좀..'은 신세계푸드에서 이미 기록한 글입니다.
+
+## 2) 기록한 글 JSON
+```json
+[
+{"title":"아워홈 영양사 언니 쓴 글 보다 식대 얘기 나와서 열이받내","url":"https://www.teamblind.com/kr/post/아워홈-영양사-언니-쓴-글-보다-식대-얘기-나와서-열이받내-rRNP6Dbo","date":"2022-01-13","shown_company":"LG디스플레이","job":"급식 이용자","setting":"산업체 위탁","evidence":"식대 올렸더니 왜 그릇만 바꾸고 / 댓글: 15000명 근무하는 사업장","topics":["Q5","Q2"],"summary":"식단가가 7천원으로 올랐는데도 고기 반찬과 정량이 줄었다며 이용자가 급식 품질을 비판하는 글.","quote":"지금 식단가 7천원 인데, 적정 식단가가 도대체 얼마야?","comments":"반대 의견: 아워홈 표시 댓글 '인건비만 달에 2천만원', '팀장이 재료비 왤케 많이 썻냐고 사람 쪼는데 어쩌라고'(인건비·식재료값 상승과 재료비 압박). 같은 의견: LG디스플레이 이용자들이 배식량 불만에 동조.","found_by":"아워홈 게시글"},
+{"title":"아워홈 형들한텐 미안한데 인국공 합동청사 구내식당 영양사 진심 짤라야된다고 생각한다","url":"https://www.teamblind.com/kr/post/아워홈-형들한텐-미안한데-인국공-합동청사-구내식당-영양사-진심-짤라야된다고-생각한다-ytpAL3Au","date":"2020-10-05","shown_company":"새회사","job":"급식 이용자","setting":"기타","evidence":"산채비빔밥에 서브메뉴로 빵을 주는건","topics":["Q3","Q5"],"summary":"비빔밥에 빵을 곁들인 탄수화물 위주 식단 구성을 이용자가 비판하는 글.","quote":"산채비빔밥에 서브메뉴로 빵을 주는건 대체 무슨 생각인걸까","comments":"아워홈 표시 댓글 둘: '영양소 밸런스보단 선호도 위주의 식단을 짜기때문에', 그리고 탄단지를 맞추면 부실하다고 욕먹고 빵을 주면 살찐다고 욕먹는다는 내용(영양 균형과 기호도 사이 딜레마).","found_by":"아워홈 게시글"},
+{"title":"무재고 하는 영양사님들 어떠세요?","url":"https://www.teamblind.com/kr/post/무재고-하는-영양사님들-어떠세요-8jip7gi7","date":"2025-11-27","shown_company":"동원홈푸드","job":"알 수 없음","setting":"알 수 없음","evidence":"동원홈푸드 / 현대,아워홈,풀무원 영양사님들","topics":["Q5","기타"],"summary":"무재고 방식과 실사재고 방식의 차이를 다른 위탁사 영양사들에게 묻는 글(재고·발주 관리 방식).","quote":"무재고 시스템 어때요?","comments":"아워홈 '두달전부터 실재고해 옛날이 좋았는데'. 현대그린푸드는 실재고가 관리가 잘되고 '한두달이 재료비맞추고 하느라 힘들지 오히려 편함'. 신세계푸드 '재고실사는 매일매일'. 작성자(동원) '매일 재고조사해서 등록해요'.","found_by":"아워홈 게시글"},
+{"title":"사내 급식업체 최고맛집은?","url":"https://www.teamblind.com/kr/post/사내-급식업체-최고맛집은-B0JHtu8m","date":"2023-01-14","shown_company":"선박해양플랜트연구소","job":"급식 이용자","setting":"알 수 없음","evidence":"지금껏 아래 급식업체 밥먹어봤는데","topics":["Q2","Q5"],"summary":"여러 위탁급식사 밥을 비교하며 어디가 가장 맛있는지 묻는 이용자 글.","quote":"조율없이 아무거나 가져와서 해달라해서 힘들때도 있음","comments":"quote는 현대그린푸드 표시 댓글. 같은 사람 쪽 댓글: 메뉴는 영양사가 개발하기보다 '영도나 인스타에서 그냥 가져다와서 해달라할뿐'. 아워홈 표시 댓글: '중공업은 식단가도 쓰레기에다 인건비 빼면 남는거 없어서'.","found_by":"아워홈 게시글"},
+{"title":"급식에 대한 개념좀..","url":"https://www.teamblind.com/kr/post/급식에-대한-개념좀-oy8J0rQf","date":"2023-02-05","shown_company":"현대그린푸드","job":"알 수 없음","setting":"산업체 위탁","evidence":"그정도 값밖에 안주잖아 고객사야....","topics":["Q5","Q2"],"summary":"밥값에는 인건비와 경비가 포함되어 재료비가 적은데 이용자는 외식 이상을 기대한다고 급식사 쪽 작성자가 호소하는 글.","quote":"우리집이 재료비 3,500원인데 이것도 모지라","comments":"반대 의견: 현대건설 이용자 '7500이나 처받으면서 개쓰레기같이 나오는데'. 같은 의견: 급식사 표시(현대그린푸드·삼성웰스토리·아워홈·CJ프레시웨이) 댓글들이 '7500이 다 식재료비냐', 메인 반찬 추가 요구 클레임, '급식질은 너네 회사가 주는 밥값에 따라'.","found_by":"신세계푸드 게시글"},
+{"title":"풀무원 영양사 어떤가요?","url":"https://www.teamblind.com/kr/post/풀무원-영양사-어떤가요-n2walhfc","date":"04.07","shown_company":"동원홈푸드","job":"영양사","setting":"알 수 없음","evidence":"영양사 싫긴 한데 다른 회사에서도 영양사로","topics":["기타"],"summary":"이직을 고민하는 영양사가 풀무원 근무 여건을 묻는 글. 댓글에 서류 작업과 위생 점검 부담이 나온다.","quote":"쓸데없는 서류 작업 많고 위생 진짜 ㅁㅊ놈들 처럼 봄","comments":"quote는 풀무원 표시 댓글. 다른 풀무원 댓글들은 '업장 바이 업장', '업장마다 강도 겁나 달라요'.","found_by":"풀무원 게시글(풀무원푸드앤컬처 대체 검색)"},
+{"title":"어디서 만들어준 회사밥이 가장 맛있을까?","url":"https://www.teamblind.com/kr/post/어디서-만들어준-회사밥이-가장-맛있을까-pL7aZuc8","date":"2019-09-16","shown_company":"필립모리스","job":"급식 이용자","setting":"알 수 없음","evidence":"많은 곳의 밥을 먹었는데","topics":["Q5"],"summary":"위탁급식사별 회사밥 맛을 투표로 묻는 글. 댓글에서 맛은 식단가에 달렸다는 의견이 나온다.","quote":"식대에 따라 다를듯..","comments":"quote는 넷게임즈 표시 댓글. 같은 의견: CJ프레시웨이 '본인회사 식단가에 따라 다름.', 삼성전기 '삼웰이 평균 단가가 높아서 젤 낫지 싶다'.","found_by":"풀무원 게시글(풀무원푸드앤컬처 대체 검색)"}
+]
+```
+**확인해 둘 점**
+- **무재고 글(job=알 수 없음):** 작성자가 스스로 영양사라고 밝히지 않아서 이렇게 적었습니다.
+- **급식에 대한 개념좀(job=알 수 없음):** 급식사 쪽 직원이지만 영양사라는 직접 근거가 없습니다.
+- **풀무원 영양사 어떤가요(topics=기타):** "서류 작업"이 Q6(보고·결재)에 해당하는지는 판단을 남겨 둡니다.
+- **인국공 글(setting=기타):** 공공기관 청사 구내식당이고, 아워홈 운영이라는 건 제목에서만 짐작됩니다.
+
+## 3) 열었지만 제외한 글 (8건)
+- 아워홈 영양사 (아워홈 일급제 면접 급여)
+- 씨제이 아워홈 현그푸 영양사들 현장 분위기나 처우는 어떤가요
+- 아워홈은 왜 영양사경력직 상시로뽑아요...?
+- 아워홈 영양사 누님들 질문 받아줘!!
+- 삼성웰스토리 영양사한테 너무 모라하지마라 (주식게시판 이야기)
+- 삼성웰스토리 영양사님들께 궁금해요!
+- 삼성웰스토리 영양사VS현대그린푸드 영양사
+- [3만원 상당 보상] 영양사님들 인터뷰 하시고 3만원 상품권 받아가세요~! (마지막 재업입니다!!)
+  - 2023.11.13. 글로, "급식 운영 효율화 웹서비스를 개발하고 있는 스타트업"이 영양사 인터뷰를 모집했습니다. 댓글은 0개입니다. 경쟁 서비스 참고용으로만 남깁니다.
+
+## 4) 막힌 점과 참고 사항
+- **리뷰 잠김:** 회사마다 리뷰 목록 맨 위 1건만 본문이 보이고, 나머지는 "내 회사 리뷰를 작성하고 전체 리뷰를 확인하세요!"로 잠겨 있습니다. 보이던 6건은 모두 영양사·식단 내용이 없었습니다.
+- **'더보기' 시도:** 삼성웰스토리 첫 리뷰에서 '더보기'를 눌렀더니 로그인 요구 없이 펼쳐졌고, 늘어난 내용은 없었습니다.
+- **제목만 보이고 본문은 잠긴 영양사 관련 리뷰:** 기록하지 않았습니다. 리뷰 목록 주소 + 제목입니다.
+  - 아워홈 (리뷰 목록: https://www.teamblind.com/kr/company/%EC%95%84%EC%9B%8C%ED%99%88/reviews)
+    - "영양사 업무로는 최고인 회사" (2026.08.26, 고객서비스 전문가)
+    - "영영사 현장직 점바점" (2025.09.27, 전직원 · 고객서비스 전문가)
+    - "영양사 경력 쌓기 좋은 회사" (2024.03.03)
+  - 풀무원푸드앤컬처 (리뷰 목록: https://www.teamblind.com/kr/company/%ED%92%80%EB%AC%B4%EC%9B%90%ED%91%B8%EB%93%9C%EC%95%A4%EC%BB%AC%EC%B2%98/reviews)
+    - "영양사 모두의 고통이겠지만 위생, 실적, 만족도에 허덕임" (2025.10.22, 전직원 · 환경·안전·보건 전문가)
+    - "왜하는지 모르겠는 쓸데없는 업무가 많음" (2021.12.16, 고객서비스 전문가)
+- **열지 않은 글:** 식대 글 본문에 공유 링크 "영양사 못해먹겠다"(https://kr.teamblind.com/s/XbQHZ4A0)가 있습니다. 미리보기에 '식단가', '위탁사갑질', '끊임없는 손익 취합', '인력 부족'이 보입니다. 담당 범위 밖이라 열지 않았는데, Q2와 Q5에 해당할 가능성이 높습니다.
+</subagent_result>
+Thinking: I've got 22 recorded in total now, counting my own entry, and every search term and company page has been covered, so the search phase is done. The "영양사 못해먹겠다" post is outside what I was told to open, since it didn't come from a search term or a company page, though it is on Blind, so I'll note it as a lead rather than follow it.
+
+I'm going to open the linked post too, since it's on Blind and looks clearly relevant, and I'll mark it as found via a link. Next I'll check every recorded quote against its source page, waiting a couple of seconds between loads, and confirm the company and date for each one, splitting the work over two batches.
+
+
+
+repl(title: '기록 데이터 모으기',
+     code: 'globalThis.recs = [\n' +
+       "{n:'진짜 식단가 줄였나…',u:'https://www.teamblind.com/kr/post/%EC%A7%84%EC%A7%9C-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%A4%84%EC%98%80%EB%82%98%E2%80%A6-xG33bbJ6',q:'어제 오늘 연속으로 왜케 메뉴가 별로지',e:'',c:'삼성카드',d:'2023.01.03'},\n" +
+       "{n:'회사 식단가 6500원..',u:'https://www.teamblind.com/kr/post/%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-6500%EC%9B%90-2hc568wb',q:'진짜 ㅠㅠ밥이 너무하게 나온다',e:'그냥 인당 책정된 식단가를 얘기한거에요',c:'엠이엠씨코리아',d:'07.27'},\n" +
+       "{n:'회사 식단가 6천원이면',u:'https://www.teamblind.com/kr/post/%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-6%EC%B2%9C%EC%9B%90%EC%9D%B4%EB%A9%B4-g7yh6u6b',q:'원래 이렇게 맛없게 나오는건가...ㅠ',e:'',c:'엠이엠씨코리아',d:'02.05'},\n" +
+       "{n:'식단가 자랑',u:'https://www.teamblind.com/kr/post/%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%9E%90%EB%9E%91-%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94-%F0%9F%8D%9A-PEAbfvA5',q:'우선 현대차 식단가(식재료비)는 3500원입니다.',e:'',c:'현대자동차',d:'2023.05.22'},\n" +
+       "{n:'다들 회사 식단가 얼마?',u:'https://www.teamblind.com/kr/post/%EB%8B%A4%EB%93%A4-%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%96%BC%EB%A7%88-0fOzaLXH',q:'우린 3700원 이것도 올해 임단협때 200원 올려준거',e:'',c:'현대자동차',d:'2023.11.03'},\n" +
+       "{n:'각 회사 식단가 비교',u:'https://www.teamblind.com/kr/post/%EA%B0%81-%ED%9A%8C%EC%82%AC-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EB%B9%84%EA%B5%90%ED%95%B4%EB%B4%85%EC%8B%9C%EB%8B%A4-2w5sPsmO',q:'우리회사 1식 원가 3500원',e:'그린푸드',c:'현대자동차',d:'2022.07.16'},\n" +
+       "{n:'우리 회사밥 식단가 얼마같아보여요?',u:'https://www.teamblind.com/kr/post/%EC%9A%B0%EB%A6%AC-%ED%9A%8C%EC%82%AC%EB%B0%A5-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%96%BC%EB%A7%88%EA%B0%99%EC%95%84%EB%B3%B4%EC%97%AC%EC%9A%94-phCOucmb',q:'얼마짜리 밥같아요?',e:'by 신세계푸드',c:'이마트',d:'2024.06.11'},\n" +
+       "{n:'크래프톤 사내식당',u:'https://www.teamblind.com/kr/post/%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4-%EC%82%AC%EB%82%B4%EC%8B%9D%EB%8B%B9-1%EC%9D%B8%EB%8B%B9-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%96%BC%EB%A7%88%EC%95%BC-MmhZKxo6',q:'우리 5천원에서 7천원으로 올랐는데도',e:'',c:'SK하이닉스',d:'2022.08.04'},\n" +
+       "{n:'여러 직장인분들 식단가',u:'https://www.teamblind.com/kr/post/%EC%97%AC%EB%9F%AC-%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%84%EB%93%A4-%EB%B3%B8%EC%9D%B8-%EA%B8%B0%EC%97%85-%EC%8B%9D%EB%8B%A8%EA%B0%80-%EC%95%84%EB%8A%94%EB%B6%84-%EA%B3%84%EC%8B%A0%EA%B0%80%EC%9A%94-z7M7bCLO',q:'제 생각엔 3500원이 너무 낮다 싶은데',e:'현대차는 3500원이에요',c:'현대자동차',d:'2021.05.28'},\n" +
+       "{n:'구내식당이 그렇게 맘에 안드나ㅜ',u:'https://www.teamblind.com/kr/post/%EA%B5%AC%EB%82%B4%EC%8B%9D%EB%8B%B9%EC%9D%B4-%EA%B7%B8%EB%A0%87%EA%B2%8C-%EB%A7%98%EC%97%90-%EC%95%88%EB%93%9C%EB%82%98%E3%85%9C-WdNBGk0B',q:'단가대비 부실하다며 클레임',e:'같은 직종으로 유추해보자면',c:'현대그린푸드',d:'2019.12.26'},\n" +
+       "{n:'임상영양사 언니들 이떠?',u:'https://www.teamblind.com/kr/post/%EC%9E%84%EC%83%81%EC%98%81%EC%96%91%EC%82%AC-%EC%96%B8%EB%8B%88%EB%93%A4-%EC%9D%B4%EB%96%A0-P8iPgQOC',q:'저염 고단백이고, 미음을 위주로 짜라는데',e:'위암환자 식단 짜야눈데',c:'공무원',d:'2018.07.06'},\n" +
+       "{n:'추억 돋는 이야기',u:'https://www.teamblind.com/kr/post/%EC%B6%94%EC%96%B5-%EB%8F%8B%EB%8A%94-%EC%9D%B4%EC%95%BC%EA%B8%B0-1OxOyUTX',q:'손 좀 더 간다 싶은거 다 빼버려 말이돼?',e:'신입 영양사였고 2년차 조리사랑',c:'삼성웰스토리',d:'2021.02.25'},\n" +
+       "{n:'그냥 하소연글',u:'https://www.teamblind.com/kr/post/%EA%B7%B8%EB%83%A5-%ED%95%98%EC%86%8C%EC%97%B0%EA%B8%80-ZhFkpsYZ',q:'지출해야 하는 금액도 모르는 채 일하는 내심정이',e:'나는 공무직 영양사야',c:'인천광역시교육청',d:'2024.01.04'},\n" +
+       "{n:'영양사라는 직업은 왜 존재하는거야?',u:'https://www.teamblind.com/kr/post/%EC%98%81%EC%96%91%EC%82%AC%EB%9D%BC%EB%8A%94-%EC%A7%81%EC%97%85%EC%9D%80-%EC%99%9C-%EC%A1%B4%EC%9E%AC%ED%95%98%EB%8A%94%EA%B1%B0%EC%95%BC-x3cQrOUP',q:'엑셀 랜덤함수로도 식단은 나 죽을때까지 랜덤배치로',e:'',c:'의사',d:'2022.07.19'},\n" +
+       "{n:'아워홈 영양사 언니 쓴 글 보다',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('아워홈-영양사-언니-쓴-글-보다-식대-얘기-나와서-열이받내-rRNP6Dbo'),q:'지금 식단가 7천원 인데, 적정 식단가가 도대체 얼마야?',e:'식대 올렸더니 왜 그릇만 바꾸고',c:'LG디스플레이',d:'2022.01.13'},\n" +
+       "{n:'인국공 합동청사',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('아워홈-형들한텐-미안한데-인국공-합동청사-구내식당-영양사-진심-짤라야된다고-생각한다-ytpAL3Au'),q:'산채비빔밥에 서브메뉴로 빵을 주는건 대체 무슨 생각인걸까',e:'영양소 밸런스보단 선호도 위주의 식단을 짜기때문에',c:'새회사',d:'2020.10.05'},\n" +
+       "{n:'무재고 하는 영양사님들',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('무재고-하는-영양사님들-어떠세요-8jip7gi7'),q:'무재고 시스템 어때요?',e:'현대,아워홈,풀무원 영양사님들',c:'동원홈푸드',d:'2025.11.27'},\n" +
+       "{n:'사내 급식업체 최고맛집은?',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('사내-급식업체-최고맛집은-B0JHtu8m'),q:'조율없이 아무거나 가져와서 해달라해서 힘들때도 있음',e:'지금껏 아래 급식업체 밥먹어봤는데',c:'선박해양플랜트연구소',d:'2023.01.14'},\n" +
+       "{n:'급식에 대한 개념좀..',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('급식에-대한-개념좀-oy8J0rQf'),q:'우리집이 재료비 3,500원인데 이것도 모지라',e:'그정도 값밖에 안주잖아 고객사야',c:'현대그린푸드',d:'2023.02.05'},\n" +
+       "{n:'풀무원 영양사 어떤가요?',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('풀무원-영양사-어떤가요-n2walhfc'),q:'쓸데없는 서류 작업 많고 위생 진짜 ㅁㅊ놈들 처럼 봄',e:'영양사 싫긴 한데 다른 회사에서도 영양사로',c:'동원홈푸드',d:'04.07'},\n" +
+       "{n:'어디서 만들어준 회사밥',u:'https://www.teamblind.com/kr/post/'+encodeURIComponent('어디서-만들어준-회사밥이-가장-맛있을까-pL7aZuc8'),q:'식대에 따라 다를듯..',e:'많은 곳의 밥을 먹었는데',c:'필립모리스',d:'2019.09.16'},\n" +
+       '];\n' +
+       'globalThis.vres = [];\n' +
+       "globalThis.norm = s => s.replace(/\\s+/g,'');\n" +
+       'for (const r of recs.slice(0,11)) {\n' +
+       '  await page.goto(r.u); await sleep(2200);\n' +
+       '  const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "    const title = [...document.querySelectorAll('main h1')].find(h=>!h.querySelector('a'))?.innerText || '';\n" +
+       "    const i = t.indexOf(title); let j = t.indexOf('추천 글', i); if (j<0) j = i+12000;\n" +
+       "    return {title, head: t.slice(i, i+120).replace(/\\s+/g,' '), b: t.slice(i, j)}; });\n" +
+       '  r.body = body.b;\n' +
+       "  vres.push([r.n, body.title?'OK':'NOTITLE', norm(body.b).includes(norm(r.q)), r.e? norm(body.b).includes(norm(r.e)):'-', body.head.includes(r.c), body.head.includes(r.d), body.head]);\n" +
+       '}\n' +
+       'vres.forEach(v=>console.log(JSON.stringify(v)));') [toolu_01KuuewQa6KTnXFsYg49XYBZ]
+
+ > ["진짜 식단가 줄였나…","OK",true,"-",true,true,"진짜 식단가 줄였나… 삼성카드 · l********* 작성일 2023.01.03. 조회수 49 북마크 메뉴 더보기 어제 오늘 연속으로 왜케 메뉴가 별로지 고기도 별로 없어 외모·직장 다 갖춘 직장인과 소개"]
+["회사 식단가 6500원..","OK",true,true,true,true,"회사 식단가 6500원.. 엠이엠씨코리아 · b***** 작성일 07.27 조회수 33 댓글 8 북마크 메뉴 더보기 진짜 ㅠㅠ밥이 너무하게 나온다 외모·직장 다 갖춘 직장인과 소개팅하러 가기💛 by 블릿"]
+["회사 식단가 6천원이면","OK",true,"-",true,true,"회사 식단가 6천원이면 엠이엠씨코리아 · b***** 작성일 02.05 조회수 61 댓글 7 북마크 메뉴 더보기 원래 이렇게 맛없게 나오는건가...ㅠ 외모·직장 다 갖춘 직장인과 소개팅하러 가기💛 by "]
+["식단가 자랑","OK",true,"-",true,true,"식단가 자랑 해주세요~~ 🍚 현대자동차 · l********* 작성일 2023.05.22. 조회수 1,203 댓글 23 북마크 메뉴 더보기 우선 현대차 식단가(식재료비)는 3500원입니다. * 아침밥은 9"]
+["다들 회사 식단가 얼마?","OK",true,"-",true,true,"다들 회사 식단가 얼마? 현대자동차 · !******* 작성일 2023.11.03. 조회수 181 댓글 1 북마크 메뉴 더보기 우린 3700원 이것도 올해 임단협때 200원 올려준거 공식 APPLE 브랜드"]
+["각 회사 식단가 비교","OK",true,true,true,true,"각 회사 식단가 비교해봅시다 현대자동차 · i******** 작성일 2022.07.16. 조회수 463 댓글 14 북마크 메뉴 더보기 우리회사 1식 원가 3500원 군인 1식 원가 4333원 형님들의 회"]
+["우리 회사밥 식단가 얼마같아보여요?","OK",true,true,true,true,"우리 회사밥 식단가 얼마같아보여요? 이마트 · 이***** 작성일 2024.06.11. 조회수 237 댓글 19 북마크 메뉴 더보기 얼마짜리 밥같아요? by 신세계푸드 외모·직장 다 갖춘 직장인과 소개팅"]
+["크래프톤 사내식당","OK",false,"-",false,false,""]
+["여러 직장인분들 식단가","OK",true,true,true,true,"여러 직장인분들 본인 기업 식단가 아는분 계신가요? 현대자동차 · l******** 작성일 2021.05.28. 조회수 440 댓글 11 북마크 메뉴 더보기 본인 회사 식단가 아는 분들 공유 부탁드립니다 현"]
+["구내식당이 그렇게 맘에 안드나ㅜ","OK",true,true,true,true,"구내식당이 그렇게 맘에 안드나ㅜ 현대그린푸드 · !******** 작성일 2019.12.26. 조회수 1,064 댓글 23 북마크 메뉴 더보기 양이 적다고 클레임.(계약비 초과사용 중) 국이 차갑다고 클레임"]
+["임상영양사 언니들 이떠?","OK",true,true,true,true,"임상영양사 언니들 이떠? 공무원 · 선********* 작성일 2018.07.06. 조회수 1,312 댓글 1 북마크 메뉴 더보기 위암환자 식단 짜야눈데 혹시 어케 짜고 있는지 공유해줄 언니나 횽들 잇으면 "]
+Thinking: I'm checking whether "by 신세계푸드" belongs to the post body or is just a byline, since other posts pair "by" with an ad line like the matchmaking one.
+
+I'm weighing whether "by 신세계푸드" is the author's byline or part of the body, since the ad lines on other posts sit after "by" and this one comes before the ad text. It probably belongs to the body, but I'm not sure, and even then 이마트 and 신세계푸드 are in the same group, so I'll leave the setting as 알 수 없음 and keep the evidence noted. The title also doesn't match because it contains a link, which is something I'll check separately.
+
+
+
+repl(title: '나머지 글 원문 대조',
+     code: 'const vres2=[];\n' +
+       'for (const r of [recs[7], ...recs.slice(11)]) {\n' +
+       '  await page.goto(r.u); await sleep(2200);\n' +
+       '  const body = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "    const h = [...document.querySelectorAll('main h1')].find(h=>!h.closest('header') && !/블라인드 - 직장인/.test(h.innerText));\n" +
+       "    const title = h?.innerText || '';\n" +
+       "    const i = Math.max(0, t.indexOf(title)); let j = t.indexOf('추천 글', i); if (j<0) j = i+12000;\n" +
+       "    return {title, head: t.slice(i, i+120).replace(/\\s+/g,' '), b: t.slice(i, j)}; });\n" +
+       '  r.body = body.b;\n' +
+       "  vres2.push([r.n, norm(body.b).includes(norm(r.q)), r.e? norm(body.b).includes(norm(r.e)):'-', body.head.includes(r.c), body.head.includes(r.d), body.head]);\n" +
+       '}\n' +
+       'vres2.forEach(v=>console.log(JSON.stringify(v)));') [toolu_01DKsfZu8eexhuFjPzPQ39sy]
+
+ > ["크래프톤 사내식당",true,"-",true,true,"크래프톤 사내식당 1인당 식단가 얼마야? SK하이닉스 · h******* 작성일 2022.08.04. 조회수 805 댓글 10 북마크 메뉴 더보기 우리 5천원에서 7천원으로 올랐는데도 밥 존나 별로라 스트"]
+["추억 돋는 이야기",true,true,true,true,"추억 돋는 이야기 삼성웰스토리 · v******** 작성일 2021.02.25. 조회수 1,449 댓글 6 북마크 메뉴 더보기 내가 신입일 때 이야기야 10년전 얘기인데 잠도 안오고 해서 몇 자 적어봐 신"]
+["그냥 하소연글",true,true,true,true,"그냥 하소연글 인천광역시교육청 · 신******* 작성일 2024.01.04. 조회수 848 댓글 6 북마크 메뉴 더보기 안녕? 나는 공무직 영양사야 내가 글을 쓰면 특정되어서 어딘지 금방 알려지겠지만 그냥"]
+["영양사라는 직업은 왜 존재하는거야?",true,"-",true,true,"영양사라는 직업은 왜 존재하는거야? 의사 · 어******* 작성일 2022.07.19. 조회수 884 댓글 62 북마크 메뉴 더보기 비타민이라는 개념이 생긴지 100년정도되고 영양에 대한 개념이 이제 거의"]
+["아워홈 영양사 언니 쓴 글 보다",true,true,true,true,"아워홈 영양사 언니 쓴 글 보다 식대 얘기 나와서 열이받내 LG디스플레이 · m******** 작성일 2022.01.13. 조회수 2,465 댓글 130 북마크 메뉴 더보기 지금 식단가 7천원 인데, 적정 "]
+["인국공 합동청사",true,true,true,true,"아워홈 형들한텐 미안한데 인국공 합동청사 구내식당 영양사 진심 짤라야된다고 생각한다 새회사 · 믿** 작성일 2020.10.05. 조회수 1,201 댓글 4 북마크 메뉴 더보기 산채비빔밥에 서브메뉴로 빵을 "]
+["무재고 하는 영양사님들",true,true,true,true,"무재고 하는 영양사님들 어떠세요? 동원홈푸드 · i********* 작성일 2025.11.27. 조회수 1,166 댓글 8 북마크 메뉴 더보기 현대,아워홈,풀무원 영양사님들 무재고 시스템 어때요? 실사재고 "]
+["사내 급식업체 최고맛집은?",true,true,true,true,"사내 급식업체 최고맛집은? 선박해양플랜트연구소 · 행* 작성일 2023.01.14. 조회수 6,113 댓글 39 북마크 메뉴 더보기 지금껏 아래 급식업체 밥먹어봤는데 삼성웰스토리(삼성), 아워홈(LG), 포"]
+["급식에 대한 개념좀..",true,true,true,true,"급식에 대한 개념좀.. 현대그린푸드 · q***** 작성일 2023.02.05. 조회수 4,104 댓글 70 북마크 메뉴 더보기 우리나라 사람들 급식에 대한 이해도좀 높여줘라.. 밖에서 사먹는 외식 생각하고"]
+["풀무원 영양사 어떤가요?",true,true,true,true,"풀무원 영양사 어떤가요? 동원홈푸드 · d****** 작성일 04.07 조회수 779 댓글 6 북마크 메뉴 더보기 이직 생각 중인데 하 영양사 싫긴 한데 다른 회사에서도 영양사로 한번 일해봐야 알 것 같아서"]
+["어디서 만들어준 회사밥",true,true,true,true,"어디서 만들어준 회사밥이 가장 맛있을까? 필립모리스 · 꿈***** 작성일 2019.09.16. 조회수 3,705 댓글 8 북마크 메뉴 더보기 많은 곳의 밥을 먹었는데 어느곳이 가장맛있을까? 형들 생각은? "]
+Thinking: I'm checking a few of the judgment calls. One is the job label on the cafeteria question, which I'm tracing back to the "같은 직종으로 유추해보자면" line in the reply to "영양사가 문제야?". The setting for the airport-corporation case looks right as a public agency cafeteria.
+
+I'm double-checking the job and setting labels on a few of the cases. The 영양사 tag on the cafeteria question rests on the "같은 직종으로 유추해보자면" line, so I'll trace that back to its context. I also want to confirm the 15000명 figure in the Hourhome post and the 고객사 line in the 급식 개념 post, and open the Blind thread to check its contents.
+
+
+
+repl(title: '판단 근거 문맥 확인 및 추가 글 열기',
+     code: "const ctx = (r, kw, w=120) => { const b=r.body.replace(/\\s+/g,' '); const i=b.indexOf(kw); return i<0?'(없음)':b.slice(Math.max(0,i-w), i+w); };\n" +
+       "console.log('A', ctx(recs[9], '같은 직종'));\n" +
+       "console.log('B', ctx(recs[9], '계약시'));\n" +
+       "console.log('C', ctx(recs[14], '15000'));\n" +
+       "console.log('D', ctx(recs[18], '고객사야'));\n" +
+       "console.log('E', ctx(recs[15], '선호도'));\n" +
+       "console.log('F', ctx(recs[6], 'by 신세계푸드',60));\n" +
+       "await page.goto('https://kr.teamblind.com/s/XbQHZ4A0'); await sleep(2500);\n" +
+       'console.log(page.url());\n' +
+       'const nb = await page.evaluate(() => { const t = document.body.innerText;\n' +
+       "    const h = [...document.querySelectorAll('main h1')].find(h=>!/블라인드 - 직장인/.test(h.innerText));\n" +
+       "    const title = h?.innerText || '';\n" +
+       "    const i = Math.max(0, t.indexOf(title)); let j = t.indexOf('추천 글', i); if (j<0) j = i+12000;\n" +
+       "    return t.slice(i, j).replace(/\\n{2,}/g,'\\n'); });\n" +
+       'console.log(nb);') [toolu_01M292PhsEFAPkAy6eSUurpL]
+
+ > A 케 샐러드같은 간단한게 나가. 밥반찬 나가면 양식이랑 한식 안 어울린다고 클레임이 들어오고.. 일품면의 경우 부가재료를 빵빵하게 넣어 남은 식재료비가 별로 없어. 간단히 내는거지. 빨빨빨 조합은.. 잘못이지ㅜ 다만 같은 직종으로 유추해보자면 닭 싫어하는(잡내난다고 시러하거나 월빙중시) 중년여성이나 50대이상 남성을 위해 호불호 크게없는 국민찌개 김치찌개가 들어간게 아닌가싶어.... 그래도 소고기무국같은 맑은탕이 좋긴 했겠지..
+B 다양하지 않아 클레임(닭 돼지 생선 튀김.. 가성비 위주 식재료로😶 ) 등등등 클레임은 셀 수없이 많고... 나한테 와서 어디어디 학교 영양사가 횡령한거 뉴스나왔어 하는 고객님은 무슨 심보.. 고객님들 구내식당은 계약시 식재료비 인건비 이익비율까지 결정해요.(뭐.. 안지키는데도 있지만.. 일단 난 아냐...😏) 여러번 클레임 걸었을 때 이루어지지 않는다면~ 회사에서 고객님들 식대 아끼려고 단가 낮게잡은거니 회사로 식단가 올
+C 22.01.13. 좋아요수 4 LG디스플레이 · l******** 뭔소리? 자리 임대료량 사업장에서 발생하는 기타 전기,수돗세 등 일부인지 전액인지 회사에서 부담하고 있는데 그리고 아워홈 근무 인원 몇명이나 된다고 15000명 근무하는 사업장에서 7천원 중에 인건비 포션이 대체 얼마나 갉아먹는다는거야 작성일 2022.01.14. 좋아요수 6 아워홈 · i********* 인건비 포지션이 얼마나 갉아먹는다니.... 진짜 말잇못이
+D 말까 하는데도 많은데 왜 우리는 국밥도 주고 국수도 주고 고기도 주고 다 퍼줘야하냐.. 우린 뭐로 남겨살아... 우리도 장사하는 사람들인데.. ㅠ.ㅡ 사실 급식 일하려고 한끼 때우는거잖아.. 그정도 값밖에 안주잖아 고객사야.... 여러분들이 주는 돈 = 재료비라고 생각하는 사람들도 많은데 밥값안에 인건비 경비 포함 된 거에요.. 우리집이 재료비 3,500원인데 이것도 모지라 마트 가서 과자값 올랐다면서 사는것도 벌벌 떨면서 우
+E 지 밸런스인가... 와우회원은 로켓프레시 신선식품 새벽배송 좋아요 2 댓글 4 카카오톡 페이스북 트위터 링크복사 퍼가기 댓글 4 추천순 댓글을 남겨주세요. 아워홈 · 느** 다함께 탄탄탄~ 솔직히 영양소 밸런스보단 선호도 위주의 식단을 짜기때문에 그정돈 걍 이해해라 뭘 짜른다고까지 하냐 작성일 2020.10.25. 좋아요수 1 대댓글 대댓글 메뉴 더보기 아워홈 · l******* 왜그래.... 나도 플러스메뉴로 빵 구워서 마니
+F  이***** 작성일 2024.06.11. 조회수 237 댓글 19 북마크 메뉴 더보기 얼마짜리 밥같아요? by 신세계푸드 외모·직장 다 갖춘 직장인과 소개팅하러 가기💛 by 블릿 와우회원은 로켓프레시 신선식품 새
+https://www.teamblind.com/kr/post/XbQHZ4A0?utm_source=share&utm_medium=normal&from=share_link
+블라인드 기업서비스
+블라인드 - 직장인 기업 연봉, 이직 커리어
+Blind LOGO
+Blind BI
+홈
+채널
+기업 리뷰
+AD
+검색
+로그인
+찾을 수 없는 페이지 입니다
+요청하신 페이지가 사라졌거나, 잘못된 경로를 이용하셨어요!
+메인으로 이전 페이지로
+blind
+서비스 소개
+이용약관
+디렉토리
+개인정보 처리방침
+인재채용
+신고가이드
+직업정보제공사업 신고번호 : J1200020230022
+© 2026 Teamblind Inc.
+Thinking: The linked post no longer loads, so I'll note that and work from what's left. The author's "같은 직종으로 유추해보자면" is vague, but the comment about customers reporting a 영양사's embezzlement suggests they work as a 영양사. That's still an inference rather than a direct statement, so I'll treat the job as a judgment and phrase the evidence that way.
+
+I'm second-guessing whether to keep the job as 영양사, since the "같은 직종" line is only an inference. It reads as the author placing themselves in the same occupation as the 영양사 in the news, so I'll keep it and note the basis in the reasoning section. The setting is still 산업체 위탁, given the external catering company and the 15,000-person workplace.
+
+Now I'm tallying how many sources I opened in each category, plus the one dead link, and checking the 1000원 post against my own record. The total comes to 32 or 33 depending on whether the dead link counts, and the C-group count is still being worked out.
+
+I'm tallying the job and setting for each of the 22 records now. Most of them have no clear setting, while the 각 회사 and 이마트 entries point to 산업체 위탁.
+
+I'm still tallying the job and setting for each record, and most of them have no clear setting. The 구내식당 and 추억 돋는 entries point to 산업체 위탁, while the 하소연 one looks like a school.
+
+Now I'm finishing the tally of each record's job and setting. Most of the 22 entries are diner-side or unclear, with the 영양사 entries split between 산업체 위탁, 학교, and unknown.
+
+Now I'm going over the remaining tallies: the 병원 and 알 수 없음 records, then checking the company counts that are still being sorted.
+
+Now I'm checking the company counts: 현대자동차 appears in five records, 엠이엠씨코리아 and 현대그린푸드 in two each, and the rest once each, which brings the total back to 22.
+
+I'm tallying the records by job and setting, and the numbers add up to 22 with the nine entries of 급식 이용자 and 알 수 없음 as the largest group. Next I'm sorting the topics, where Q5 covers 20 records and Q2 covers six, and I'm unsure whether the hospital record really belongs under Q2 since the 저염 requirement may fit Q3 better.
+
+I'm settling the topic counts now: Q5 stays as the main group, Q2 drops to five, and the hospital record moves to Q3 since the 저염 requirement is a nutrient target. The 1000원 post's customer-request line still fits Q2, and the 하소연 record stays under 기타 as a paperwork issue rather than a report category. Next I'll pull out the top five complaints, starting with the food-cost limit.
+
+Now I'm going through the top complaints, with the food-cost limit and the clients' demands for more menu items showing up most often across the records.
+
+I'm adding the last pieces to the record: the document and hygiene burden from entries 14 and 21, and a note that the reviews are locked and a competitor's interview post is worth mentioning. I'll keep each summary to one sentence and fill in the evidence column with short verbatim quotes or the company name. The LG디스플레이 commenter's "15000명" line may not be from the author, so I'll check that before using it.
+
+I'm checking the remaining evidence quotes now, starting with whether "고객사 사장님" actually appears in entry 13, since that's the basis for its 산업체 위탁 setting. I'll also confirm the "그린푸드" mention in entry 6, then close the tab.
+
+I'm checking whether the "고객사 사장님" line actually shows up in entry 13, since the 산업체 위탁 setting depends on it. I'll also confirm the "그린푸드" mention in entry 6 before I close the tab.
+
+
+
+repl(title: '남은 근거 문구 확인',
+     code: "console.log(ctx(recs[11],'고객사 사장님',80));\n" +
+       "console.log(ctx(recs[11],'식수',80));\n" +
+       "console.log(ctx(recs[5],'그린푸드',80));\n" +
+       "console.log(ctx(recs[17],'영도나',80));\n" +
+       "console.log(ctx(recs[16],'재료비맞추고',80));\n" +
+       'await closeTab(page);') [toolu_01C2RuxXzWhGDBjKhdMU7gaf]
+
+ > 없을 때 였는데 한번은 밥담당 웰프로님이 밥 취사를 안눌러서 한솥 밖에 못나가고 나머지 생쌀이라 배식시작 5분만에 배식 중단되고 꼬였는데 마침 고객사 사장님이 올라온거야 근데 그 자리에서 조리사가 영양사가 식수 예측을 잘못해서 그렇다고 둘러댔어^^... 밥짓고 다시 배식 시작하고 일마감
+솥 밖에 못나가고 나머지 생쌀이라 배식시작 5분만에 배식 중단되고 꼬였는데 마침 고객사 사장님이 올라온거야 근데 그 자리에서 조리사가 영양사가 식수 예측을 잘못해서 그렇다고 둘러댔어^^... 밥짓고 다시 배식 시작하고 일마감 했을 때 식수 예측 정확도 99% 나오더라 갈릭스노윙볶음밥에 
+식원가 3500원? 업체가 어디야? 작성일 2022.07.16. 좋아요수 좋아요 대댓글 3 메뉴 더보기 현대자동차 · i******** 작성자 그린푸드 작성일 2022.07.16. 좋아요수 좋아요 자이스코리아 · 페*** 3500원이 가능한 원가엿구나 작성일 2022.07.17. 좋아요
+ 역량 자체가 웰스토리가 젤 뛰어난거같은데...풀무원이 젤나은경우도 있네 글고 잘모르는것 같아서 그래 영양사들이 뭔가 개발하니 하는건 잘 없어 영도나 인스타에서 그냥 가져다와서 해달라할뿐… 작성일 2023.01.15. 좋아요수 5 대댓글 1 메뉴 더보기 현대그린푸드 · i********
+야해서 실재고랑 다르니 더 냉장냉동고에 신경쓰게 되더라고요 작성일 2025.11.28. 좋아요수 1 현대그린푸드 · i******** 한두달이 재료비맞추고 하느라 힘들지 오히려 편함 ~~ 작성일 2025.11.28. 좋아요수 1 대댓글 1 메뉴 더보기 동원홈푸드 · i********* 
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+Thinking: I'm checking a commenter's note about #19, where the 현대그린푸드 commenter seems to say that 영양사 don't build anything themselves and just pull ready-made material from 영도 or Instagram and ask for it to be adapted.
+
+Now I'm recounting the topic assignments: Q2 doesn't hold up for the comment about menus pulled from 영도 or Instagram without coordination, so I'm moving that note to Q1 and Q5 and recalculating the counts for each category.
+
+
+exit=0

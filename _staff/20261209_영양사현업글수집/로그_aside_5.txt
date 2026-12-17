@@ -1,0 +1,1072 @@
+created new session: rM1SwWLwFYHWEU9O
+Thinking: The user wants this run to go unattended, so I'll skip the plan-and-approve step and go ahead. Four subagents, one per site, but they can't open pages at the same time, so I need to work out how to sequence them.
+
+Sequential probing is the safer route here: I'll check which sites are searchable and blocked before committing to a split, and I'm considering pairing two of the smaller sites under one subagent to cut the count down.
+
+
+
+repl(title: '사이트 검색 가능 여부 확인',
+     code: "const q = encodeURIComponent('위탁급식 영양사');\n" +
+       'const urls = {\n' +
+       ' theqoo: `https://theqoo.net/index.php?mid=total&filter_mode=normal&search_target=title_content&search_keyword=${q}`,\n' +
+       ' instiz: `https://www.instiz.net/popup_search.htm?id=&k=${q}`,\n' +
+       ' pann: `https://pann.nate.com/search/talk?q=${q}`,\n' +
+       ' jobkorea: `https://www.jobkorea.co.kr/Search/?stext=${q}`,\n' +
+       ' brunch: `https://api.brunch.co.kr/v1/search/article?q=${q}&page=1&pageSize=20&highlighter=n&escape=y&sortBy=accu`,\n' +
+       '};\n' +
+       'for (const [k,u] of Object.entries(urls)) {\n' +
+       "  try { const r = await fetch(u); const t = await r.text(); console.log(k, r.status, t.length, t.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,600)); } catch(e){ console.log(k,'ERR',e.message); }\n" +
+       '  await sleep(2000);\n' +
+       '}')
+
+ > theqoo 403 21253  더쿠 - 보안 검사중 * { margin: 0; box-sizing: border-box; } body { display: flex; flex-direction: column; padding: 0; width: 100vw; height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", helvetica, "Apple SD Gothic Neo", sans-serif; } header { display: flex; justify-content: center; align-items: center; height: 50px; background-color: #375472; padding: 10px; } header > a { display: flex; align-items: center; text-decoration: none; color: #fff; gap: 10px; height: 30px; } header > a > img { max-height: 100%; } header > a > span { font-size: 16px; font-weight: bold; di
+instiz 200 575993  인스티즈(instiz) 위탁급식 영양사 검색 결과 html { overflow-y:scroll; } --> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-BWLLNQC3F5'); var dark_fix_comments=1; dark_auto_init(); var imgurl='//www.instiz.net/sw.php?id=&no='; var pno=''; var is_index=''; var memsound=''; var copyrights='1000'; var favor_timer; var memlevel='10'; var memaddr='70903bbf7f331434fd6bd39a106ad952'; var memcovercolor='14bf68'; var memno='0'; if(!GetCookie('usefixed_cookie')) $('#menuall').css('position','fixed'); 상세 검색 카테고리 기간 시간순 조회순 좋아요순 댓글순 스크랩순 ~ 
+pann 200 51242  위탁급식 영양사 검색결과 | 네이트 판 var j$ = jQuery.noConflict(); // (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-MQQQW3MM'); function searchThumbError(obj) { j$(obj).hide(); } // = 0) { alert("여성만 글쓰기가 가능한 카테고리입니다."); } else if ('F' === '' && manChannel.indexOf(cateCd) >= 0) { alert("남성만 글쓰기가 가능한 카테고리입니다."); } else if ('' ==
+jobkorea 200 357168  &#x27;위탁급식 영양사&#x27; 관련 📢 채용공고 | 총 54건의 검색결과 Skip to main content 회원가입/로그인 기업 서비스 채용정보 기업정보 직무 지역 경력 기업형태 학력 고용형태 조건추가 My 검색 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"채용 검색","item":"https://www.jobkorea.co.kr/Search"},{"@type":"ListItem","position":2,"name":"위탁급식 영양사","item":"https://www.jobkorea.co.kr/Search?stext=%EC%9C%84%ED%83%81%EA%B8%89%EC%8B%9D%20%EC%98%81%EC%96%91%EC%82%AC"}]} 총 54 건 합격축하금만 보기 관련도순 스크랩 [채용공고] 본사 위탁사업부 영양사 모집 센텀FS 경기 하남시 음식료·외식·프랜차이즈, 사무담당자, 영양사 연봉 2,900~3,300만원 즉시 지원 경력무관 • 음료/간식 지원 , 차량유지비 ,
+brunch 200 119640 {"desc":"OK","code":200,"title":"","extra":"","data":{"query":"위탁급식 영양사","list":[{"id":null,"version":null,"no":1764,"userId":"1eCu","userName":null,"status":"publish","magazineNo":0,"magazineAddress":null,"magazineAddressUri":null,"magazineArticleId":0,"magazineTitle":null,"magazineStatus":null,"magazineType":null,"brunchbookSerialStatus":null,"magazineCoverImage":null,"commentWritable":false,"commentCount":0,"donationCommentCount":0,"donationCommentNoJson":null,"donationCommentList":null,"donationTotalAmount":0,"likeCount":0,"title":"한국 병원의 입원환자 식사 관리 체계와 정책","subTitle":null,"contentSummary"
+Thinking: I'm checking theqoo, which returned a 403 "security check" page to the fetch call, so I'll try it in the browser tab and stop to report if a captcha-style challenge comes up. For Jobkorea, the search only turns up job postings, so I still need to find the Q&A section, which I'll look for later.
+
+
+
+repl(title: '더쿠 브라우저 접속 확인',
+     code: 'await openTab(urls.theqoo);\n' +
+       'await sleep(4000);\n' +
+       'const s1 = await snapshot(page);\n' +
+       'console.log(s1.tree.slice(0,3000));') [toolu_0199TX3Hk5924C8Gj3Q8kaGA]
+
+ > [system][warning] DO NOT cut a snapshot with slice() - you're hiding important context from it. Print it whole with console.log(s); a long snapshot is truncated for you, with a notice.
+
+✔︎ Opened a new tab and set it active: tabs[0], page → 더쿠 - 전체 (https://theqoo.net/index.php?mid=total&filter_mode=normal&search_target=title_content&search_keyword=%EC%9C%84%ED%83%81%EA%B8%89…)
+- title: "더쿠 - 전체" [url=https://theqoo.net/index.php?mid=total&filter_mode=normal&search_target=title_content&search_keyword=%EC%9C%84%ED%83%81%EA%B8%89…]
+- banner:
+  - heading "theqoo" [level=1]:
+    - link "theqoo" [ref=e1]:
+      - image "theqoo"
+  - navigation:
+    - link "전체" [ref=e2]
+    - link "HOT" [ref=e3]
+    - link "스퀘어" [ref=e4]
+    - link "뷰티" [ref=e5]
+    - link "일상토크" [ref=e6]
+    - link "케이돌토크" [ref=e7]
+    - link "드영배" [ref=e8]
+    - link "운세" [ref=e9]
+    - link "덬딜" [ref=e10]
+    - link "이벤트" [ref=e11]
+  - link "로그인" [ref=e12]
+  - text: ""
+  - form:
+    - textbox "게시판 찾기" [ref=e13] [placeholder="게시판 찾기"]
+  - list:
+    - listitem
+  - link "내 즐겨찾기 관리" [ref=e14]: " 내 즐겨찾기 관리"
+- navigation: "29,647명"
+- heading "카테고리" [level=2]:
+  - link "카테고리" [ref=e15]: "전체  카테고리"
+- table:
+  - text: "번호\n		 게시판				 제목\n				 날짜\n	 조회				\n			\n			\n							\n					\n		 \n	공지"
+  - link "전체" [ref=e16]
+  - link "◤필독◢ [로그인 보안 강화] (인증메일 안오면 스팸함확인)" [ref=e17]
+  - text: "07.13						\n	 2,500,119					\n					\n					\n		 \n	공지"
+  - link "전체" [ref=e18]
+  - link "[🚨필독🚨] 비밀번호 변경 권장 (26.08.30 아이디 판매 유도관련 추가)" [ref=e19]
+  - text: "24.04.09						\n	 15,249,640					\n					\n					\n		 \n	공지"
+  - link "전체" [ref=e20]
+  - link "공지가 길다면 한번씩 눌러서 읽어주시면 됩니다." [ref=e21]
+  - text: "23.11.01						\n	 15,536,412					\n					\n					\n		 \n	공지"
+  - link "전체" [ref=e22]
+  - link "◤더쿠 이용 규칙◢ [260812 기사뉴스 저작권법 침해 강력 제재]" [ref=e23]
+  - text: "20.04.29						\n	 39,119,992					\n					\n				\n	\n						 \n		155295796"
+  - link "재팬" [ref=e24]
+  - link "야가미는 아직 애긴데" [ref=e25]
+  - text: "\n							\n						\n		13:24						\n	 0					\n						 \n		155295795"
+  - link "케이돌토크" [ref=e26]
+  - link "화환이든 트럭이든 갠적으로 주어불문 선 넘을대로 넘었다고 생각해서" [ref=e27]
+  - text: "13:24						\n	 0					\n						 \n		155295794"
+  - link "BL" [ref=e28]
+  - link "여기서 하는 겜이 옵치느낌이야 롤기반이야?" [ref=e29]
+  - text: "13:24						\n	 0					\n						 \n		155295793"
+  - link "케이돌토크" [ref=e30]
+  - link "일본남자들은 쓰리피스도 꽤 입는것같음" [ref=e31]
+  - text: "13:24						\n	 1					\n						 \n		155295792"
+  - link "일상토크" [ref=e32]
+  - link "씨발 아짐마들 많은 회사 다니는데 아주 젊은애들만 들어오면 소설을 쓴다" [ref=e33]
+  - text: "13:24						\n	 0					\n						 \n		155295791"
+  - link "국내야구" [ref=e34]
+  - link "내년에도 빌라가 마음껏 손키스를 할수있길 ദ്ദി૮₍⸝⸝ʚ̴̶̷ ᴥ ʚ̴̶̷⸝⸝‬₎ა" [ref=e35]
+  - text: "13:24						\n	 6					\n						 \n		155295790"
+  - link "드영배" [ref=e36]
+  - link "김보라도 계속 나와?" [ref=e37]
+  - text: "13:24						\n	 8					\n						 \n		155295789"
+  - link "일상토크" [ref=e38]
+  - link "ㄴㅈㅅ 계약 끝나면 다시 5인조 될거같음?" [ref=e39]
+  - link "2" [ref=e40]
+  - text: "13:24						\n	 12					\n						 \n		155295788"
+  - link "케이돌토크" [ref=e41]
+  - link "슴 트럭도 고소한대???" [ref=e42]
+  - text: "13:24						\n	 13					\n						 \n		155295787"
+  - link "일상토크" [ref=e43]
+  - link "불호글도 못참을거면 더쿠왜하는지모르겠긴함" [ref=e44]
+  - text: "13:24						\n	 6					\n						 \n		155295786"
+  - link "일상토크" [ref=e45]
+  - link "근데 전세계적으로 정보 다 털리는것 같더라" [ref=e46]
+  - text: "13:24						\n	 3					\n						 \n		155295785"
+  - link "일상토크" [ref=e47]
+  - link "애착빤스
+Thinking: The security check passed on its own, so the browser is through. The search parameter didn't take effect on the "total" view, which still shows everything. Theqoo may only allow search within specific boards, and it might also require a login for some of them, so I'll leave that for the subagent to work out.
+
+Next I'll split the work across four subagents and run them one after another, since they can't open pages at the same time: one for 더쿠, one for 인스티즈, one for 네이트판, and one for 잡코리아 and 브런치. Each one gets the full set of instructions. I'll have them save their results to a file in the temp directory and also send back a summary. I'll check about a fifth of the rows myself afterward.
+
+
+
+repl(title: '탭 정리', code: "await closeTab(page); console.log('closed');") [toolu_01Cdj63W2scBPh4NVv26FrYo]
+
+ > [system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+closed
+Thinking: I'm weighing whether to put the shared prompt in a file that every subagent can reuse, since each spawn would otherwise need its own copy of the text. Composing it as a string per spawn works but makes it long, so I'm leaning toward the file approach. Next I'll write out the prompt for site X.
+
+
+
+write_todos(todos: [
+       { id: '1', content: '더쿠 하위 에이전트', status: 'in_progress' },
+       { id: '2', content: '인스티즈 하위 에이전트', status: 'pending' },
+       { id: '3', content: '네이트판 하위 에이전트', status: 'pending' },
+       { id: '4', content: '잡코리아+브런치 하위 에이전트', status: 'pending' },
+       { id: '5', content: '취합·중복 제거·20% 원문 대조·보고', status: 'pending' }
+     ]) [toolu_01XfopJvEt8UCQ3uHsyyRYLA]
+
+ > Todo list updated:
+- [in_progress] 1: 더쿠 하위 에이전트
+- [pending] 2: 인스티즈 하위 에이전트
+- [pending] 3: 네이트판 하위 에이전트
+- [pending] 4: 잡코리아+브런치 하위 에이전트
+- [pending] 5: 취합·중복 제거·20% 원문 대조·보고
+
+bash(title: '공통 지시문 파일 작성',
+     command: "$d='C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp'; New-Item -ItemType Directory -Force $d | Out-Null; 'ok'") [toolu_017ejXH1hB5JEoYrn9LNtZY9]
+
+ > ok
+
+
+[powershell] current cwd changed to C:\Users\김우진\.aside\u\0\
+
+write_file(file_path: 'C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp\\common_instructions.md',
+     content: '# 공통 지시 (현업 영양사 글 수집, 4단계)\n' +
+       '\n' +
+       '배경: 대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 위해, 현업 영양사가 반복해서 말하는 질문·불만을 모은다.\n' +
+       '\n' +
+       '## 규칙\n' +
+       '- 로그인하지 않는다. 이미 로그인돼 있어도 읽기만 한다.\n' +
+       '- 맡은 사이트의 자체 검색 기능으로 검색한다. 검색어마다 결과 앞쪽 20건까지 제목을 본다.\n' +
+       '- 검색어 (이 순서로 모두. 사이트 검색이 긴 검색어에 결과가 없으면 앞의 두 단어만으로 다시 검색. 2단어 검색어면 그대로 끝):\n' +
+       '  영양사 식단, 위탁급식 영양사, 산업체 영양사, 구내식당 영양사, 영양사 식단가, 영양사 클레임, 영양사 고충, 영양사 업무, 영양사 퇴사, 급식 영양사 현실\n' +
+       '- 제목만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만과 관련 있어 보이는 글만 연다. 시험·취업 준비, 연봉만 묻는 글, 광고·홍보 글, 개인 다이어트 식단은 열지 않는다.\n' +
+       '- 관련 글 40건을 기록하거나, 위 검색어를 다 돌면 끝난다. 같은 글은 한 번만 기록한다.\n' +
+       '- 열었는데 관련 없거나 작성자 정보 부족해도 관련 내용이 있으면 기록(job=알 수 없음). 관련 내용 없으면 기록하지 말고 "열어 본 글 수"에만 센다.\n' +
+       '\n' +
+       '## 글마다 기록할 것 (본문·댓글·작성자 소개에서 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| source | 더쿠 / 인스티즈 / 네이트판 / 잡코리아 / 브런치 |\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영양사 준비생·학생 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| company_type | 대형 위탁업체 / 중소 위탁업체 / 직영 / 알 수 없음 (업체명을 밝혔으면 업체명도) |\n' +
+       '| evidence | 직업·소속을 판단한 원문 구절 (40자 이내, 그대로 옮김). 밝히지 않았으면 빈칸 |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 답변·댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '글쓴이가 영양사가 아니어도, 댓글에서 영양사라고 밝힌 사람이 관련 내용을 말했으면 그 댓글을 따로 한 줄로 기록한다(job=영양사, evidence=그 댓글 구절, url은 원글 주소, quote는 그 댓글 구절).\n' +
+       '\n' +
+       'evidence·quote는 반드시 원문을 글자 그대로 복사(띄어쓰기·맞춤법·이모티콘 포함, 고치지 말 것). 40자 넘으면 원문의 연속된 일부만 잘라 쓴다(중간 생략 금지). 확신 없으면 page의 textContent에서 복사해 includes()로 존재 확인.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 로그인·회원가입을 하지 않는다. 글·댓글·추천·공감·구독·쪽지를 하지 않는다. 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다.\n' +
+       '- 닉네임, 아이디, 실명, 연락처, 근무지 지명·사업장명은 기록하지 않는다. url은 기록해도 된다. (quote·evidence·summary에 사업장명·지명·닉네임이 들어가면 그 부분을 피해 다른 구절을 고른다.)\n' +
+       '- 캡차·본인 확인·접속 차단이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다. (사람 조작 없이 몇 초 뒤 자동 통과되는 "보안 검사중" 화면은 기다려도 됨. 체크박스·이미지 선택 등 조작이 필요하면 멈춤.)\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤 또는 fetch 1회 뒤 2초 이상 쉬기: await sleep(2000)). 동시 요청 금지, 순서대로.\n' +
+       '- 로그인해야 보이는 글·게시판은 열지 않고 건수만 기록한다. 맡은 사이트 밖 다른 사이트(구글 검색 포함)는 보지 않는다.\n' +
+       '\n' +
+       '## 결과물\n' +
+       '1. 파일 저장: 지정된 경로에 JSON 배열로 저장. 각 원소: {source,url,date,job,setting,company_type,evidence,topics,summary,quote,comments}\n' +
+       '2. 최종 답(텍스트)으로 반환:\n' +
+       '   - 실제로 검색한 검색어 목록(재검색한 두 단어 검색어 포함, 검색어별 결과 건수/관련 후보 수)\n' +
+       '   - 열어 본 글 수, 기록한 글 수\n' +
+       '   - 로그인 필요로 못 연 글/게시판 건수, 삭제된 글, 캡차·차단 등 막힌 것\n' +
+       '   - 저장한 파일 경로\n' +
+       '   - 기록 표 전체(마크다운)\n') [toolu_01TgRksN5XciXxp2PLWXbPDV]
+
+ > Successfully wrote 'C:\Users\김우진\.aside\u\0\sessions\2026-12-09_rM1SwWLwFYHWEU9O\tmp\common_instructions.md'
+Thinking: I'm going to pass the table, the Q definitions, and the prohibitions through unchanged, so I'll paste them straight into the subagent prompt rather than relying on it reading my tmp file. Then I'll spawn the 더쿠 agent in the foreground, since the steps run in sequence.
+
+
+
+subagent(action: 'spawn',
+     description: '더쿠 영양사 글 수집',
+     subagent_profile: 'default',
+     run_in_background: false,
+     prompt: '맡은 사이트: A. 더쿠 https://theqoo.net (source 값 = 더쿠)\n' +
+       '결과 파일: C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp\\theqoo.json\n' +
+       '\n' +
+       `참고(사전 확인): fetch()로 더쿠에 접근하면 403 "보안 검사중"이 뜬다. openTab()으로 브라우저 탭을 열면 자동 통과됐다. 단 https://theqoo.net/index.php?mid=total&search_keyword=... 은 검색어가 적용되지 않고 전체 글 목록이 나왔다. 사이트의 실제 검색 UI(검색창/검색 버튼, 또는 게시판별 검색, 통합검색)를 snapshot으로 찾아 써라. 더쿠 검색이 로그인 필요라고 나오면 로그인하지 말고 멈추고 보고. 직장인 관련 글은 주로 '일상토크' 등에 있을 수 있다. 탭은 끝나면 closeTab.\n` +
+       '\n' +
+       '아래는 그대로 따라야 할 공통 지시다.\n' +
+       '\n' +
+       '# 공통 지시 (현업 영양사 글 수집, 4단계)\n' +
+       '배경: 대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 위해, 현업 영양사가 반복해서 말하는 질문·불만을 모은다.\n' +
+       '\n' +
+       '## 규칙\n' +
+       '- 로그인하지 않는다. 이미 로그인돼 있어도 읽기만 한다.\n' +
+       '- 맡은 사이트의 자체 검색 기능으로 검색한다. 검색어마다 결과 앞쪽 20건까지 제목을 본다.\n' +
+       '- 검색어 (이 순서로 모두. 사이트 검색이 긴 검색어에 결과가 없으면 앞의 두 단어만으로 다시 검색):\n' +
+       '  영양사 식단, 위탁급식 영양사, 산업체 영양사, 구내식당 영양사, 영양사 식단가, 영양사 클레임, 영양사 고충, 영양사 업무, 영양사 퇴사, 급식 영양사 현실\n' +
+       '- 제목만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만과 관련 있어 보이는 글만 연다. 시험·취업 준비, 연봉만 묻는 글, 광고·홍보 글, 개인 다이어트 식단은 열지 않는다.\n' +
+       '- 관련 글 40건을 기록하거나, 위 검색어를 다 돌면 끝난다. 같은 글은 한 번만 기록한다.\n' +
+       '- 열었는데 관련 내용이 없으면 기록하지 말고 "열어 본 글 수"에만 센다.\n' +
+       '\n' +
+       '## 글마다 기록할 것 (본문·댓글·작성자 소개에서 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| source | 더쿠 / 인스티즈 / 네이트판 / 잡코리아 / 브런치 |\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영양사 준비생·학생 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| company_type | 대형 위탁업체 / 중소 위탁업체 / 직영 / 알 수 없음 (업체명을 밝혔으면 업체명도) |\n' +
+       '| evidence | 직업·소속을 판단한 원문 구절 (40자 이내, 그대로 옮김). 밝히지 않았으면 빈칸 |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 답변·댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '글쓴이가 영양사가 아니어도, 댓글에서 영양사라고 밝힌 사람이 관련 내용을 말했으면 그 댓글을 따로 한 줄로 기록한다(job=영양사, evidence=그 댓글 구절, url은 원글 주소, quote는 그 댓글 구절).\n' +
+       '\n' +
+       'evidence·quote는 반드시 원문을 글자 그대로 복사(띄어쓰기·맞춤법·이모티콘 포함, 고치지 말 것). 40자 넘으면 원문의 연속된 일부만 잘라 쓴다(중간 생략 금지). page의 textContent에서 includes()로 존재를 확인한 뒤 기록.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 로그인·회원가입을 하지 않는다. 글·댓글·추천·공감·구독·쪽지를 하지 않는다. 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다. (검색창에 검색어 입력·검색 실행은 허용)\n' +
+       '- 닉네임, 아이디, 실명, 연락처, 근무지 지명·사업장명은 기록하지 않는다. url은 기록해도 된다. (quote·evidence·summary에 사업장명·지명·닉네임이 들어가면 그 부분을 피한다.)\n' +
+       '- 캡차·본인 확인·접속 차단이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다. (사람 조작 없이 몇 초 뒤 자동 통과되는 "보안 검사중" 화면은 기다려도 됨. 체크박스·이미지 선택 등 조작이 필요하면 멈춤.)\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤, 또는 fetch 1회 뒤 2초 이상 쉬기). 동시 요청 금지, 순서대로.\n' +
+       '- 로그인해야 보이는 글·게시판은 열지 않고 건수만 기록한다. 맡은 사이트 밖 다른 사이트(구글 검색 포함)는 보지 않는다.\n' +
+       '\n' +
+       '## 결과물\n' +
+       '1. 결과 파일에 JSON 배열로 저장(fs.writeFile, UTF-8). 각 원소: {source,url,date,job,setting,company_type,evidence,topics,summary,quote,comments}\n' +
+       '2. 최종 답(텍스트)으로 반환:\n' +
+       '   - 실제로 검색한 검색어 목록(재검색한 두 단어 검색어 포함, 검색어별 결과 건수와 연 글 수)\n' +
+       '   - 열어 본 글 수, 기록한 글 수\n' +
+       '   - 로그인 필요로 못 연 글/게시판 건수, 삭제된 글, 캡차·차단 등 막힌 것\n' +
+       '   - 저장한 파일 경로\n' +
+       '   - 기록 표 전체(마크다운)') [toolu_0138WXrck8w1xbxP3KFhpf5m]
+
+ > task_id: 8VK5716vUYowL7N9
+status: idle
+model: claude-code/claude-opus-5-5
+result:
+더쿠는 로그인하지 않은 상태에서 쓸 수 있는 검색 기능이 없어서 그 자리에서 멈췄습니다. 검색어 10개는 하나도 돌리지 못했고, 기록한 글은 0건입니다.
+
+**확인한 내용**
+- 브라우저 탭으로는 보안 검사 없이 바로 들어갔습니다. 캡차나 차단은 없었습니다.
+- 전체(/total), 일상토크(/talk), HOT, 스퀘어 게시판을 확인했는데 모두 검색창, 검색 버튼, 검색 대상 선택이 없었습니다. 있는 것은 상단 "게시판 찾기"(게시판 이름을 찾는 기능이라 글 검색이 아님)와 페이지 이동 입력칸("GO")뿐입니다. 숨은 요소까지 포함해 페이지 HTML을 봐도 "검색"이나 `search_keyword`는 0건이었습니다.
+- 일상토크에 게시판 검색 주소(`index.php?mid=talk&search_target=title_content&search_keyword=영양사`)를 한 번 넣어 봤습니다. 검색어가 적용되지 않고 최신 글 목록이 그대로 나왔습니다. 사전 확인에서 mid=total이 그랬던 것과 같습니다.
+- "로그인이 필요합니다" 같은 문구는 없었습니다. 다만 로그아웃 상태에서는 검색 UI가 아예 안 나오고 검색 주소도 무시됩니다. 지시의 "검색이 로그인 필요" 경우로 보고 멈췄습니다. 로그인하면 검색이 생기는지는 확인하지 않았습니다.
+
+**보고 항목**
+- **실제로 검색한 검색어:** 없음. 검색어 10개(영양사 식단 ~ 급식 영양사 현실)와 두 단어 재검색 모두 사이트 검색 UI가 없어 못 했습니다. 일상토크 주소 테스트에 넣은 "영양사"도 무시돼서 결과 건수를 셀 수 없습니다.
+- **열어 본 글 수:** 0 / **기록한 글 수:** 0
+- **로그인이 필요해 못 쓴 것:** 검색 기능 자체. 로그인 때문에 못 연 글은 0건입니다(글을 열기 전에 멈춤).
+- **삭제된 글, 캡차·차단:** 없음
+- **저장한 파일:** `C:\Users\김우진\.aside\u\0\sessions\2026-12-09_rM1SwWLwFYHWEU9O\tmp\theqoo.json`. 빈 배열 `[]`로 저장했고 다시 읽어서 `[]`인 것을 확인했습니다.
+- 탭은 닫았습니다.
+
+**기록 표**
+
+| source | url | date | job | setting | company_type | evidence | topics | summary | quote | comments |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (기록 없음) | | | | | | | | | | |
+
+글 목록을 한 페이지씩 넘기며 제목을 훑는 방법은 사이트 검색이 아니라서 지시 범위를 벗어나 하지 않았습니다.
+Thinking: I'm checking whether the subagent's blocked report holds up, since I'd rather verify it myself. My recollection is that theqoo limits search to logged-in members, so I want to confirm that on a board page and see whether a direct search URL exists.
+
+
+
+repl(title: '더쿠 검색 UI 직접 재확인',
+     code: "await openTab('https://theqoo.net/talk');\n" +
+       'await sleep(3000);\n' +
+       "const h = await page.evaluate(()=>{const t=document.documentElement.outerHTML; const idx=[]; let i=-1; while((i=t.indexOf('검색',i+1))>=0 && idx.length<10) idx.push(t.slice(Math.max(0,i-120),i+60)); return {n:(t.match(/검색/g)||[]).length, kw:(t.match(/search_keyword/g)||[]).length, idx, forms:[...document.forms].map(f=>f.action+' | '+[...f.elements].map(e=>e.name).join(','))};});\n" +
+       'console.log(JSON.stringify(h,null,1));') [toolu_01Whd2yAhuHZEEFJBxukabe8]
+
+ > ✔︎ Opened a new tab and set it active: tabs[0], page → 더쿠 - 일상토크 (https://theqoo.net/talk)
+{
+ "n": 0,
+ "kw": 0,
+ "idx": [],
+ "forms": [
+  "https://theqoo.net/talk | error_return_url,act,mid,",
+  "https://theqoo.net/ | error_return_url,act,mid,category,,page,,"
+ ]
+}
+Thinking: The URL check confirms it, and the subagent already ran a search on 'talk' too, so that's covered. theqoo's notice may also say search is members-only, which would explain the restriction. That's enough to go on, so I'll close the tab and move on to 인스티즈.
+
+
+
+repl(title: '탭 닫기', code: "await closeTab(page); console.log('ok');") [toolu_014WjwBpsdgkxdA3eiVqLQAv]
+
+write_todos(todos: [
+       { id: '1', content: '더쿠 하위 에이전트 (비로그인 검색 없음, 직접 재확인 완료)', status: 'completed' },
+       { id: '2', content: '인스티즈 하위 에이전트', status: 'in_progress' }
+     ]) [toolu_014nNJLXAQV74dvnwePawv3C]
+
+ > [system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+ok
+
+ > Todo list updated:
+- [completed] 1: 더쿠 하위 에이전트 (비로그인 검색 없음, 직접 재확인 완료)
+- [in_progress] 2: 인스티즈 하위 에이전트
+- [pending] 3: 네이트판 하위 에이전트
+- [pending] 4: 잡코리아+브런치 하위 에이전트
+- [pending] 5: 취합·중복 제거·20% 원문 대조·보고
+Thinking: I'm going to reuse the same common prompt body, and I'm weighing whether to point to the file or paste it in again inline so it gets passed along as-is.
+
+
+
+subagent(action: 'spawn',
+     description: '인스티즈 영양사 글 수집',
+     subagent_profile: 'default',
+     run_in_background: false,
+     prompt: '맡은 사이트: B. 인스티즈 https://www.instiz.net (source 값 = 인스티즈)\n' +
+       '결과 파일: C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp\\instiz.json\n' +
+       '\n' +
+       '참고(사전 확인): 인스티즈 통합검색 https://www.instiz.net/popup_search.htm?id=&k=<검색어 URL인코딩> 이 fetch()로 200 응답, 검색 결과가 나왔다(정렬 옵션: 시간순/조회순 등. 기본 정렬 그대로 쓰면 됨). 결과가 게시판별로 나뉘어 있으면 글 목록 앞쪽 20건을 기준으로 본다. 글 본문은 openTab 또는 fetch로 읽되, 회원 전용(로그인 필요) 글은 열지 말고 건수만 센다. 탭은 끝나면 closeTab.\n' +
+       '\n' +
+       '아래는 그대로 따라야 할 공통 지시다.\n' +
+       '\n' +
+       '# 공통 지시 (현업 영양사 글 수집, 4단계)\n' +
+       '배경: 대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 위해, 현업 영양사가 반복해서 말하는 질문·불만을 모은다.\n' +
+       '\n' +
+       '## 규칙\n' +
+       '- 로그인하지 않는다. 이미 로그인돼 있어도 읽기만 한다.\n' +
+       '- 맡은 사이트의 자체 검색 기능으로 검색한다. 검색어마다 결과 앞쪽 20건까지 제목을 본다.\n' +
+       '- 검색어 (이 순서로 모두. 사이트 검색이 긴 검색어에 결과가 없으면 앞의 두 단어만으로 다시 검색):\n' +
+       '  영양사 식단, 위탁급식 영양사, 산업체 영양사, 구내식당 영양사, 영양사 식단가, 영양사 클레임, 영양사 고충, 영양사 업무, 영양사 퇴사, 급식 영양사 현실\n' +
+       '- 제목만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만과 관련 있어 보이는 글만 연다. 시험·취업 준비, 연봉만 묻는 글, 광고·홍보 글, 개인 다이어트 식단은 열지 않는다.\n' +
+       '- 관련 글 40건을 기록하거나, 위 검색어를 다 돌면 끝난다. 같은 글은 한 번만 기록한다.\n' +
+       '- 열었는데 관련 내용이 없으면 기록하지 말고 "열어 본 글 수"에만 센다.\n' +
+       '\n' +
+       '## 글마다 기록할 것 (본문·댓글·작성자 소개에서 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| source | 더쿠 / 인스티즈 / 네이트판 / 잡코리아 / 브런치 |\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영양사 준비생·학생 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| company_type | 대형 위탁업체 / 중소 위탁업체 / 직영 / 알 수 없음 (업체명을 밝혔으면 업체명도) |\n' +
+       '| evidence | 직업·소속을 판단한 원문 구절 (40자 이내, 그대로 옮김). 밝히지 않았으면 빈칸 |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 답변·댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '글쓴이가 영양사가 아니어도, 댓글에서 영양사라고 밝힌 사람이 관련 내용을 말했으면 그 댓글을 따로 한 줄로 기록한다(job=영양사, evidence=그 댓글 구절, url은 원글 주소, quote는 그 댓글 구절).\n' +
+       '\n' +
+       'evidence·quote는 반드시 원문을 글자 그대로 복사(띄어쓰기·맞춤법·이모티콘 포함, 고치지 말 것). 40자 넘으면 원문의 연속된 일부만 잘라 쓴다(중간 생략 금지). 페이지 텍스트에서 includes()로 존재를 확인한 뒤 기록.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 로그인·회원가입을 하지 않는다. 글·댓글·추천·공감·구독·쪽지를 하지 않는다. 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다. (검색어 입력·검색 실행은 허용)\n' +
+       '- 닉네임, 아이디, 실명, 연락처, 근무지 지명·사업장명은 기록하지 않는다. url은 기록해도 된다. (quote·evidence·summary에 사업장명·지명·닉네임이 들어가면 그 부분을 피한다.)\n' +
+       '- 캡차·본인 확인·접속 차단이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤, 또는 fetch 1회 뒤 2초 이상 쉬기). 동시 요청 금지, 순서대로.\n' +
+       '- 로그인해야 보이는 글·게시판은 열지 않고 건수만 기록한다. 맡은 사이트 밖 다른 사이트(구글 검색 포함)는 보지 않는다.\n' +
+       '\n' +
+       '## 결과물\n' +
+       '1. 결과 파일에 JSON 배열로 저장(fs.writeFile, UTF-8). 각 원소: {source,url,date,job,setting,company_type,evidence,topics,summary,quote,comments}\n' +
+       '2. 최종 답(텍스트)으로 반환:\n' +
+       '   - 실제로 검색한 검색어 목록(재검색한 두 단어 검색어 포함, 검색어별 결과 건수와 연 글 수)\n' +
+       '   - 열어 본 글 수, 기록한 글 수\n' +
+       '   - 로그인 필요로 못 연 글/게시판 건수, 삭제된 글, 캡차·차단 등 막힌 것\n' +
+       '   - 저장한 파일 경로\n' +
+       '   - 기록 표 전체(마크다운)') [toolu_01HHDydZUPhgGwzo8GgDD81P]
+
+ > task_id: ApMPyP2pOSpbfJqE
+status: idle
+model: claude-code/claude-opus-5-5
+result:
+인스티즈는 수집할 수 없었습니다. 사이트 검색이 회원 전용이라, 글을 하나도 기록하지 못하고 결과 파일은 빈 배열 `[]`로 저장했습니다.
+
+**막힌 이유**
+- 사전 확인의 "200 응답, 검색 결과가 나왔다"는 맞지 않았습니다. 응답 코드는 200이지만, 결과 자리에 "죄송해요, 검색은 회원만 할 수 있어요 / 로그인 후 이용해 주세요" 안내만 나옵니다. 화면에 보이던 글 링크는 검색 결과가 아니라 실시간 인기글 목록이었습니다.
+- 같은 안내가 나온 경로는 세 가지입니다.
+  - `popup_search.htm` 통합검색을 fetch로 불렀을 때: "영양사 식단", "위탁급식 영양사" 두 검색어 모두
+  - 일상 게시판 검색(`bbs/list.php?id=name&k=영양사 식단`)
+  - 실제 브라우저 탭으로 연 통합검색(로그인 안 된 상태)
+- 지시대로 로그인하지 않았고, 검색 기능 말고 다른 방법으로 돌아가지도 않았습니다. 캡차나 접속 차단은 없었습니다.
+
+**실제로 검색한 검색어**
+| 검색어 | 결과 건수 | 연 글 수 |
+|---|---|---|
+| 영양사 식단 (통합검색 fetch, 탭, 일상 게시판 검색) | 0 (회원 전용 안내) | 0 |
+| 위탁급식 영양사 (통합검색 fetch) | 0 (회원 전용 안내) | 0 |
+
+나머지 8개 검색어(산업체 영양사, 구내식당 영양사, 영양사 식단가, 영양사 클레임, 영양사 고충, 영양사 업무, 영양사 퇴사, 급식 영양사 현실)는 돌리지 않았습니다. 글이 없어서 막힌 게 아니라 검색 기능 자체가 로그인을 요구하는 것이라, 앞의 두 단어로 다시 검색하는 것도 의미가 없었습니다.
+
+**집계**
+- 열어 본 글 0건, 기록한 글 0건
+- 로그인 필요로 못 쓴 것: 통합검색과 게시판 검색 기능 전체 (글 단위 건수는 결과 목록이 안 보여서 셀 수 없음)
+- 삭제된 글: 없음 (확인할 대상 자체가 없음)
+- 탭은 닫았습니다.
+
+**기록 표**
+| source | url | date | job | setting | company_type | evidence | topics | summary | quote | comments |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (기록 없음) | | | | | | | | | | |
+
+인스티즈를 쓰려면 누군가 로그인해서 검색해야 합니다. 그 외에는 지시 범위를 벗어나는 방법뿐인데, 검색 없이 "취준/이직/퇴사" 같은 주제 게시판 목록을 직접 훑는 식입니다. 둘 다 할지 말지는 상위에서 정해 주세요.
+
+저장한 파일: `C:\Users\김우진\.aside\u\0\sessions\2026-12-09_rM1SwWLwFYHWEU9O\tmp\instiz.json`
+Thinking: I'll verify the member-only message myself with a quick fetch of the text, then check 네이트판.
+
+
+
+repl(title: '인스티즈 검색 회원 전용 여부 재확인',
+     code: "const ri = await fetch(`https://www.instiz.net/popup_search.htm?id=&k=${encodeURIComponent('영양사 업무')}`);\n" +
+       "const ti = (await ri.text()).replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');\n" +
+       "const i1 = ti.indexOf('회원');\n" +
+       'console.log(ri.status, i1, ti.slice(Math.max(0,i1-200), i1+200));') [toolu_01QaEGwuCAfb8eVd5vR2sgo2]
+
+ > 200 111  인스티즈(instiz) 영양사 업무 검색 결과 html { overflow-y:scroll; } 상세 검색 카테고리 기간 시간순 조회순 좋아요순 댓글순 스크랩순 ~ 기간 탐색 [CHECK] --> 회원가입 --> .textmenu{ text-shadow: 0 0 2px rgb(0,0,0,.3);; } 이용 방법·규칙 ID 저장 &nbsp;&nbsp;&nbsp; 자동 로그인 --> &nbsp; HOT 이슈 일상 연예 드영배 게임 장터 뷰티 iChart 출석체크 변경 영양사 업무 통합 이슈 일상 연예 기타 카테고리 일상 스포츠 만화/애니 촉 고민(성고민
+
+repl(title: '회원 전용 문구 확인',
+     code: "const j1 = ti.indexOf('검색은'); console.log(j1, ti.slice(Math.max(0,j1-100), j1+150));") [toolu_013VG4FGQRV1HF9P7yYpDh4o]
+
+ > 6623 (ㄱ) 탯운 클릭비 맨체스터유나이티드 퍼즐🧩 악동뮤지션 시온 료 하츠웨이브 더커뮤니티 A2O LITE AI 채팅 듀오링고 (ㄱ) 탯성 오브더블루 익스틴스 (ㄱ) 댕숀 죄송해요, 검색은 회원만 할 수 있어요 로그인 후 이용해 주세요 (즉시 가입 가능) 로그인된 인스티즈앱으로 보기 &nbsp;로그인&nbsp; 회원가입 더보기 전체 인기글 일상 연예 드영배 인기글 기준 자세히 보기 ');"> 13:26 1 일상 &nbsp; 행복주택 예비자 1번 뭐
+
+subagent(action: 'spawn',
+     description: '네이트판 영양사 글 수집',
+     subagent_profile: 'default',
+     run_in_background: false,
+     prompt: '맡은 사이트: C. 네이트판 https://pann.nate.com (source 값 = 네이트판)\n' +
+       '결과 파일: C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp\\pann.json\n' +
+       '\n' +
+       '참고(사전 확인): 네이트판 검색 https://pann.nate.com/search/talk?q=<검색어 URL인코딩> 이 fetch()로 200 응답했다. 실제로 검색 결과 글 목록이 나오는지(회원 전용 안내가 아닌지) 먼저 확인하라. 기본 정렬(정확도/관련도 등 사이트 기본값)로 앞쪽 20건 제목을 본다. 글 본문은 fetch(HTML 파싱) 또는 openTab으로 읽고, 댓글이 별도 로딩이면 보이는 범위(베플 포함)만 본다. 탭은 끝나면 closeTab.\n' +
+       '\n' +
+       '아래는 그대로 따라야 할 공통 지시다.\n' +
+       '\n' +
+       '# 공통 지시 (현업 영양사 글 수집, 4단계)\n' +
+       '배경: 대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 위해, 현업 영양사가 반복해서 말하는 질문·불만을 모은다.\n' +
+       '\n' +
+       '## 규칙\n' +
+       '- 로그인하지 않는다. 이미 로그인돼 있어도 읽기만 한다.\n' +
+       '- 맡은 사이트의 자체 검색 기능으로 검색한다. 검색어마다 결과 앞쪽 20건까지 제목을 본다.\n' +
+       '- 검색어 (이 순서로 모두. 사이트 검색이 긴 검색어에 결과가 없으면 앞의 두 단어만으로 다시 검색):\n' +
+       '  영양사 식단, 위탁급식 영양사, 산업체 영양사, 구내식당 영양사, 영양사 식단가, 영양사 클레임, 영양사 고충, 영양사 업무, 영양사 퇴사, 급식 영양사 현실\n' +
+       '- 제목만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만과 관련 있어 보이는 글만 연다. 시험·취업 준비, 연봉만 묻는 글, 광고·홍보 글, 개인 다이어트 식단은 열지 않는다.\n' +
+       '- 관련 글 40건을 기록하거나, 위 검색어를 다 돌면 끝난다. 같은 글은 한 번만 기록한다.\n' +
+       '- 열었는데 관련 내용이 없으면 기록하지 말고 "열어 본 글 수"에만 센다.\n' +
+       '\n' +
+       '## 글마다 기록할 것 (본문·댓글·작성자 소개에서 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| source | 더쿠 / 인스티즈 / 네이트판 / 잡코리아 / 브런치 |\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영양사 준비생·학생 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| company_type | 대형 위탁업체 / 중소 위탁업체 / 직영 / 알 수 없음 (업체명을 밝혔으면 업체명도) |\n' +
+       '| evidence | 직업·소속을 판단한 원문 구절 (40자 이내, 그대로 옮김). 밝히지 않았으면 빈칸 |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 답변·댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '글쓴이가 영양사가 아니어도, 댓글에서 영양사라고 밝힌 사람이 관련 내용을 말했으면 그 댓글을 따로 한 줄로 기록한다(job=영양사, evidence=그 댓글 구절, url은 원글 주소, quote는 그 댓글 구절).\n' +
+       '\n' +
+       'evidence·quote는 반드시 원문을 글자 그대로 복사(띄어쓰기·맞춤법·이모티콘 포함, 고치지 말 것). 40자 넘으면 원문의 연속된 일부만 잘라 쓴다(중간 생략 금지). 페이지 텍스트에서 includes()로 존재를 확인한 뒤 기록.\n' +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 로그인·회원가입을 하지 않는다. 글·댓글·추천·공감·구독·쪽지를 하지 않는다. 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다. (검색어 입력·검색 실행은 허용)\n' +
+       '- 닉네임, 아이디, 실명, 연락처, 근무지 지명·사업장명은 기록하지 않는다. url은 기록해도 된다. (quote·evidence·summary에 사업장명·지명·닉네임이 들어가면 그 부분을 피한다.)\n' +
+       '- 캡차·본인 확인·접속 차단이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤, 또는 fetch 1회 뒤 2초 이상 쉬기). 동시 요청 금지, 순서대로.\n' +
+       '- 로그인해야 보이는 글·게시판은 열지 않고 건수만 기록한다. 맡은 사이트 밖 다른 사이트(구글 검색 포함)는 보지 않는다.\n' +
+       '\n' +
+       '## 결과물\n' +
+       '1. 결과 파일에 JSON 배열로 저장(fs.writeFile, UTF-8). 각 원소: {source,url,date,job,setting,company_type,evidence,topics,summary,quote,comments}\n' +
+       '2. 최종 답(텍스트)으로 반환:\n' +
+       '   - 실제로 검색한 검색어 목록(재검색한 두 단어 검색어 포함, 검색어별 결과 건수와 연 글 수)\n' +
+       '   - 열어 본 글 수, 기록한 글 수\n' +
+       '   - 로그인 필요로 못 연 글/게시판 건수, 삭제된 글, 캡차·차단 등 막힌 것\n' +
+       '   - 저장한 파일 경로\n' +
+       '   - 기록 표 전체(마크다운)') [toolu_019LBd2qQBj49BVk6yzKH1fZ]
+
+ > task_id: B9Fp9yOYl80V8haG
+status: idle
+model: claude-code/claude-opus-5-5
+result:
+네이트판 작업을 끝냈습니다. 검색어 10개를 모두 돌렸고 36건을 열어 18건 글에서 23행을 기록했습니다. 목표 40건에는 못 미친 채 검색어가 끝났습니다. 로그인·캡차·차단은 한 번도 없었습니다.
+
+## 1. 검색 방식
+- `https://pann.nate.com/search/talk?q=...`는 로그인 없이 실제 글 목록을 보여 줬습니다(회원 전용 안내 아님). 정렬은 사이트 기본값인 "정확도순"이고, 한 페이지에 10건이라 1·2페이지를 봤습니다.
+- 글 본문과 댓글(베플 포함)은 fetch로 HTML을 읽었습니다. 탭은 열지 않았습니다.
+- 모든 요청은 순서대로 보냈고 요청마다 2초 이상 쉬었습니다.
+- 모든 검색어에 결과가 있어서 두 단어로 다시 검색한 경우는 없습니다.
+- 결과 총건수를 확인하느라 검색 페이지를 다시 불러온 횟수가 있습니다. 첫 시도에서 총건수 추출이 잘못돼 10번을 헛되이 요청했고, 고친 뒤 10번 더 요청했습니다(지시 범위 안의 검색 실행).
+
+## 2. 검색어별 결과
+
+| 검색어 | 사이트 총 결과 | 본 제목 수 | 연 글 수 |
+|---|---|---|---|
+| 영양사 식단 | 235 | 20 | 9 |
+| 위탁급식 영양사 | 15 | 15 | 4 |
+| 산업체 영양사 | 7 | 7 | 0 (결과가 모두 앞 검색어와 겹치거나 관련 없음) |
+| 구내식당 영양사 | 59 | 20 | 8 |
+| 영양사 식단가 | 9 | 9 | 3 |
+| 영양사 클레임 | 4 | 4 | 1 |
+| 영양사 고충 | 9 | 9 | 1 (삭제된 글) |
+| 영양사 업무 | 126 | 20 | 4 |
+| 영양사 퇴사 | 29 | 20 | 5 |
+| 급식 영양사 현실 | 35 | 20 | 1 |
+
+연 글 수는 그 글이 처음 나온 검색어에만 셌습니다. 같은 글이 다른 검색어에서 또 나오면 다시 세지 않았습니다.
+
+## 3. 집계
+- **열어 본 글:** 36건
+- **기록:** 23행
+  - 원글 18건
+  - 댓글 단독 행 5건(영양사라고 밝힌 댓글을 따로 기록한 것)
+- **로그인이 필요해 못 연 글이나 게시판:** 0건
+- **삭제된 글:** 1건 (/talk/341741476 "학교영양사의 고충", "삭제되었거나 존재하지 않는 게시물" 안내가 뜸)
+- **캡차·본인 확인·차단:** 없음
+- **열었지만 관련 내용이 없어 기록하지 않은 글:** 17건
+  - 예: 경찰서 영양사 해고 글 2건은 뉴스 링크만 있음
+  - 예: 영양교사 제도 논쟁 글, 연애·사적 갈등 글
+
+## 4. 결과 파일
+`C:\Users\김우진\.aside\u\0\sessions\2026-12-09_rM1SwWLwFYHWEU9O\tmp\pann.json`
+- JSON 배열 23개로 저장했고, 저장 후 다시 읽어 23개가 맞는지 확인했습니다.
+- evidence와 quote는 모두 원문에 그대로 있는지 includes()로 확인했고, 40자 이하입니다.
+
+## 5. 기록 표
+url은 모두 `https://pann.nate.com/talk/<번호>` 형태입니다.
+
+| url | date | job | setting | company_type | evidence | topics | summary | quote | comments |
+|---|---|---|---|---|---|---|---|---|---|
+| https://pann.nate.com/talk/370434126 | 2023-07-02 | 영양사 | 산업체 위탁 | 알 수 없음 | 저는 단체급식 회사에 다니고 있는 20대 영양사입니다 | Q2,Q5,기타 | 산업체 위탁급식 영양사가 고객사 총무팀의 수시 업무지시, 낮은 식단가에 고급 메뉴 요구, 담당자 개인 취향에 따른 메뉴 변경과 그로 인한 메뉴 반복 불만, 열악한 주방 환경을 토로함 | 저희가 메뉴를 작성하면 꼭 메뉴를 컴펌 받아야 합니다 | 전·현직 위탁 영양사들이 위탁산업체는 대부분 비슷하다며 이직을 권하는 등 공감 다수, 일부는 녹음·신고를 권함 |
+| https://pann.nate.com/talk/370434126 | 2023-07-02 | 영양사 | 산업체 위탁 | 알 수 없음 | 저도 영양사인데,, 위탁에서 같이 겪은일도 있고 | Q5 | (댓글) 위탁 영양사가 3~5000원 수준 식단가로 과도한 요구를 받는 현실에 서글픔을 표함 | 3~5000원정도 밥 먹으면서 참 서글퍼요. | |
+| https://pann.nate.com/talk/370434126 | 2023-07-02 | 영양사 | 산업체 위탁 | 알 수 없음 | 저도 15년전에 위탁업체로 영양사 했었는데 | Q5,기타 | (댓글) 전직 위탁 영양사가 인건비 절감을 위해 영양사가 배식·세척 등 막노동까지 해야 이익이 나는 구조라고 말함 | 영양사가 직접 막노동을 해줘야 이익이 나는 구조구요 | |
+| https://pann.nate.com/talk/366927353 | 2022-07-19 | 영양사 | 학교 | 알 수 없음 | 9년정도 학교에서 영양사로 근무하고있는 | Q5,기타 | 학교영양사가 정해진 1인 급식비와 입찰(EAT) 구매 제약 속에서 기호도와 영양을 맞추려 고민하는데, 방송의 랍스타 급식 사례로 비교·요구를 받는 고충을 토로함 | 아이들의 기호도도 아주 중요한 급식구성 요소입니다 | 예산이 큰 특수 학교라 가능했다는 의견과 응원 다수, 교사는 양만 많아 보이게 찍는 사진을 비판, 학부모는 탄단지 균형을 더 원한다고 함 |
+| https://pann.nate.com/talk/311624453 | 2011-06-03 | 영양사 | 산업체 위탁 | 알 수 없음 | 전 산업체에서도 일했고, 지금은 병원에서 일하고 있는데요 | Q5 | 산업체 위탁 시절 식권 3500원 중 식재비 1400~1500원으로 다양한 입맛을 맞춰 메뉴를 짜야 해 힘들었다는 영양사의 하소연 | 사실 메뉴 짤때, 칼로리, 영양가,기호도만 생각해서는 짤 수 없거든요. | 영양사 지인·현직 영양사들이 공감, 위에서 게시보다 적은 식재료비를 넘기지 말라고 한다는 댓글도 있음 |
+| https://pann.nate.com/talk/311624453 | 2011-06-03 | 영양사 | 알 수 없음 | 알 수 없음 | 2500원으로 식단짜는데 이해좀 해주세요 | Q5,Q6 | (댓글) 식단표와 메뉴 표기명이 조금 틀렸다고 낮은 평가점수를 받아 힘들다며 2500원 식단가의 어려움을 호소함 | 요즘 식단표랑 메뉴표기명이 조금 틀렷다고 점수를20점을 준사람들땜에 | |
+| https://pann.nate.com/talk/339273237 | 2017-10-30 | 영양사 | 학교 | 알 수 없음 | 현직 고등학교영양사입니다. | Q5,기타 | 학교영양사가 식재료비 2,730원으로 4찬과 다양한 메뉴를 꾸리기 빠듯하고, 식단 외에도 HACCP 서류·발주·검수·결산·입찰 등 업무가 많은데 비리 집단으로 오해받는다고 토로함 | 식재료비는 인건비, 운영비(공공요금 등) 제외하면 2,730원입니다. | 베플은 학부모·학생·교사의 요구가 서로 엇갈려 식단 불만을 듣는다고 공감, 납품업체 직원은 입찰가에 맞춘 예산 작성이 1원만 틀려도 퇴짜라고 덧붙임 |
+| https://pann.nate.com/talk/340287577 | 2018-01-14 | 영양사 | 학교 | 알 수 없음 | 학교 기간제 영양교사로 일했던 전직 영양교사입니다 | Q3,Q5 | 전직 학교 영양교사가 식단가 2800원(식재료비 2400원) 친환경 무상급식에서 초등 550~600kcal 기준으로 테마·채식의 날 식단을 운영한 사례를 소개함 | 초등학생 식단으로 550~600kcal 제공 식단입니다 | 식단 칭찬이 많았으나, 영양교사·영양사 구분 태도에 대한 반발과 위탁·직영 식단가 차이를 지적하는 댓글이 있음 |
+| https://pann.nate.com/talk/340287577 | 2018-01-14 | 영양사 | 알 수 없음 | 대형 위탁업체 | 저도 현재 대기업 위탁급식 영양사인데요 | Q5 | (댓글) 대기업 위탁급식 영양사가 식단가제 위탁은 식단가 4000원이라도 재료비 50%인 2000원 안에서 식단을 짜고 인건비·경비까지 해결해야 한다고 반박함 | 재료비 50퍼 쓴다고하면 2000원짜리 급식내면서 | |
+| https://pann.nate.com/talk/1299157 | 2006-10-17 | 영양사 | 기타 | 알 수 없음 | 저는 유통업의 직원식당을 책임지고 있는 영양사구요 | Q5,기타 | 유통업 직원식당 위탁 영양사가 식단가 중 재료비가 43~45% 수준이라 900원 안팎으로 밥·국·반찬을 차려야 하고, 본사로부터 매출 증대·재료비 절감 압박을 받는다고 토로함 | 식단가에 따라 찬수가 증가하거나 혹은 메뉴의 레벨이 달라지지요 | 영양사라고 밝힌 댓글이 식단만 짜는 게 아니라 식당 업무 전체를 총괄한다며 공감 |
+| https://pann.nate.com/talk/340233490 | 2018-01-12 | 알 수 없음 | 기타 | 알 수 없음 | 저희 엄마는 관공서 구내식당에서 일하십니다. | Q2,Q5 | 관공서 위탁 구내식당에서 조리 인력 3명이 200인분을 준비하는데 근무시간이 줄어 오픈을 늦추자 고객사가 계약 취소를 언급해 결국 무급으로 일찍 출근하게 됐다는 가족의 사연 | 2시간만에 200인분의 식사를 3명이 마련하는것은 불가능하다고 합니다. | 관공서 영양사 경험자 댓글은 이런 상황이면 완제품 사용이 늘고 클레임으로 돌아온다고 함, 다른 댓글은 배식완료 시간 근거자료를 요청하라고 조언 |
+| https://pann.nate.com/talk/340233490 | 2018-01-12 | 영양사 | 기타 | 알 수 없음 | 저도 저런상황으로 관공서 영양사로 일해봤었는데요 | Q2,Q5 | (댓글) 관공서 영양사 경험자가 조리 인력 시간이 부족하면 간편 완제품 사용이 늘어 클레임으로 돌아오고, 회사는 근무시간·재료비를 줄이며 고객사는 먹을 게 없다고 한다고 말함 | 조리가 간편한 완제품 사용만 늘어날거고.. 그건 고스란히 클레임으로 | |
+| https://pann.nate.com/talk/340167466 | 2018-01-09 | 급식 이용자 | 알 수 없음 | 알 수 없음 | 저희 회사 식사 | Q5,기타 | 회사 구내식당 이용 직원이 단가를 1천원 올린 뒤 새 영양사 시절 잠깐 나아졌던 식단이 영양사 퇴사 후 다시 부실해졌다며 불만을 제기함 | 회사에서 직원들 식사 잘나오라고 단가 올려줬는데.. | 이용자 댓글 다수가 단가 대비 양과 질이 부족하다고 동조, 단가 6050원에 190명 규모라는 언급도 있음 |
+| https://pann.nate.com/talk/315744149 | 2012-05-12 | 급식 이용자 | 기타 | 알 수 없음 | 건물(공기관)안에 구내식당이 있는데 | Q5,기타 | 공기관 구내식당(한 끼 3000원) 이용자가 메뉴가 가격만큼만 나오고 영양사가 배식량과 잔반을 통제하는 데 불만을 토로함 | 근데 음식이 딱 가격만치만 나와요. | 3천원이면 재료비가 천원대라 영양사가 잔반을 줄여 재료비에 더 쓰려는 것이라는 반론 댓글이 있음 |
+| https://pann.nate.com/talk/756299 | 2005-10-13 | 영양사 | 알 수 없음 | 알 수 없음 | 저도 아직은 초보 영양사 입니다. | Q5 | 초보 영양사가 박봉과 많은 업무 속에서도 직접 짠 식단·레시피로 고객 만족을 얻는 보람을 말하며, 메뉴 중복·색 조화·1인 분량 산정 실수에 따른 입고량 문제를 겪는다고 씀 | 생각지 않게 그 전 메뉴와 중복되고... | 영양사라고 밝힌 댓글 여러 개가 공감과 응원 |
+| https://pann.nate.com/talk/3851180 | 2009-03-04 | 영양사 | 병원 | 알 수 없음 | 병원에 근무하는 영양사 입니다. | 기타 | 병원 영양사가 반복적으로 이물질 클레임을 걸며 보상을 요구하는 환자 때문에 매일 클레임을 걱정하며 출근한다고 토로함 | 식사에 대한 클레임이 나오지는 안을까.. | 영양사라고 밝힌 댓글은 무슨 일만 터지면 영양사 탓이라고 공감, 급식업체 직원 댓글은 고객 입장에서는 작은 위생 문제도 불쾌할 수 있다고 반론 |
+| https://pann.nate.com/talk/374553592 | 2025-07-10 | 알 수 없음 | 어린이집·복지시설 | 알 수 없음 | 요양원에서 영양사로 3년 넘게 근무해 왔습니다 | Q2,Q5,기타 | (지인 전언) 요양원 영양사가 한 직원의 당근 알레르기를 3년간 배려했으나 완제품 반찬 속 당근 문제로 원장에게 질책받고 식단 권한을 두고 갈등한 끝에 밀려났다는 사연 | 식단은 영양사 개인의 고유권한이라고 하니 | |
+| https://pann.nate.com/talk/348522133 | 2019-12-10 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업 영양사입니다. | 기타 | 입사 1년이 안 된 대기업 영양사가 막대한 책임감과 사람 관계로 극심한 스트레스를 받아 퇴사를 고민함 | 책임감이 너무 막대하고... | |
+| https://pann.nate.com/talk/2575370 | 2008-04-27 | 영양사 | 학교 | 대형 위탁업체 | 고등학교 영양사입니다. | Q1,Q5,Q6,기타 | 대기업 소속으로 고등학교 급식에 배치된 신입 영양사가 메뉴 작성·등록·식재 발주·CCP·나이스·메뉴표 등 업무가 많아 밤샘이 잦고 점장의 괴롭힘과 발주 실수 사비 부담까지 겪는다고 호소함 | 메뉴작성,등록,식재수정,식재발주,ccp,나이스,조리계획표수정,메뉴표 | |
+| https://pann.nate.com/talk/1337240 | 2006-11-11 | 영양사 | 알 수 없음 | 알 수 없음 | 그동안 우리 영양사들은 똑같이 4년공부한 친구들에 비하면 | Q2,기타 | 영양사 교사화 논쟁 속에서 영양사가 낮은 대우와 조리원·급식소장의 요구에 시달리며 20년 넘게 일해 왔다고 항변함 | 자기 좋은 것만 해달라는 급식소의 장들에게 | 댓글 다수는 영양교사 제도에 반대하며 영양사의 업무를 깎아내리는 반론 |
+| https://pann.nate.com/talk/375482088 | 2026-06-25 | 급식 이용자 | 학교 | 알 수 없음 | 자녀를 키우고 있는 아빠입니다. | Q3,Q5,Q6 | 초등학생 학부모가 같은 예산의 옆 학교 식단표와 비교해 자녀 학교 식단이 값싸고 조리 편한 메뉴 위주이며 칼로리도 낮다고 민원을 제기함 | 칼로리도 겨우 520kcal를 맴돕니다. | 댓글 모두 학부모 입장에서 공감하며 감사가 필요하다고 함 |
+| https://pann.nate.com/talk/369381969 | 2023-02-25 | 알 수 없음 | 어린이집·복지시설 | 알 수 없음 | 큰 규모의 종교재단소속의 국공립어린이집입니다. | Q5 | 어린이집 학부모 측 고발글로, 원장이 영양사에게 유기농·브랜드 제품 대신 저렴한 제품, 자연식 대신 과자, 200명분 음식을 60명분만 주문하라고 지시했다고 폭로함 | 200명분 음식을 60명분만 주문하라. | 전직 유치원교사 댓글이 사진은 푸짐해 보여도 양이 적고 전날 급식을 다음날 넣는 곳이 많다고 동조 |
+| https://pann.nate.com/talk/375637608 | 2026-09-24 | 영양사 | 알 수 없음 | 알 수 없음 | 원하던 기업에 이직을 성공해서 근무중인 영양사임 | Q1,Q5,기타 | 신규 오픈 지점에 발령된 위탁 메인 영양사가 메뉴 작성 후 식자재비 계산·초과 시 수정 반복·레시피 작성·발주·법적 서류에 고객사 업무와 회사 업무까지 겹쳐 집에서도 일했다며 동료 영양사와의 갈등을 토로함 | 그게 너무 높게 나오면 메뉴 수정하고 그걸 반복하다가 | |
+
+## 6. 판단해서 넣은 부분
+- **374553592, 369381969, 340233490 원글:** 글쓴이는 영양사가 아닙니다(지인, 학부모, 조리원 가족). 그래서 job을 "알 수 없음"으로 두고, evidence에는 근무 환경이 드러난 구절을 넣었습니다.
+- **340287577 원글:** 글쓴이는 전직 학교 영양교사인데 job을 "영양사"로 분류했습니다.
+- **2575370 회사 유형:** 글쓴이가 "모대기업"에 소속돼 학교 급식에 배치됐다고 밝혀서 "대형 위탁업체"로 기록했습니다.
+- **311624453 두 번째 댓글:** "영양사"라는 단어는 직접 쓰지 않았습니다. "2500원으로 식단짜는데"라고 본인이 식단을 짠다고 밝힌 점을 근거로 영양사로 기록했습니다.
+Thinking: I'm checking the job labels: the 340233490 writer is a family member of a cafeteria worker, so I'll leave the job as unknown, and 340167466 counts as a meal user. For 311624453 the job "영양사" is only inferred from the writer saying they plan menus, which is borderline given the no-speculation rule, so I'm considering marking that one as uncertain.
+
+I'm settling the job labels: the 340233490 writer is a relative of a cafeteria worker, so that job stays unknown, and 340167466 still counts as a meal user. For 311624453, calling the job 영양사 is an inference from "식단짜는데," so I'll switch that one to unknown and note why. The 374553592 entry is fine too, since the 영양사 in its evidence is the writer's acquaintance, not the writer. Then there's 2575370: the 대형 위탁업체 label rests on 모대기업 placement, which is a bit of a leap, so I'm weighing whether to keep it with a note. Next, I'm planning how to cover both 잡코리아 and 브런치, possibly with one sub-agent working through both in sequence, starting with finding the 잡코리아 Q&A search route.
+
+
+
+subagent(action: 'spawn',
+     description: '잡코리아·브런치 글 수집',
+     subagent_profile: 'default',
+     run_in_background: false,
+     prompt: '맡은 사이트 두 곳 (순서대로: 먼저 잡코리아를 끝내고, 그다음 브런치. 사이트별로 따로 40건 상한·검색어 10개 기준 적용):\n' +
+       'D. 잡코리아 https://www.jobkorea.co.kr (source 값 = 잡코리아). 대상: 기업 리뷰·취업 커뮤니티 "Q&A"·현직자 답변 중 로그인 없이 보이는 것. 채용공고는 대상이 아니다.\n' +
+       '  결과 파일: C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp\\jobkorea.json\n' +
+       '  참고: https://www.jobkorea.co.kr/Search/?stext=... 는 채용공고 검색 결과가 나온다. 잡코리아 사이트 안의 취업톡톡/Q&A(현직자 답변) 검색, 기업리뷰 검색을 사이트 메뉴(snapshot)에서 찾아 그 검색 기능을 써라. 로그인해야 보이는 리뷰·답변은 열지 말고 건수만 센다. 이 단계는 "시험·취업 준비, 연봉만 묻는 글"은 열지 않으므로 Q&A 중 현직 업무(식단 작성, 고객사, 업무 강도, 퇴사 사유 등)에 대한 질문·답변만 연다.\n' +
+       'E. 브런치 https://brunch.co.kr (source 값 = 브런치)\n' +
+       '  결과 파일: C:\\Users\\김우진\\.aside\\u\\0\\sessions\\2026-12-09_rM1SwWLwFYHWEU9O\\tmp\\brunch.json\n' +
+       '  참고(사전 확인): 브런치 사이트 검색이 쓰는 API https://api.brunch.co.kr/v1/search/article?q=<URL인코딩>&page=1&pageSize=20&highlighter=n&escape=y&sortBy=accu 가 fetch()로 200 JSON을 돌려준다(data.list에 title, userId, no 등). 사이트 기본 정렬(정확도)이 accu다. 글 주소는 https://brunch.co.kr/@<userId>/<no> 형식인지 확인 후 사용. 글 본문은 fetch 또는 openTab으로 읽는다. 작성자 소개(프로필 소개)에 직업을 밝혔으면 evidence로 쓸 수 있다(닉네임·실명은 기록 금지).\n' +
+       '탭은 끝나면 closeTab.\n' +
+       '\n' +
+       '아래는 그대로 따라야 할 공통 지시다.\n' +
+       '\n' +
+       '# 공통 지시 (현업 영양사 글 수집, 4단계)\n' +
+       '배경: 대전 위탁급식 영양사용 "주간 점심 식단 설계" 웹 서비스를 위해, 현업 영양사가 반복해서 말하는 질문·불만을 모은다.\n' +
+       '\n' +
+       '## 규칙\n' +
+       '- 로그인하지 않는다. 이미 로그인돼 있어도 읽기만 한다.\n' +
+       '- 맡은 사이트의 자체 검색 기능으로 검색한다. 검색어마다 결과 앞쪽 20건까지 제목을 본다.\n' +
+       '- 검색어 (이 순서로 모두. 사이트 검색이 긴 검색어에 결과가 없으면 앞의 두 단어만으로 다시 검색):\n' +
+       '  영양사 식단, 위탁급식 영양사, 산업체 영양사, 구내식당 영양사, 영양사 식단가, 영양사 클레임, 영양사 고충, 영양사 업무, 영양사 퇴사, 급식 영양사 현실\n' +
+       '- 제목만 보고 식단 작성·영양가 계산·고객사 요구·업무 불만과 관련 있어 보이는 글만 연다. 시험·취업 준비, 연봉만 묻는 글, 광고·홍보 글, 개인 다이어트 식단은 열지 않는다.\n' +
+       '- 관련 글 사이트당 40건을 기록하거나, 위 검색어를 다 돌면 끝난다. 같은 글은 한 번만 기록한다.\n' +
+       '- 열었는데 관련 내용이 없으면 기록하지 말고 "열어 본 글 수"에만 센다.\n' +
+       '\n' +
+       '## 글마다 기록할 것 (본문·댓글·작성자 소개에서 작성자가 직접 밝힌 것만. 추측 금지)\n' +
+       '| 칸 | 값 |\n' +
+       '|---|---|\n' +
+       '| source | 더쿠 / 인스티즈 / 네이트판 / 잡코리아 / 브런치 |\n' +
+       '| url | 글 주소 |\n' +
+       '| date | 작성일 (YYYY-MM-DD) |\n' +
+       '| job | 영양사 / 조리사·조리원 / 급식 이용자 / 고객사 담당자 / 영양사 준비생·학생 / 알 수 없음 |\n' +
+       '| setting | 산업체 위탁 / 산업체 직영 / 학교 / 병원 / 어린이집·복지시설 / 기타 / 알 수 없음 |\n' +
+       '| company_type | 대형 위탁업체 / 중소 위탁업체 / 직영 / 알 수 없음 (업체명을 밝혔으면 업체명도) |\n' +
+       '| evidence | 직업·소속을 판단한 원문 구절 (40자 이내, 그대로 옮김). 밝히지 않았으면 빈칸 |\n' +
+       '| topics | 해당하는 것 모두: Q1 식단 작성에 드는 시간·반복 업무 / Q2 고객사 요구(건강식·저염·저당·영양가 표시·근거 서류) / Q3 영양가를 어떤 지표로 얼마나 자세히 보는가 / Q4 식단·영양계산 프로그램 불만 / Q5 식단 제약(원가·메뉴 반복·기호도·조리 인력·발주) / Q6 식단표 출력·게시·결재·보고 형식 / 기타 |\n' +
+       '| summary | 글의 요지 한 문장 |\n' +
+       '| quote | 핵심 문장 1개 (40자 이내, 그대로 옮김) |\n' +
+       '| comments | 답변·댓글에서 같은 의견·다른 의견이 있었으면 한 줄 요약 (없으면 빈칸) |\n' +
+       '\n' +
+       '글쓴이가 영양사가 아니어도, 댓글에서 영양사라고 밝힌 사람이 관련 내용을 말했으면 그 댓글을 따로 한 줄로 기록한다(job=영양사, evidence=그 댓글 구절, url은 원글 주소, quote는 그 댓글 구절). 잡코리아 Q&A에서 현직 영양사라고 밝힌 답변자도 같은 방식으로 따로 한 줄.\n' +
+       '\n' +
+       "evidence·quote는 반드시 원문을 글자 그대로 복사(띄어쓰기·맞춤법·이모티콘 포함, 고치지 말 것). 40자 넘으면 원문의 연속된 일부만 잘라 쓴다(중간 생략 금지). 페이지 텍스트에서 includes()로 존재를 확인한 뒤 기록. 직업은 원문에 명시된 경우만(예: '식단 짠다'만으로 영양사로 단정하지 말 것).\n" +
+       '\n' +
+       '## 하면 안 되는 것\n' +
+       '- 로그인·회원가입을 하지 않는다. 글·댓글·추천·공감·구독·쪽지를 하지 않는다. 양식 제출, 파일 내려받기, 결제, 설정 변경을 하지 않는다. 필요하면 하지 말고 보고만 한다. (검색어 입력·검색 실행은 허용)\n' +
+       '- 닉네임, 아이디, 실명, 연락처, 근무지 지명·사업장명은 기록하지 않는다. url은 기록해도 된다. (quote·evidence·summary에 사업장명·지명·닉네임이 들어가면 그 부분을 피한다.)\n' +
+       '- 캡차·본인 확인·접속 차단이 뜨면 풀거나 우회하지 말고 그 자리에서 멈추고 보고한다.\n' +
+       '- 페이지는 천천히 연다 (한 페이지 연 뒤, 또는 fetch 1회 뒤 2초 이상 쉬기). 동시 요청 금지, 순서대로.\n' +
+       '- 로그인해야 보이는 글·게시판은 열지 않고 건수만 기록한다. 맡은 사이트 밖 다른 사이트(구글 검색 포함)는 보지 않는다.\n' +
+       '\n' +
+       '## 결과물\n' +
+       '1. 사이트별 결과 파일에 JSON 배열로 저장(fs.writeFile, UTF-8). 각 원소: {source,url,date,job,setting,company_type,evidence,topics,summary,quote,comments}\n' +
+       '2. 최종 답(텍스트)으로 사이트별로 반환:\n' +
+       '   - 실제로 검색한 검색어 목록(재검색한 두 단어 검색어 포함, 검색어별 결과 건수와 연 글 수)\n' +
+       '   - 열어 본 글 수, 기록한 글 수\n' +
+       '   - 로그인 필요로 못 연 글/게시판 건수, 삭제된 글, 캡차·차단 등 막힌 것\n' +
+       '   - 저장한 파일 경로\n' +
+       '   - 기록 표 전체(마크다운)') [toolu_01CAu6TqThGGNyw8188H9BA4]
+
+ > task_id: YGboyh0NoCiscg97
+status: idle
+model: claude-code/claude-opus-5-5
+result:
+두 사이트 모두 끝냈습니다. 잡코리아는 11행, 브런치는 28행을 기록해 결과 파일에 저장했고, 다시 읽어서 행 수를 확인했습니다. 두 사이트 모두 40건 상한에 닿기 전에 검색어 10개를 다 돌아서 끝났습니다. 로그인, 캡차, 접속 차단, 삭제된 글은 없었습니다. evidence와 quote는 전부 페이지 텍스트에서 includes()로 원문에 있는지 확인했고, 모두 40자 이내입니다.
+
+---
+
+## D. 잡코리아
+
+**검색 경로:** 상단 메뉴 '취업톡톡'의 검색(`/User/Qstn/TalkSearchWindow?Keyword=`)과 '기업·연봉' 메뉴의 기업리뷰 검색(`/Review/ReviewSearch?Keyword=`)을 썼습니다.
+
+**검색어별 결과 (취업톡톡 Q&A)**
+
+| 검색어 | 결과 건수 | 연 글 수 (처음 나온 것만 셈) |
+|---|---|---|
+| 영양사 식단 | 4 | 3 |
+| 위탁급식 영양사 | 1 | 0 (이미 연 글) |
+| 산업체 영양사 | 2 | 2 |
+| 구내식당 영양사 | 6 | 1 |
+| 영양사 식단가 | 1 | 0 (이미 연 글) |
+| 영양사 클레임 | 0 ("검색결과가 없습니다") | 0 |
+| 영양사 고충 | 0 | 0 |
+| 영양사 업무 | 51 (앞 20건만 봄) | 4 |
+| 영양사 퇴사 | 15 | 6 |
+| 급식 영양사 현실 | 3 | 0 |
+
+- 클레임·고충은 원래 두 단어라 따로 다시 검색할 것이 없었습니다.
+- **기업리뷰 검색:** 검색어 10개와 두 단어 재검색 "급식 영양사"까지 모두 0건이었습니다. 이 검색은 회사 이름으로만 찾는 것 같습니다.
+
+**집계**
+- 열어 본 글: 16건
+- 기록: 글 8건, 11행 (현직 영양사 답변 별도 행 포함)
+- 연 글: 16865, 157738, 110566, 40028, 6368, 454, 157049, 141411, 118579, 107780, 151927, 116239, 71562, 1856, 1432, 332
+- 열었지만 관련 내용이 없어 기록하지 않은 글: 6368, 454, 157049, 141411, 118579, 116239, 1856, 332
+- 로그인이 필요해서 못 연 글·게시판: 0건 (Q&A와 답변이 로그인 없이 보였음)
+
+**파일:** `C:\Users\김우진\.aside\u\0\sessions\2026-12-09_rM1SwWLwFYHWEU9O\tmp\jobkorea.json`
+
+**기록 표** (url 앞부분은 `https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=`)
+
+| url | date | job | setting | company_type | evidence | topics | summary | quote | comments |
+|---|---|---|---|---|---|---|---|---|---|
+| …16865 | 2020-06-06 | 영양사 | 알 수 없음 | 중소 위탁업체 | 신입 2개월차 영양사 입니다 | Q1,Q5,기타 | 위탁급식을 막 시작한 회사의 신입이 혼자 3개 지점의 식단·발주·결산·입찰 제안서까지 맡아 업무 과다 | 아직 단가에 맞춰 식단짜는 것도 어렵고 힘이드네요 | 답변 15건 대부분 "신입에게 과하다, 체계 잡힌 곳으로 이직" 권유. 일부는 "일하며 이직 준비" |
+| …157738 | 2026-08-20 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업 영양사 했었는데 웬만하면 비추 드립니다 | 기타 | (답변) 전 대기업 영양사가 업무량·책임·타 사업장 지원·수당 미지급으로 그만뒀다며 비추 | 여기저기 지원보내는건 기본이고 연장수당, 유류비도 잘 못받으면서 | |
+| …157738 | 2026-08-05 | 영양사 | 알 수 없음 | 알 수 없음 | 영양사 / 2년차 | 기타 | (답변) 대기업 영양사 업무 강도가 세다 | 대기업 영양사도 업무가 쎄긴하죠 | |
+| …110566 | 2023-09-03 | 영양사 | 알 수 없음 | 알 수 없음 | 7년을 영양사를 하다가 | Q5,기타 | 7년차 영양사가 식단 불평불만에 치여 이직했으나 새 직무도 안 맞아 고민 | 식단 불평불만들이나 이거저거 너무 치여서 | 17년 경력 영양사 답변자 공감. 다른 답변자(직업 미명시)는 "매일 메뉴로 평가되고 미입고·음식 부족/잔반 등 변수 많다" |
+| …40028 | 2021-05-04 | 알 수 없음 | 병원 | 알 수 없음 | | Q5,기타 | 병원과 산업체 영양사의 업무·업무 강도 차이 질문 | Q.업무 강도는 어떤지? | 병원은 365일·치료식으로 강도가 높다는 의견. 강도는 조리종사자가 잘 따르느냐에 달렸다는 의견(직업 미명시) |
+| …151927 | 2025-12-28 | 영양사 | 알 수 없음 | 알 수 없음 | 파트 영양사 일 때문에 허리가 너무 아픈데 | 기타 | 바트 운반·배식으로 허리 통증이 심해 퇴사 시점 고민 | 계속해서 무거운 바트를 몇 번씩이나 들어야 하고 | 건강이 우선이라는 의견. 경력자 후임이면 발주처 위주 인수인계로 2주가 필요 없다는 의견 |
+| …1432 | 2018-11-07 | 영양사 | 알 수 없음 | 알 수 없음 | 지금은 1년차 영양사로써 일하고 있습니다 | Q1,기타 | 1년차 영양사가 직무가 안 맞는다며 다른 진로를 물음 | 영양사는 정말 저랑 안맞는것같아요 | 한 답변자가 영양사 일을 "늘 똑같이 식단만 짜는 우울한 삶"이라고 표현 |
+| …107780 | 2023-07-23 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업 단급 영양사로 근무하는 사람으로서 | 기타 | (답변) 주방 소음과 주방 한켠 사무실을 이유로 단체급식 영양사를 비추 | 사무실이 주방 한켠에 있는곳도 대다수고요. | |
+| …107780 | 2023-08-12 | 영양사 | 알 수 없음 | 알 수 없음 | 영양사 / 9년차 | 기타 | (답변) 단체급식과 임상을 모두 해봤지만 둘 다 비추 | 단체급식, 임상영양사 둘다 해본 사람으로서 둘다 비추 | |
+| …71562 | 2022-05-12 | 조리사·조리원 | 병원 | 알 수 없음 | 대학병원 조리실무사, 일명 급식 여사님이 | Q5,기타 | 병원 조리실무사가 텃세·반복 업무·영양사/조리사와의 위계에 회의를 느껴 퇴사 고민 | 소름끼치게 무한반복적인 업무에 허무함 상실감을 | 업장에 따라 조리사가 영양사보다 우위인 곳도 있다는 의견. 영양사는 조리실장과 잘 지내야 통솔이 쉽다는 의견 |
+| …71562 | 2022-05-13 | 영양사 | 알 수 없음 | 알 수 없음 | 조리사로도 근무해봤고, 영양사로도 근무해봤씁니다 | Q5 | (답변) 업장에 따라 조리사가 영양사보다 우위인 곳도 있다 | 어떤곳은 조리사가 영양사보다 우위에 있는곳도 있어요 | |
+
+**잡코리아 판단 메모**
+- **16865의 '중소 위탁업체':** 글쓴이가 밝힌 "지점은 4개뿐", "위탁급식 사업을 막 시작한 곳"을 근거로 판단했습니다.
+- **157738 첫 번째 행:** 답변자의 프로필 직업은 '매장관리자'입니다. 본문에서 "대기업 영양사 했었는데"라고 밝혀서 영양사로 기록했습니다.
+
+---
+
+## E. 브런치
+
+**검색 방법과 주소 형식**
+- 검색은 제시된 API(sortBy=accu, pageSize=20)로 했고, 모두 200 JSON을 받았습니다. 결과가 적게 나온 긴 검색어가 없어 두 단어 재검색은 필요 없었습니다.
+- **주소 형식:** 사전 확인과 달리 `https://brunch.co.kr/@<userId>/<no>`는 "존재하지 않는 사용자"가 뜹니다. `https://brunch.co.kr/@@<userId>/<no>`로 열면 실제 주소로 이동하고, 그 최종 주소를 url로 기록했습니다.
+- **fetch:** brunch.co.kr 글 페이지는 fetch가 실패해서 탭으로 열어 읽었습니다.
+- **댓글:** 기록한 글은 모두 댓글창을 열어 확인했습니다. 댓글이 0건인 글은 comments 칸을 비웠습니다.
+
+**검색어별 결과 (앞 20건 제목 확인)**
+
+| 검색어 | totalCount | 연 글 수 |
+|---|---|---|
+| 영양사 식단 | 24,259 | 1 |
+| 위탁급식 영양사 | 402 | 3 |
+| 산업체 영양사 | 2,214 | 4 |
+| 구내식당 영양사 | 2,803 | 2 |
+| 영양사 식단가 | 1,632 | 2 |
+| 영양사 클레임 | 3,243 | 4 |
+| 영양사 고충 | 9,927 | 3 |
+| 영양사 업무 | 244,041 | 3 |
+| 영양사 퇴사 | 68,239 | 4 |
+| 급식 영양사 현실 | 1,058 | 6 |
+
+**집계**
+- 열어 본 글: 32건
+- 기록: 글 26건, 28행 (영양사 댓글 2건은 별도 행)
+- 열었지만 기록하지 않은 글 6건: Cby/64, 2KxS/80(영양사가 없는 사업장), 1mvL/195, etIG/4(본문이 짧고 직업 미명시), DUj/769, Cby/220
+- 로그인 필요, 삭제 글, 차단: 없음
+
+**파일:** `C:\Users\김우진\.aside\u\0\sessions\2026-12-09_rM1SwWLwFYHWEU9O\tmp\brunch.json`
+
+**기록 표** (url 앞부분은 `https://brunch.co.kr/`)
+
+| url | date | job | setting | company_type | evidence | topics | summary | quote | comments |
+|---|---|---|---|---|---|---|---|---|---|
+| @378c0b30b2fb4b1/8 | 2021-04-15 | 영양사 | 기타 | 대형 위탁업체 | 인턴 영양사로 첫 입사했을 때만 해도 | Q5,Q6,기타 | 실무 영양사의 하루(검수·미입고 클레임·추가발주·원산지/알레르기 메뉴표 출력·식수 정산·월마감 등)와 식수 파악 실패로 질책받은 일 | 인턴 영양사와 달라진 점은 업무가 더 많아졌다는 것이다 | 현직·전직 영양사 댓글 여러 건이 공감만 표시 |
+| @378c0b30b2fb4b1/9 | 2021-04-22 | 영양사 | 기타 | 대형 위탁업체 | 얘들아, 나 영양사 때려치울 거야. | Q5,기타 | 식수·재고 착오 책임을 혼자 지고 질책받아 그만두기로 결심 | 나는 되려 영양사가 내 길이 아니라는 교훈을 배워버렸다 | 대기업 영양사 퇴사자 댓글 공감 |
+| @378c0b30b2fb4b1/9 | 2021-07-18 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업영양사로 9년 근무하다 새벽근무에 지쳐 | Q5,기타 | (댓글) 새벽근무·무보상 야근·갑을 관계·일방 발령·모두의 입맛 맞추기 부담으로 그만둠 | 갑과 을 사이에서 치여 한없이 작아지며 | |
+| @378c0b30b2fb4b1/10 | 2021-04-29 | 영양사 | 기타 | 대형 위탁업체 | 실무 영양사가 되어 갖은 고초와 수난을 겪다 | 기타 | 본사 팀장이 먼 사업장 발령을 일방적으로 밀어붙인 일과 사내 험담 | 그래서 집 근처로 발령을 내줄까 하는데 거기 들어갈 사람이 잘 없어 | 직업 관련 구체 의견 없음 |
+| @378c0b30b2fb4b1/11 | 2021-05-06 | 영양사 | 알 수 없음 | 대형 위탁업체 | 영양사로 근무한 1년 반 동안 | 기타 | 퇴사 후 단체급식 영양사는 다시 안 하려 함. 대기업 영양사 급여가 낮다고 강조 | 단체급식 영양사는 하기 싫으니 | |
+| @161fd36b63764e4/76 | 2026-04-20 | 급식 이용자 | 학교 | 알 수 없음 | 초등영어전공 교사맘입니다 | Q2,Q4,Q6 | 학부모가 급식시스템으로 짠 식단표의 알레르기 표시가 실제 납품과 다를 수 있다는 문제에 개선 요구 | 알레르기 표시가 실제 납품되는 음식과 다를 수 있다고 | |
+| @dudnwl/162 | 2023-05-15 | 영양사 | 학교 | 알 수 없음 | 영양사인 나는 사지가 찢겨 나가는 것 같다 | Q5,기타 | 조리 인력 결원으로 반제품에 의존하고 대체인력 채용·식단변경을 반복하는데 민원까지 받음 | 대체인력 채용관련 및 식단변경 같은 일을 몇번이나 반복하는지 | 영양교사 댓글 2건 공감. 조리원이 줄어 반찬 가짓수가 줄었다는 댓글 |
+| @favorite0801/110 | 2026-04-08 | 조리사·조리원 | 학교 | 알 수 없음 | 내가 하는 일은 초등학교 급식 배식 알바이다 | Q5 | 배식 알바가 본 조리사 4명·하루 400인분의 업무 강도 | 조리사가 4명인데(조리장 포함) 하루에 400인분을 만든다 | |
+| @favorite0801/113 | 2026-04-17 | 알 수 없음 | 학교 | 알 수 없음 | | Q5 | 영양사의 잦은 배치 변경, 조리장 산재 공석으로 대체 인력을 매번 새로 교육 | 그때마다 일을 다시 가르쳐야 해서 주방에서 아주 힘들다고 한다. | |
+| @kshno1/27 | 2026-10-27 | 급식 이용자 | 학교 | 알 수 없음 | 이 학교에 더 근무하고 싶다는 생각까지 들게 만든다 | Q5 | 교직원 시선: 한 끼 3천 원 남짓 예산·배분 계산·민원 속 영양사·조리사의 어려움 | 한 끼에 3,000원 남짓한 예산으로 | |
+| @jooyunha/222 | 2025-08-15 | 알 수 없음 | 기타 | 알 수 없음 | | Q5,Q6,기타 | 영양사 업무는 1인이 기획·조율·행정·민원을 떠안는 구조 (산업체 3식, 조리인력 스케줄 등) | 겉으로는 ‘메뉴를 화려하게 잘 짜는지 아닌지’로만 평가받지만 | |
+| @1089db72a24e488/322 | 2024-11-10 | 영양사 | 알 수 없음 | 알 수 없음 | 얼떨결에 영양사가 되어 18년간 근무하고 있다 | Q5 | 월 4회 이벤트 메뉴 부담. 예산은 적은데 고객은 새 메뉴를 원함 | 산업체 영양사들은 늘 돈이 문제다. | |
+| @1089db72a24e488/238 | 2024-05-03 | 영양사 | 산업체 위탁 | 알 수 없음 | 얼떨결에 영양사가 되어 18년간 근무하고 있다 | Q2,Q5 | 고객사 클레임 "메뉴가 맨날 똑같다" 대응으로 주1회 일품. 선호 특식은 단가 때문에 드묾 | 제일 많이 들어오는 클레임 중 하나가 메뉴가 맨날 똑같다는 것이다 | |
+| @1089db72a24e488/58 | 2022-09-25 | 영양사 | 산업체 직영 | 직영 | 얼떨결에 영양사가 되어 18년간 근무하고 있다 | Q5,Q6,기타 | 케이터링사에서 차별 발언을 듣고 이직. 위탁에서 직영으로 바뀐 식당을 세팅하며 조리원 구인·PPT 보고 | 다 완성된 엑셀에 숫자만 넣으면 되는 일만 했었는데 PPT라니! | |
+| @5c4222dd359241b/110 | 2022-03-24 | 영양사 | 학교 | 알 수 없음 | 초보 영양사인 저는 | Q5,Q6,기타 | 위탁업체 소속 학교 영양사라 식자재·단가 결정권이 없음. 조리원 관리·서류·품의/결재 업무에 비해 보수가 낮음 | 식자재의 품질과 단가에 아무런 결정권이 없었다 | |
+| @lemon153/66 | 2026-07-12 | 알 수 없음 | 알 수 없음 | 알 수 없음 | | Q5,기타 | 직업상담사가 전한 사례: 구내식당 영양사가 대체 불가·휴가 곤란·조리사 이탈로 지쳐 퇴사 의사 | 누가 대체할 수 없는 일이라 휴가도 어려웠고 | |
+| @05cad5fbbbfc46c/13 | 2024-11-07 | 조리사·조리원 | 기타 | 알 수 없음 | 대학교 구내식당 여사님 | Q5 | 대학교 구내식당 조리원: 메뉴는 영양사 뜻대로 움직이고 잔소리가 심함 | 대부분 영양사의 뜻대로 움직인다. | |
+| @tibia-femur/15 | 2026-05-10 | 영양사 | 알 수 없음 | 알 수 없음 | 영양사로 2년 근무했다 | Q5,기타 | 박봉과 연상 조리사 인력관리 스트레스로 이직 | 인력관리에 극심한 스트레스를 받았다 | |
+| @moara/110 | 2026-10-29 | 알 수 없음 | 알 수 없음 | 알 수 없음 | | Q2,Q5 | 회계 담당자 시선: 식재료비를 아낀 영양사가 실제로는 고객사 평가·위생 점수가 낮았음 | 돈은 잘 남길지 몰라도 고객사 평가는 안 좋아요. | |
+| @mari/5 | 2018-09-07 | 영양사 | 알 수 없음 | 알 수 없음 | 나의 전 직업은 영양사다. | Q1,Q2,Q5 | 담당자의 추상적 요구·식자재 중복 클레임으로 식단 작성 시간이 늘고 겹침 확인이 어려움 | 다수인 고객들의 요구사항보다 한 명인 담당자의 요구사항이다 | 현직 12년차 영양사 공감(별도 행) |
+| @mari/5 | 2018-09-10 | 영양사 | 알 수 없음 | 알 수 없음 | 현직 12년차 영양사로써 매우 공감해요. | 기타 | (댓글) 친절하면 요구가 늘어 거리를 두게 됐지만 안전한 먹거리 소명은 지키겠다 | 어느순간 빙썅이 더 편한 상태가 되어버린 지금이 참 웃픕니다 | |
+| @senses/209 | 2024-09-16 | 급식 이용자 | 알 수 없음 | 알 수 없음 | | Q2,Q5 | 대기업 직원 시선: 저염 식단에 반찬 투정이 나와 소금·후추를 비치하고 고염·고탄수 메뉴로 회귀 | 건강한 저염 식단을 선보였는데 | |
+| @denase/124 | 2025-05-03 | 알 수 없음 | 학교 | 알 수 없음 | | Q5,Q6,기타 | 보건교사가 전한 대규모 학교 영양교사 고충: 조리종사원 10명 이상, 전처리 반발, 초과근무, 행정실과 갈등 | 업무가 너무 많아 3월 내내 끝없이 매일 초과근무하고 | |
+| @banghr/18 | 2024-11-08 | 영양사 | 산업체 직영 | 직영 | 글 쓰는 영양사입니다 | Q5,기타 | 백화점 직영 직원식당(중식 1300식) 영양사: 식권·매점 판매, 조리원 갈등 중재, 직원 불만에 시달리다 퇴직 | 1300명의 기호를 어느 누가 만족시킬 수 있으랴? | |
+| @9b39f0e36015406/106 | 2026-04-05 | 영양사 | 알 수 없음 | 알 수 없음 | 26년차 영양사 엄마의 육아와 요리 이야기 | Q5 | 근무인원 절반이 신규라 바쁜 와중에 이벤트 메뉴 150여 개를 직접 만듦 | 요즘 근무인원의 절반이 한 달도 안 된 신규입사자라 | |
+| @nabii29/194 | 2025-08-01 | 알 수 없음 | 알 수 없음 | 알 수 없음 | | Q5 | 영양실 근무자가 휴무 조정 번복·근무일수 누락 등 영양사의 인력 관리에 실망해 퇴사 | 영양사가 내 B반 근무일수를 체크하지 않은 거였다 | |
+| @dudnwl/328 | 2023-07-25 | 알 수 없음 | 학교 | 알 수 없음 | | Q2,Q3,Q5 | 단백질 20% 이하 지침·채식의 날·감사 부담은 영양사에게만 오고 채소는 잔반으로 버려짐 | 없는 돈에 메론 발주했는데 은근 많이 잔반통에 | 작성자 답글: 4가지 이상 남김없이 먹으면 잔반 스티커 지급 |
+| @you9888/51 | 2022-05-06 | 영양사 | 어린이집·복지시설 | 알 수 없음 | 나는 '어린이급식관리지원센터'에서 근무하는 영양사다. | Q4 | 중앙센터의 통합정보시스템·식단작성프로그램 UX(메뉴 등록 후 불필요한 알림)가 불편 | 사용자가 자동으로 넘어가는 것이 아니라, 한번 더 읽어보고 불편하게 | |
+
+**브런치 판단 메모**
+- **'대형 위탁업체':** @378c0b30b2fb4b1 연재의 글 제목("대기업 정규직 영양사")과 본문("단체급식 회사")을 근거로 판단했습니다.
+- **@1089db72a24e488/238의 '산업체 위탁':** 본문에 나온 "고객사" 표현에서 판단했습니다.
+- **job 분류:** 작성자가 영양사라고 직접 쓰지 않은 글은 영양사 연재처럼 보여도 job을 '알 수 없음'으로 두었습니다 (@dudnwl/328, @jooyunha/222 등).
+- **배식 알바:** 직업 선택지에 없어서 가장 가까운 '조리사·조리원'으로 분류했습니다 (@favorite0801/110).
+
+탭은 모두 닫았습니다.
+Thinking: I need about 13 rows verified out of 62, so I'll check roughly 15. Pann pages can be fetched directly, jobkorea may or may not work with fetch, and brunch needs the browser tab. For each row I'm checking that the quote and evidence match the source word for word, and that the dates are right.
+
+I'm checking the next batch of rows, starting with whether the job category for one of the 급식 이용자 entries is a weak fit given its evidence. One row assigns 배식 알바 to 조리사·조리원, which is a stretch, so I'm deciding whether to keep it with a note or mark it 알 수 없음. A couple of others I'm flagging to confirm the setting and the job category against the source.
+
+
+
+repl(title: '결과 파일 취합·중복 확인',
+     code: "const dir='C:\\\\Users\\\\김우진\\\\.aside\\\\u\\\\0\\\\sessions\\\\2026-12-09_rM1SwWLwFYHWEU9O\\\\tmp\\\\';\n" +
+       'const all=[];\n' +
+       "for (const f of ['theqoo','instiz','pann','jobkorea','brunch']) { const a=JSON.parse(await fs.readFile(dir+f+'.json','utf8')); console.log(f,a.length); all.push(...a); }\n" +
+       "const keys={}; all.forEach((r,i)=>{const k=r.url+'|'+r.quote; keys[k]=(keys[k]||0)+1;});\n" +
+       "console.log('dup', Object.entries(keys).filter(([k,v])=>v>1));\n" +
+       "all.forEach((r,i)=>console.log(i+1, r.source, r.url, r.date, '|E:', r.evidence, '|Q:', r.quote, r.evidence.length, r.quote.length));") [toolu_015sHEctqbpwBj8AmWVrxjwM]
+
+ > theqoo 0
+instiz 0
+pann 23
+jobkorea 11
+brunch 28
+dup []
+1 네이트판 https://pann.nate.com/talk/370434126 2023-07-02 |E: 저는 단체급식 회사에 다니고 있는 20대 영양사입니다 |Q: 저희가 메뉴를 작성하면 꼭 메뉴를 컴펌 받아야 합니다 29 29
+2 네이트판 https://pann.nate.com/talk/370434126 2023-07-02 |E: 저도 영양사인데,, 위탁에서 같이 겪은일도 있고 |Q: 3~5000원정도 밥 먹으면서 참 서글퍼요. 26 24
+3 네이트판 https://pann.nate.com/talk/366927353 2022-07-19 |E: 9년정도 학교에서 영양사로 근무하고있는 |Q: 아이들의 기호도도 아주 중요한 급식구성 요소입니다 21 27
+4 네이트판 https://pann.nate.com/talk/311624453 2011-06-03 |E: 전 산업체에서도 일했고, 지금은 병원에서 일하고 있는데요 |Q: 사실 메뉴 짤때, 칼로리, 영양가,기호도만 생각해서는 짤 수 없거든요. 31 39
+5 네이트판 https://pann.nate.com/talk/311624453 2011-06-03 |E: 2500원으로 식단짜는데 이해좀 해주세요 |Q: 요즘 식단표랑 메뉴표기명이 조금 틀렷다고 점수를20점을 준사람들땜에 22 37
+6 네이트판 https://pann.nate.com/talk/339273237 2017-10-30 |E: 현직 고등학교영양사입니다. |Q: 식재료비는 인건비, 운영비(공공요금 등) 제외하면 2,730원입니다. 14 38
+7 네이트판 https://pann.nate.com/talk/370434126 2023-07-02 |E: 저도 15년전에 위탁업체로 영양사 했었는데 |Q: 영양사가 직접 막노동을 해줘야 이익이 나는 구조구요 23 28
+8 네이트판 https://pann.nate.com/talk/340287577 2018-01-14 |E: 학교 기간제 영양교사로 일했던 전직 영양교사입니다 |Q: 초등학생 식단으로 550~600kcal 제공 식단입니다 27 30
+9 네이트판 https://pann.nate.com/talk/340287577 2018-01-14 |E: 저도 현재 대기업 위탁급식 영양사인데요 |Q: 재료비 50퍼 쓴다고하면 2000원짜리 급식내면서 21 27
+10 네이트판 https://pann.nate.com/talk/1299157 2006-10-17 |E: 저는 유통업의 직원식당을 책임지고 있는 영양사구요 |Q: 식단가에 따라 찬수가 증가하거나 혹은 메뉴의 레벨이 달라지지요 27 34
+11 네이트판 https://pann.nate.com/talk/340233490 2018-01-12 |E: 저희 엄마는 관공서 구내식당에서 일하십니다. |Q: 2시간만에 200인분의 식사를 3명이 마련하는것은 불가능하다고 합니다. 24 39
+12 네이트판 https://pann.nate.com/talk/340233490 2018-01-12 |E: 저도 저런상황으로 관공서 영양사로 일해봤었는데요 |Q: 조리가 간편한 완제품 사용만 늘어날거고.. 그건 고스란히 클레임으로 26 37
+13 네이트판 https://pann.nate.com/talk/340167466 2018-01-09 |E: 저희 회사 식사 |Q: 회사에서 직원들 식사 잘나오라고 단가 올려줬는데.. 8 28
+14 네이트판 https://pann.nate.com/talk/315744149 2012-05-12 |E: 건물(공기관)안에 구내식당이 있는데 |Q: 근데 음식이 딱 가격만치만 나와요. 19 19
+15 네이트판 https://pann.nate.com/talk/756299 2005-10-13 |E: 저도 아직은 초보 영양사 입니다. |Q: 생각지 않게 그 전 메뉴와 중복되고... 18 22
+16 네이트판 https://pann.nate.com/talk/3851180 2009-03-04 |E: 병원에 근무하는 영양사 입니다. |Q: 식사에 대한 클레임이 나오지는 안을까.. 17 22
+17 네이트판 https://pann.nate.com/talk/374553592 2025-07-10 |E: 요양원에서 영양사로 3년 넘게 근무해 왔습니다 |Q: 식단은 영양사 개인의 고유권한이라고 하니 25 22
+18 네이트판 https://pann.nate.com/talk/348522133 2019-12-10 |E: 대기업 영양사입니다. |Q: 책임감이 너무 막대하고... 11 15
+19 네이트판 https://pann.nate.com/talk/2575370 2008-04-27 |E: 고등학교 영양사입니다. |Q: 메뉴작성,등록,식재수정,식재발주,ccp,나이스,조리계획표수정,메뉴표 12 37
+20 네이트판 https://pann.nate.com/talk/1337240 2006-11-11 |E: 그동안 우리 영양사들은 똑같이 4년공부한 친구들에 비하면 |Q: 자기 좋은 것만 해달라는 급식소의 장들에게 31 23
+21 네이트판 https://pann.nate.com/talk/375482088 2026-06-25 |E: 자녀를 키우고 있는 아빠입니다. |Q: 칼로리도 겨우 520kcal를 맴돕니다. 17 22
+22 네이트판 https://pann.nate.com/talk/369381969 2023-02-25 |E: 큰 규모의 종교재단소속의 국공립어린이집입니다. |Q: 200명분 음식을 60명분만 주문하라. 25 21
+23 네이트판 https://pann.nate.com/talk/375637608 2026-09-24 |E: 원하던 기업에 이직을 성공해서 근무중인 영양사임 |Q: 그게 너무 높게 나오면 메뉴 수정하고 그걸 반복하다가 26 29
+24 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=16865 2020-06-06 |E: 신입 2개월차 영양사 입니다 |Q: 아직 단가에 맞춰 식단짜는 것도 어렵고 힘이드네요 15 27
+25 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=157738 2026-08-20 |E: 대기업 영양사 했었는데 웬만하면 비추 드립니다 |Q: 여기저기 지원보내는건 기본이고 연장수당, 유류비도 잘 못받으면서 25 35
+26 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=157738 2026-08-05 |E: 영양사 / 2년차 |Q: 대기업 영양사도 업무가 쎄긴하죠 9 17
+27 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=110566 2023-09-03 |E: 7년을 영양사를 하다가 |Q: 식단 불평불만들이나 이거저거 너무 치여서 12 22
+28 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=40028 2021-05-04 |E:  |Q: Q.업무 강도는 어떤지? 0 13
+29 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=151927 2025-12-28 |E: 파트 영양사 일 때문에 허리가 너무 아픈데 |Q: 계속해서 무거운 바트를 몇 번씩이나 들어야 하고 23 26
+30 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=1432 2018-11-07 |E: 지금은 1년차 영양사로써 일하고 있습니다 |Q: 영양사는 정말 저랑 안맞는것같아요 22 18
+31 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=107780 2023-07-23 |E: 대기업 단급 영양사로 근무하는 사람으로서 |Q: 사무실이 주방 한켠에 있는곳도 대다수고요. 22 23
+32 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=107780 2023-08-12 |E: 영양사 / 9년차 |Q: 단체급식, 임상영양사 둘다 해본 사람으로서 둘다 비추 9 29
+33 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=71562 2022-05-12 |E: 대학병원 조리실무사, 일명 급식 여사님이 |Q: 소름끼치게 무한반복적인 업무에 허무함 상실감을 22 25
+34 잡코리아 https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=71562 2022-05-13 |E: 조리사로도 근무해봤고, 영양사로도 근무해봤씁니다 |Q: 어떤곳은 조리사가 영양사보다 우위에 있는곳도 있어요 26 28
+35 브런치 https://brunch.co.kr/@378c0b30b2fb4b1/8 2021-04-15 |E: 인턴 영양사로 첫 입사했을 때만 해도 |Q: 인턴 영양사와 달라진 점은 업무가 더 많아졌다는 것이다 20 30
+36 브런치 https://brunch.co.kr/@378c0b30b2fb4b1/9 2021-04-22 |E: 얘들아, 나 영양사 때려치울 거야. |Q: 나는 되려 영양사가 내 길이 아니라는 교훈을 배워버렸다 19 30
+37 브런치 https://brunch.co.kr/@378c0b30b2fb4b1/9 2021-07-18 |E: 대기업영양사로 9년 근무하다 새벽근무에 지쳐 |Q: 갑과 을 사이에서 치여 한없이 작아지며 24 21
+38 브런치 https://brunch.co.kr/@378c0b30b2fb4b1/10 2021-04-29 |E: 실무 영양사가 되어 갖은 고초와 수난을 겪다 |Q: 그래서 집 근처로 발령을 내줄까 하는데 거기 들어갈 사람이 잘 없어 24 37
+39 브런치 https://brunch.co.kr/@378c0b30b2fb4b1/11 2021-05-06 |E: 영양사로 근무한 1년 반 동안 |Q: 단체급식 영양사는 하기 싫으니 16 16
+40 브런치 https://brunch.co.kr/@161fd36b63764e4/76 2026-04-20 |E: 초등영어전공 교사맘입니다 |Q: 알레르기 표시가 실제 납품되는 음식과 다를 수 있다고 13 29
+41 브런치 https://brunch.co.kr/@dudnwl/162 2023-05-15 |E: 영양사인 나는 사지가 찢겨 나가는 것 같다 |Q: 대체인력 채용관련 및 식단변경 같은 일을 몇번이나 반복하는지 23 33
+42 브런치 https://brunch.co.kr/@favorite0801/110 2026-04-08 |E: 내가 하는 일은 초등학교 급식 배식 알바이다 |Q: 조리사가 4명인데(조리장 포함) 하루에 400인분을 만든다 24 32
+43 브런치 https://brunch.co.kr/@favorite0801/113 2026-04-17 |E:  |Q: 그때마다 일을 다시 가르쳐야 해서 주방에서 아주 힘들다고 한다. 0 35
+44 브런치 https://brunch.co.kr/@kshno1/27 2026-10-27 |E: 이 학교에 더 근무하고 싶다는 생각까지 들게 만든다 |Q: 한 끼에 3,000원 남짓한 예산으로 28 20
+45 브런치 https://brunch.co.kr/@jooyunha/222 2025-08-15 |E:  |Q: 겉으로는 ‘메뉴를 화려하게 잘 짜는지 아닌지’로만 평가받지만 0 33
+46 브런치 https://brunch.co.kr/@1089db72a24e488/322 2024-11-10 |E: 얼떨결에 영양사가 되어 18년간 근무하고 있다 |Q: 산업체 영양사들은 늘 돈이 문제다. 25 19
+47 브런치 https://brunch.co.kr/@1089db72a24e488/238 2024-05-03 |E: 얼떨결에 영양사가 되어 18년간 근무하고 있다 |Q: 제일 많이 들어오는 클레임 중 하나가 메뉴가 맨날 똑같다는 것이다 25 36
+48 브런치 https://brunch.co.kr/@1089db72a24e488/58 2022-09-25 |E: 얼떨결에 영양사가 되어 18년간 근무하고 있다 |Q: 다 완성된 엑셀에 숫자만 넣으면 되는 일만 했었는데 PPT라니! 25 35
+49 브런치 https://brunch.co.kr/@5c4222dd359241b/110 2022-03-24 |E: 초보 영양사인 저는 |Q: 식자재의 품질과 단가에 아무런 결정권이 없었다 10 25
+50 브런치 https://brunch.co.kr/@lemon153/66 2026-07-12 |E:  |Q: 누가 대체할 수 없는 일이라 휴가도 어려웠고 0 24
+51 브런치 https://brunch.co.kr/@05cad5fbbbfc46c/13 2024-11-07 |E: 대학교 구내식당 여사님 |Q: 대부분 영양사의 뜻대로 움직인다. 12 18
+52 브런치 https://brunch.co.kr/@tibia-femur/15 2026-05-10 |E: 영양사로 2년 근무했다 |Q: 인력관리에 극심한 스트레스를 받았다 12 19
+53 브런치 https://brunch.co.kr/@moara/110 2026-10-29 |E:  |Q: 돈은 잘 남길지 몰라도 고객사 평가는 안 좋아요. 0 27
+54 브런치 https://brunch.co.kr/@mari/5 2018-09-07 |E: 나의 전 직업은 영양사다. |Q: 다수인 고객들의 요구사항보다 한 명인 담당자의 요구사항이다 14 32
+55 브런치 https://brunch.co.kr/@mari/5 2018-09-10 |E: 현직 12년차 영양사로써 매우 공감해요. |Q: 어느순간 빙썅이 더 편한 상태가 되어버린 지금이 참 웃픕니다 22 33
+56 브런치 https://brunch.co.kr/@senses/209 2024-09-16 |E:  |Q: 건강한 저염 식단을 선보였는데 0 16
+57 브런치 https://brunch.co.kr/@denase/124 2025-05-03 |E:  |Q: 업무가 너무 많아 3월 내내 끝없이 매일 초과근무하고 0 29
+58 브런치 https://brunch.co.kr/@banghr/18 2024-11-08 |E: 글 쓰는 영양사입니다 |Q: 1300명의 기호를 어느 누가 만족시킬 수 있으랴? 11 28
+59 브런치 https://brunch.co.kr/@9b39f0e36015406/106 2026-04-05 |E: 26년차 영양사 엄마의 육아와 요리 이야기 |Q: 요즘 근무인원의 절반이 한 달도 안 된 신규입사자라 23 28
+60 브런치 https://brunch.co.kr/@nabii29/194 2025-08-01 |E:  |Q: 영양사가 내 B반 근무일수를 체크하지 않은 거였다 0 27
+61 브런치 https://brunch.co.kr/@dudnwl/328 2023-07-25 |E:  |Q: 없는 돈에 메론 발주했는데 은근 많이 잔반통에 0 25
+62 브런치 https://brunch.co.kr/@you9888/51 2022-05-06 |E: 나는 '어린이급식관리지원센터'에서 근무하는 영양사다. |Q: 사용자가 자동으로 넘어가는 것이 아니라, 한번 더 읽어보고 불편하게 29 37
+Thinking: I need to verify at least 13 items, which is 20% of 62. I'll check 16 instead: seven from pann, three from jobkorea fetched directly, and six from brunch via the tab. For each I'll confirm the evidence and quote are present, plus the date, and compare text with whitespace normalized while also reporting exact matches.
+
+
+
+repl(title: '원문 대조 (네이트판·잡코리아)',
+     code: 'const sample=[1,4,6,8,12,19,23,24,27,33];\n' +
+       "const norm=s=>s.replace(/&nbsp;/g,' ').replace(/\\s+/g,' ');\n" +
+       'const cache={}; const vres=[];\n' +
+       'for (const n of sample){ const r=all[n-1];\n' +
+       `  if(!cache[r.url]){ const res=await fetch(r.url); const html=await res.text(); cache[r.url]={status:res.status, raw:html, txt:norm(html.replace(/<br\\s*\\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'"))}; await sleep(2500);}\n` +
+       "  const c=cache[r.url]; const d=r.date.replace(/-/g,'.');\n" +
+       "  vres.push([n,c.status,'E:'+(r.evidence? c.txt.includes(norm(r.evidence)):'-'),'Q:'+c.txt.includes(norm(r.quote)),'date:'+(c.txt.includes(d)||c.txt.includes(r.date))]);\n" +
+       '}\n' +
+       "console.log(vres.map(x=>x.join(' ')).join('\\n'));") [toolu_01EkaN68NZwvmSgschTrLRCQ]
+
+ > 1 200 E:true Q:true date:true
+4 200 E:true Q:true date:true
+6 200 E:false Q:false date:true
+8 200 E:true Q:true date:true
+12 200 E:true Q:true date:true
+19 200 E:true Q:true date:true
+23 200 E:true Q:true date:true
+24 200 E:true Q:true date:true
+27 200 E:true Q:true date:true
+33 200 E:true Q:true date:true
+
+repl(title: '6번 행 원문 확인',
+     code: "const t6=cache[all[5].url].txt; for (const k of ['고등학교영양사','2,730']) { let i=t6.indexOf(k); console.log(k,i, i>=0?t6.slice(Math.max(0,i-60),i+80):''); }") [toolu_014tewXRxYEqM3eF8svT7EwT]
+
+ > 고등학교영양사 4260 71 +2017년 10월 30일 랭킹 더보기 톡톡 회사생활 속상해요 목록 이전글 다음글 안녕하세요 , 현직 고등학교영양사입니다 . 제가 글을 쓴 이유는 너무 억울해서입니다 . 사실 판에 글을 써본 적도 없고 , 자주하지 않은 편이라 .. 글 솜씨가 부
+2,730 5301 경우는 급식비는 4,000 원에 미치지 못하고 , 식재료비는 인건비 , 운영비 ( 공공요금 등 ) 제외하면 2,730 원입니다 . 이걸로 4 찬 살림 꾸려가고 시대는 변해 아이들 입맛에 맞는 다양한 메뉴를 넣으면 정말 빠듯하네요 . 저희 영양사들 현장
+Thinking: I'm noticing the HTML wraps punctuation in spans, which adds stray spaces. So I'll compare the content with spaces removed, especially those before punctuation.
+
+
+
+repl(title: '공백 무시 비교',
+     code: "const ns=s=>s.replace(/\\s+/g,''); console.log(ns(t6).includes(ns(all[5].evidence)), ns(t6).includes(ns(all[5].quote)));\n" +
+       "const rawi=cache[all[5].url].raw.indexOf('2,730'); console.log(cache[all[5].url].raw.slice(rawi-300,rawi+60));") [toolu_01Mn9NEJ2Q5YyDhFum8GuH3C]
+
+ > true true
+spacing: 0pt; mso-font-width: 100%; mso-text-raise: 0pt; mso-fareast-font-family: 함초롬바탕;">) </span><span style="font-family: 함초롬바탕; mso-fareast-font-family: 함초롬바탕;">제외하면 </span><span lang="EN-US" style="letter-spacing: 0pt; mso-font-width: 100%; mso-text-raise: 0pt; mso-fareast-font-family: 함초롬바탕;">2,730</span><span style="font-family: 함초롬바탕; mso-fareast-fon
+Thinking: I've confirmed the span text matches the source exactly, so the split was just from my tag-stripping. Next I'll pull the brunch figures from the tab, which are 36, 41, 47, 54, 58, and 62, and I'll read them from the page's innerText.
+
+
+
+repl(title: '원문 대조 (브런치)',
+     code: 'const bs=[36,41,47,54,58,62]; const bres=[];\n' +
+       'for (const n of bs){ const r=all[n-1];\n' +
+       "  if (!page) await openTab(r.url); else await page.goto(r.url,{waitUntil:'domcontentloaded'});\n" +
+       '  await sleep(3000);\n' +
+       '  const txt=await page.evaluate(()=>document.body.innerText);\n' +
+       '  const fu=page.url();\n' +
+       "  const d=r.date.replace(/-/g,'. ');\n" +
+       "  bres.push([n, fu===r.url?'url-ok':'url:'+fu, 'E:'+(r.evidence?ns(txt).includes(ns(r.evidence)):'-'), 'Q:'+ns(txt).includes(ns(r.quote)), 'exactQ:'+txt.includes(r.quote), 'date:'+(txt.includes(d)||txt.includes(r.date)||txt.includes(r.date.replace(/-/g,'.')))]);\n" +
+       '}\n' +
+       "console.log(bres.map(x=>x.join(' ')).join('\\n'));") [toolu_011CKBfQa9akYtvEpBCeQGTa]
+
+ > ✔︎ Opened a new tab and set it active: tabs[0], page → 09화 대기업 영양사 되면 좋을 것 같죠? (https://brunch.co.kr/@378c0b30b2fb4b1/9)
+36 url-ok E:true Q:true exactQ:true date:false
+41 url-ok E:true Q:true exactQ:true date:false
+47 url-ok E:true Q:true exactQ:true date:false
+54 url-ok E:true Q:true exactQ:true date:false
+58 url-ok E:true Q:true exactQ:true date:false
+62 url-ok E:true Q:true exactQ:true date:false
+Thinking: I'm noting that brunch shows dates like "Apr 22. 2021", so I'll need to check the dates on this page and one other. I'm thinking about using a regex on the last page's date, 2022-05-06, but I'm also wondering whether to recheck with the month-name format instead.
+
+
+
+repl(title: '브런치 작성일 대조',
+     code: "const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\n" +
+       'const dres=[];\n' +
+       "for (const n of bs){ const r=all[n-1]; await page.goto(r.url,{waitUntil:'domcontentloaded'}); await sleep(2500);\n" +
+       ' const txt=await page.evaluate(()=>document.body.innerText);\n' +
+       " const [y,m,dd]=r.date.split('-'); const f=`${mn[+m-1]} ${+dd}. ${y}`; const f2=`${mn[+m-1]} ${dd}. ${y}`;\n" +
+       ' const found=txt.match(/[A-Z][a-z]{2} \\d{1,2}\\. \\d{4}/g)||[];\n' +
+       " dres.push([n,r.date, txt.includes(f)||txt.includes(f2), found.slice(0,3).join(',')]);}\n" +
+       "console.log(dres.map(x=>x.join(' ')).join('\\n')); await closeTab(page);") [toolu_01QhhAX8UnVnsyseJRBn5UQD]
+
+ > 36 2021-04-22 true Apr 22. 2021
+41 2023-05-15 true May 15. 2023
+47 2024-05-03 true May 3. 2024
+54 2018-09-07 true Sep 7. 2018
+58 2024-11-08 true Nov 8. 2024
+62 2022-05-06 true May 6. 2022
+[system] last tab closed. `page` is now null. call openTab(url) to open a new one.
+[system] no current open tabs in this session.
+Thinking: All 16 rows check out. Now I'm applying my corrections to the aggregates: row 5 becomes "알 수 없음" since the author only mentioned budgeting 2,500 won for meals, and I'm unsure whether row 42's 배식 알바 should keep the 조리사·조리원 label or be marked as unknown.
+
+I'm weighing whether the 배식 알바 writer should be recorded as 알 수 없음 with a note, since the job options have no category for that role. Then I'm reconsidering row 44: the evidence only shows they work at the school, not that they eat the meals, so I'll mark the job as 알 수 없음 and keep the evidence. Row 56 has no evidence at all for 급식 이용자, so I'll also change it to 알 수 없음.
+
+I'm going to check the job labels I just changed for rows 8 and 2575370 and add notes, then compute the counts. I'll also tally the job and setting crosstabs and the topic counts, handling topics whether they're stored as an array or a string.
+
+16행(26%)이 원문과 글자 그대로 일치했고 작성일도 맞았습니다. 직업을 직접 밝히지 않은 근거 약한 분류 몇 건은 '알 수 없음'으로 고친 뒤 집계하겠습니다.
+
+
+
+repl(title: '보정·집계·표 생성',
+     code: "const fix={5:{job:'알 수 없음'},42:{job:'알 수 없음'},44:{job:'알 수 없음'},56:{job:'알 수 없음'}};\n" +
+       "const rows=all.map((r,i)=>({...r,...(fix[i+1]||{}), topics: Array.isArray(r.topics)?r.topics.join(','):String(r.topics)}));\n" +
+       'const cnt=(f)=>{const o={}; rows.forEach(r=>{const k=f(r); (Array.isArray(k)?k:[k]).forEach(x=>o[x]=(o[x]||0)+1)}); return o;};\n' +
+       "console.log('source',JSON.stringify(cnt(r=>r.source)));\n" +
+       "console.log('job',JSON.stringify(cnt(r=>r.job)));\n" +
+       "console.log('setting',JSON.stringify(cnt(r=>r.setting)));\n" +
+       "console.log('jobxsetting',JSON.stringify(cnt(r=>r.job+'/'+r.setting)));\n" +
+       "console.log('company',JSON.stringify(cnt(r=>r.company_type)));\n" +
+       "console.log('topics',JSON.stringify(cnt(r=>r.topics.split(/[,\\s]+/).filter(Boolean))));\n" +
+       "console.log('uniqueUrls',new Set(rows.map(r=>r.url)).size, JSON.stringify(Object.fromEntries(['네이트판','잡코리아','브런치'].map(s=>[s,new Set(rows.filter(r=>r.source===s).map(r=>r.url)).size]))));\n" +
+       "const esc=s=>String(s??'').replace(/\\|/g,'／').replace(/\\n/g,' ');\n" +
+       "const cols=['source','url','date','job','setting','company_type','evidence','topics','summary','quote','comments'];\n" +
+       "const md='| # | '+cols.join(' | ')+' |\\n|'+'---|'.repeat(cols.length+1)+'\\n'+rows.map((r,i)=>'| '+(i+1)+' | '+cols.map(c=>esc(r[c])).join(' | ')+' |').join('\\n');\n" +
+       "const art='C:\\\\Users\\\\김우진\\\\.aside\\\\u\\\\0\\\\sessions\\\\2026-12-09_rM1SwWLwFYHWEU9O\\\\artifacts\\\\';\n" +
+       'await fs.mkdir(art,{recursive:true});\n' +
+       "await fs.writeFile(art+'4단계_영양사글_기록표.md',md,'utf8');\n" +
+       `const csv='\\ufeff#,'+cols.join(',')+'\\n'+rows.map((r,i)=>[i+1,...cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"')].join(',')).join('\\n');\n` +
+       "await fs.writeFile(art+'4단계_영양사글_기록표.csv',csv,'utf8');\n" +
+       "const back=(await fs.readFile(art+'4단계_영양사글_기록표.csv','utf8')).split('\\n').length;\n" +
+       "console.log('csv lines',back);\n" +
+       'console.log(md);') [toolu_01EFrR9c2R2hjDrAKGqPYgiE]
+
+ > source {"네이트판":23,"잡코리아":11,"브런치":28}
+job {"영양사":41,"알 수 없음":15,"급식 이용자":4,"조리사·조리원":2}
+setting {"산업체 위탁":5,"학교":13,"알 수 없음":27,"기타":9,"병원":3,"어린이집·복지시설":3,"산업체 직영":2}
+jobxsetting {"영양사/산업체 위탁":5,"영양사/학교":6,"알 수 없음/알 수 없음":5,"영양사/알 수 없음":21,"영양사/기타":5,"알 수 없음/기타":2,"급식 이용자/알 수 없음":1,"급식 이용자/기타":1,"영양사/병원":1,"알 수 없음/어린이집·복지시설":2,"급식 이용자/학교":2,"알 수 없음/병원":1,"조리사·조리원/병원":1,"알 수 없음/학교":5,"영양사/산업체 직영":2,"조리사·조리원/기타":1,"영양사/어린이집·복지시설":1}
+company {"알 수 없음":53,"대형 위탁업체":6,"중소 위탁업체":1,"직영":2}
+topics {"Q2":11,"Q5":48,"기타":37,"Q6":9,"Q3":3,"Q1":5,"Q4":2}
+uniqueUrls 52 {"네이트판":18,"잡코리아":8,"브런치":26}
+csv lines 63
+| # | source | url | date | job | setting | company_type | evidence | topics | summary | quote | comments |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 네이트판 | https://pann.nate.com/talk/370434126 | 2023-07-02 | 영양사 | 산업체 위탁 | 알 수 없음 | 저는 단체급식 회사에 다니고 있는 20대 영양사입니다 | Q2,Q5,기타 | 산업체 위탁급식 영양사가 고객사 총무팀의 수시 업무지시, 낮은 식단가에 고급 메뉴 요구, 담당자 개인 취향에 따른 메뉴 변경과 그로 인한 메뉴 반복 불만, 열악한 주방 환경을 토로함 | 저희가 메뉴를 작성하면 꼭 메뉴를 컴펌 받아야 합니다 | 전·현직 위탁 영양사들이 위탁산업체는 대부분 비슷하다며 이직을 권하는 등 공감 다수, 일부는 녹음·신고를 권함 |
+| 2 | 네이트판 | https://pann.nate.com/talk/370434126 | 2023-07-02 | 영양사 | 산업체 위탁 | 알 수 없음 | 저도 영양사인데,, 위탁에서 같이 겪은일도 있고 | Q5 | (댓글) 위탁 영양사가 3~5000원 수준 식단가로 과도한 요구를 받는 현실에 서글픔을 표함 | 3~5000원정도 밥 먹으면서 참 서글퍼요. |  |
+| 3 | 네이트판 | https://pann.nate.com/talk/366927353 | 2022-07-19 | 영양사 | 학교 | 알 수 없음 | 9년정도 학교에서 영양사로 근무하고있는 | Q5,기타 | 학교영양사가 정해진 1인 급식비와 입찰(EAT) 구매 제약 속에서 기호도와 영양을 맞추려 고민하는데, 방송의 랍스타 급식 사례로 비교·요구를 받는 고충을 토로함 | 아이들의 기호도도 아주 중요한 급식구성 요소입니다 | 예산이 큰 특수 학교라 가능했다는 의견과 응원이 다수, 교사는 양만 많아 보이게 찍는 사진을 비판, 학부모는 탄단지 균형을 더 원한다고 함 |
+| 4 | 네이트판 | https://pann.nate.com/talk/311624453 | 2011-06-03 | 영양사 | 산업체 위탁 | 알 수 없음 | 전 산업체에서도 일했고, 지금은 병원에서 일하고 있는데요 | Q5 | 산업체 위탁 시절 식권 3500원 중 식재비 1400~1500원으로 다양한 입맛을 맞춰 메뉴를 짜야 해 힘들었다는 영양사의 하소연 | 사실 메뉴 짤때, 칼로리, 영양가,기호도만 생각해서는 짤 수 없거든요. | 영양사 지인·현직 영양사들이 공감, 위에서 게시보다 적은 식재료비를 넘기지 말라고 한다는 댓글도 있음 |
+| 5 | 네이트판 | https://pann.nate.com/talk/311624453 | 2011-06-03 | 알 수 없음 | 알 수 없음 | 알 수 없음 | 2500원으로 식단짜는데 이해좀 해주세요 | Q5,Q6 | (댓글) 식단표와 메뉴 표기명이 조금 틀렸다고 낮은 평가점수를 받아 힘들다며 2500원 식단가의 어려움을 호소함 | 요즘 식단표랑 메뉴표기명이 조금 틀렷다고 점수를20점을 준사람들땜에 |  |
+| 6 | 네이트판 | https://pann.nate.com/talk/339273237 | 2017-10-30 | 영양사 | 학교 | 알 수 없음 | 현직 고등학교영양사입니다. | Q5,기타 | 학교영양사가 식재료비 2,730원으로 4찬과 다양한 메뉴를 꾸리기 빠듯하고, 식단 외에도 HACCP 서류·발주·검수·결산·입찰 등 업무가 많은데 비리 집단으로 오해받는다고 토로함 | 식재료비는 인건비, 운영비(공공요금 등) 제외하면 2,730원입니다. | 베플은 학부모·학생·교사의 요구가 서로 엇갈려 식단 불만을 듣는다고 공감, 납품업체 직원은 입찰가에 맞춘 예산 작성이 1원만 틀려도 퇴짜라고 덧붙임 |
+| 7 | 네이트판 | https://pann.nate.com/talk/370434126 | 2023-07-02 | 영양사 | 산업체 위탁 | 알 수 없음 | 저도 15년전에 위탁업체로 영양사 했었는데 | Q5,기타 | (댓글) 전직 위탁 영양사가 인건비 절감을 위해 영양사가 배식·세척 등 막노동까지 해야 이익이 나는 구조라고 말함 | 영양사가 직접 막노동을 해줘야 이익이 나는 구조구요 |  |
+| 8 | 네이트판 | https://pann.nate.com/talk/340287577 | 2018-01-14 | 영양사 | 학교 | 알 수 없음 | 학교 기간제 영양교사로 일했던 전직 영양교사입니다 | Q3,Q5 | 전직 학교 영양교사가 식단가 2800원(식재료비 2400원) 친환경 무상급식에서 초등 550~600kcal 기준으로 테마·채식의 날 식단을 운영한 사례를 소개함 | 초등학생 식단으로 550~600kcal 제공 식단입니다 | 식단 칭찬이 많았으나, 영양교사·영양사 구분 태도에 대한 반발과 위탁·직영 식단가 차이를 지적하는 댓글이 있음 |
+| 9 | 네이트판 | https://pann.nate.com/talk/340287577 | 2018-01-14 | 영양사 | 알 수 없음 | 대형 위탁업체 | 저도 현재 대기업 위탁급식 영양사인데요 | Q5 | (댓글) 대기업 위탁급식 영양사가 식단가제 위탁은 식단가 4000원이라도 재료비 50%인 2000원 안에서 식단을 짜고 인건비·경비까지 해결해야 한다고 반박함 | 재료비 50퍼 쓴다고하면 2000원짜리 급식내면서 |  |
+| 10 | 네이트판 | https://pann.nate.com/talk/1299157 | 2006-10-17 | 영양사 | 기타 | 알 수 없음 | 저는 유통업의 직원식당을 책임지고 있는 영양사구요 | Q5,기타 | 유통업 직원식당 위탁 영양사가 식단가 중 재료비가 43~45% 수준이라 900원 안팎으로 밥·국·반찬을 차려야 하고, 본사로부터 매출 증대·재료비 절감 압박을 받는다고 토로함 | 식단가에 따라 찬수가 증가하거나 혹은 메뉴의 레벨이 달라지지요 | 영양사라고 밝힌 댓글이 식단만 짜는 게 아니라 식당 업무 전체를 총괄한다며 공감 |
+| 11 | 네이트판 | https://pann.nate.com/talk/340233490 | 2018-01-12 | 알 수 없음 | 기타 | 알 수 없음 | 저희 엄마는 관공서 구내식당에서 일하십니다. | Q2,Q5 | 관공서 위탁 구내식당에서 조리 인력 3명이 200인분을 준비하는데 근무시간이 줄어 오픈을 늦추자 고객사가 계약 취소를 언급해 결국 무급으로 일찍 출근하게 됐다는 가족의 사연 | 2시간만에 200인분의 식사를 3명이 마련하는것은 불가능하다고 합니다. | 관공서 영양사 경험자 댓글은 이런 상황이면 완제품 사용이 늘고 클레임으로 돌아온다고 함, 다른 댓글은 배식완료 시간 근거자료를 요청하라고 조언 |
+| 12 | 네이트판 | https://pann.nate.com/talk/340233490 | 2018-01-12 | 영양사 | 기타 | 알 수 없음 | 저도 저런상황으로 관공서 영양사로 일해봤었는데요 | Q2,Q5 | (댓글) 관공서 영양사 경험자가 조리 인력 시간이 부족하면 간편 완제품 사용이 늘어 클레임으로 돌아오고, 회사는 근무시간·재료비를 줄이며 고객사는 먹을 게 없다고 한다고 말함 | 조리가 간편한 완제품 사용만 늘어날거고.. 그건 고스란히 클레임으로 |  |
+| 13 | 네이트판 | https://pann.nate.com/talk/340167466 | 2018-01-09 | 급식 이용자 | 알 수 없음 | 알 수 없음 | 저희 회사 식사 | Q5,기타 | 회사 구내식당 이용 직원이 단가를 1천원 올린 뒤 새 영양사 시절 잠깐 나아졌던 식단이 영양사 퇴사 후 다시 부실해졌다며 불만을 제기함 | 회사에서 직원들 식사 잘나오라고 단가 올려줬는데.. | 이용자 댓글 다수가 단가 대비 양과 질이 부족하다고 동조, 단가 6050원에 190명 규모라는 언급도 있음 |
+| 14 | 네이트판 | https://pann.nate.com/talk/315744149 | 2012-05-12 | 급식 이용자 | 기타 | 알 수 없음 | 건물(공기관)안에 구내식당이 있는데 | Q5,기타 | 공기관 구내식당(한 끼 3000원) 이용자가 메뉴가 가격만큼만 나오고 영양사가 배식량과 잔반을 통제하는 데 불만을 토로함 | 근데 음식이 딱 가격만치만 나와요. | 3천원이면 재료비가 천원대라 영양사가 잔반을 줄여 재료비에 더 쓰려는 것이라는 반론 댓글이 있음 |
+| 15 | 네이트판 | https://pann.nate.com/talk/756299 | 2005-10-13 | 영양사 | 알 수 없음 | 알 수 없음 | 저도 아직은 초보 영양사 입니다. | Q5 | 초보 영양사가 박봉과 많은 업무 속에서도 직접 짠 식단·레시피로 고객 만족을 얻는 보람을 말하며, 메뉴 중복·색 조화·1인 분량 산정 실수에 따른 입고량 문제를 겪는다고 씀 | 생각지 않게 그 전 메뉴와 중복되고... | 영양사라고 밝힌 댓글 여러 개가 공감과 응원 |
+| 16 | 네이트판 | https://pann.nate.com/talk/3851180 | 2009-03-04 | 영양사 | 병원 | 알 수 없음 | 병원에 근무하는 영양사 입니다. | 기타 | 병원 영양사가 반복적으로 이물질 클레임을 걸며 보상을 요구하는 환자 때문에 매일 클레임을 걱정하며 출근한다고 토로함 | 식사에 대한 클레임이 나오지는 안을까.. | 영양사라고 밝힌 댓글은 무슨 일만 터지면 영양사 탓이라고 공감, 급식업체 직원 댓글은 고객 입장에서는 작은 위생 문제도 불쾌할 수 있다고 반론 |
+| 17 | 네이트판 | https://pann.nate.com/talk/374553592 | 2025-07-10 | 알 수 없음 | 어린이집·복지시설 | 알 수 없음 | 요양원에서 영양사로 3년 넘게 근무해 왔습니다 | Q2,Q5,기타 | (지인 전언) 요양원 영양사가 한 직원의 당근 알레르기를 3년간 배려했으나 완제품 반찬 속 당근 문제로 원장에게 질책받고 식단 권한을 두고 갈등한 끝에 밀려났다는 사연 | 식단은 영양사 개인의 고유권한이라고 하니 |  |
+| 18 | 네이트판 | https://pann.nate.com/talk/348522133 | 2019-12-10 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업 영양사입니다. | 기타 | 입사 1년이 안 된 대기업 영양사가 막대한 책임감과 사람 관계로 극심한 스트레스를 받아 퇴사를 고민함 | 책임감이 너무 막대하고... |  |
+| 19 | 네이트판 | https://pann.nate.com/talk/2575370 | 2008-04-27 | 영양사 | 학교 | 대형 위탁업체 | 고등학교 영양사입니다. | Q1,Q5,Q6,기타 | 대기업 소속으로 고등학교 급식에 배치된 신입 영양사가 메뉴 작성·등록·식재 발주·CCP·나이스·메뉴표 등 업무가 많아 밤샘이 잦고 점장의 괴롭힘과 발주 실수 사비 부담까지 겪는다고 호소함 | 메뉴작성,등록,식재수정,식재발주,ccp,나이스,조리계획표수정,메뉴표 |  |
+| 20 | 네이트판 | https://pann.nate.com/talk/1337240 | 2006-11-11 | 영양사 | 알 수 없음 | 알 수 없음 | 그동안 우리 영양사들은 똑같이 4년공부한 친구들에 비하면 | Q2,기타 | 영양사 교사화 논쟁 속에서 영양사가 낮은 대우와 조리원·급식소장의 요구에 시달리며 20년 넘게 일해 왔다고 항변함 | 자기 좋은 것만 해달라는 급식소의 장들에게 | 댓글 다수는 영양교사 제도에 반대하며 영양사의 업무를 깎아내리는 반론 |
+| 21 | 네이트판 | https://pann.nate.com/talk/375482088 | 2026-06-25 | 급식 이용자 | 학교 | 알 수 없음 | 자녀를 키우고 있는 아빠입니다. | Q3,Q5,Q6 | 초등학생 학부모가 같은 예산의 옆 학교 식단표와 비교해 자녀 학교 식단이 값싸고 조리 편한 메뉴 위주이며 칼로리도 낮다고 민원을 제기함 | 칼로리도 겨우 520kcal를 맴돕니다. | 댓글 모두 학부모 입장에서 공감하며 감사가 필요하다고 함 |
+| 22 | 네이트판 | https://pann.nate.com/talk/369381969 | 2023-02-25 | 알 수 없음 | 어린이집·복지시설 | 알 수 없음 | 큰 규모의 종교재단소속의 국공립어린이집입니다. | Q5 | 어린이집 학부모 측 고발글로, 원장이 영양사에게 유기농·브랜드 제품 대신 저렴한 제품, 자연식 대신 과자, 200명분 음식을 60명분만 주문하라고 지시했다고 폭로함 | 200명분 음식을 60명분만 주문하라. | 전직 유치원교사 댓글이 사진은 푸짐해 보여도 양이 적고 전날 급식을 다음날 넣는 곳이 많다고 동조 |
+| 23 | 네이트판 | https://pann.nate.com/talk/375637608 | 2026-09-24 | 영양사 | 알 수 없음 | 알 수 없음 | 원하던 기업에 이직을 성공해서 근무중인 영양사임 | Q1,Q5,기타 | 신규 오픈 지점에 발령된 위탁 메인 영양사가 메뉴 작성 후 식자재비 계산·초과 시 수정 반복·레시피 작성·발주·법적 서류에 고객사 업무와 회사 업무까지 겹쳐 집에서도 일했다며 동료 영양사와의 갈등을 토로함 | 그게 너무 높게 나오면 메뉴 수정하고 그걸 반복하다가 |  |
+| 24 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=16865 | 2020-06-06 | 영양사 | 알 수 없음 | 중소 위탁업체 | 신입 2개월차 영양사 입니다 | Q1,Q5,기타 | 위탁급식을 막 시작한 회사의 신입 영양사가 혼자 3개 지점의 식단·발주·결산·입찰 제안서까지 맡아 업무 과다를 호소함 | 아직 단가에 맞춰 식단짜는 것도 어렵고 힘이드네요 | 답변 15건 대부분(요리사 등)이 신입에게 3개 지점은 과하다며 체계 잡힌 곳으로 이직을 권함, 일부는 일하면서 이직 준비하라는 의견 |
+| 25 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=157738 | 2026-08-20 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업 영양사 했었는데 웬만하면 비추 드립니다 | 기타 | (답변) 전 대기업 영양사가 업무량·책임·타 사업장 지원·수당 미지급 스트레스로 그만뒀다며 영양사를 비추함 | 여기저기 지원보내는건 기본이고 연장수당, 유류비도 잘 못받으면서 |  |
+| 26 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=157738 | 2026-08-05 | 영양사 | 알 수 없음 | 알 수 없음 | 영양사 / 2년차 | 기타 | (답변) 2년차 영양사가 대기업 영양사 업무 강도가 세다고 언급 | 대기업 영양사도 업무가 쎄긴하죠 |  |
+| 27 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=110566 | 2023-09-03 | 영양사 | 알 수 없음 | 알 수 없음 | 7년을 영양사를 하다가 | Q5,기타 | 7년차 영양사가 식단 불평불만 등에 치여 품질관리로 이직했으나 새 직무도 맞지 않아 고민함 | 식단 불평불만들이나 이거저거 너무 치여서 | 17년 근무 영양사 답변자가 공감하며 자신도 타 업종을 알아보는 중이라 함; 다른 답변자는 영양사 업무를 매일 메뉴로 평가받고 미입고·음식 부족/잔반 등 변수가 많은 일로 설명 |
+| 28 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=40028 | 2021-05-04 | 알 수 없음 | 병원 | 알 수 없음 |  | Q5,기타 | 병원 영양사와 산업체 영양사의 업무·업무 강도 차이를 묻는 질문 | Q.업무 강도는 어떤지? | 답변: 병원은 365일 급식·치료식/산모식으로 식단 고려사항과 업무강도가 높다는 의견; 다른 답변은 업무강도가 체력보다 조리종사자가 영양사를 잘 따르느냐에 달렸다고 함(직업 미명시) |
+| 29 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=151927 | 2025-12-28 | 영양사 | 알 수 없음 | 알 수 없음 | 파트 영양사 일 때문에 허리가 너무 아픈데 | 기타 | 파트 영양사가 무거운 바트 운반·배식으로 허리 통증이 심해 퇴사 시점을 고민함 | 계속해서 무거운 바트를 몇 번씩이나 들어야 하고 | 답변 2건: 건강 우선으로 바로 병원 가라는 의견, 경력자 후임이면 발주처·특이사항 위주 인수인계로 2주가 필요 없다는 의견 |
+| 30 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=1432 | 2018-11-07 | 영양사 | 알 수 없음 | 알 수 없음 | 지금은 1년차 영양사로써 일하고 있습니다 | Q1,기타 | 1년차 영양사가 직무가 맞지 않는다며 영양사 외 진로를 물음 | 영양사는 정말 저랑 안맞는것같아요 | 한 답변자는 영양사를 그만두고 건강기능식품 회사로 옮겼다며 영양사 일을 늘 똑같이 식단만 짜는 우울한 삶이라고 표현 |
+| 31 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=107780 | 2023-07-23 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업 단급 영양사로 근무하는 사람으로서 | 기타 | (답변) 대기업 단체급식 영양사가 주방 소음·주방 한켠 사무실 등 근무환경을 들어 단체급식 영양사를 권하지 않음 | 사무실이 주방 한켠에 있는곳도 대다수고요. |  |
+| 32 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=107780 | 2023-08-12 | 영양사 | 알 수 없음 | 알 수 없음 | 영양사 / 9년차 | 기타 | (답변) 단체급식과 임상영양사를 모두 해본 영양사가 둘 다 비추하며 미련 없으면 다른 진로를 권함 | 단체급식, 임상영양사 둘다 해본 사람으로서 둘다 비추 |  |
+| 33 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=71562 | 2022-05-12 | 조리사·조리원 | 병원 | 알 수 없음 | 대학병원 조리실무사, 일명 급식 여사님이 | Q5,기타 | 병원 급식 조리실무사가 텃세와 반복 업무, 영양사·조리사와의 위계에 회의를 느껴 퇴사를 고민함 | 소름끼치게 무한반복적인 업무에 허무함 상실감을 | 영양사·조리사 경험 답변자는 업장에 따라 조리사가 영양사보다 우위인 곳도 있다고 함; 다른 답변은 영양사가 조리실장과 잘 지내야 조리원 통솔이 쉽다고 설명 |
+| 34 | 잡코리아 | https://www.jobkorea.co.kr/User/Qstn/AnswerWrite?qstnNo=71562 | 2022-05-13 | 영양사 | 알 수 없음 | 알 수 없음 | 조리사로도 근무해봤고, 영양사로도 근무해봤씁니다 | Q5 | (답변) 조리사·영양사 경험자가 업장에 따라 조리사가 영양사보다 우위인 곳도 있다며 업장별 차이가 크다고 함 | 어떤곳은 조리사가 영양사보다 우위에 있는곳도 있어요 |  |
+| 35 | 브런치 | https://brunch.co.kr/@378c0b30b2fb4b1/8 | 2021-04-15 | 영양사 | 기타 | 대형 위탁업체 | 인턴 영양사로 첫 입사했을 때만 해도 | Q5,Q6,기타 | 대기업 단체급식 회사 실무 영양사가 검수·미입고 클레임·추가발주·원산지/알레르기 메뉴표 출력·검식·보존식·식수 정산·발주·월마감 등 하루 업무와 식수 파악 실패로 질책받은 일을 서술 | 인턴 영양사와 달라진 점은 업무가 더 많아졌다는 것이다 | 현직·전직 영양사라고 밝힌 댓글 여러 건이 공감만 표시(구체 의견 없음) |
+| 36 | 브런치 | https://brunch.co.kr/@378c0b30b2fb4b1/9 | 2021-04-22 | 영양사 | 기타 | 대형 위탁업체 | 얘들아, 나 영양사 때려치울 거야. | Q5,기타 | 식수·재고 파악 착오 책임을 혼자 지고 점장에게 질책받으며 영양사를 그만두기로 마음먹은 경험 | 나는 되려 영양사가 내 길이 아니라는 교훈을 배워버렸다 | 대기업 영양사를 그만둔 지 2달 됐다는 댓글 등 공감; 9년차 전직 영양사 댓글은 별도 행 |
+| 37 | 브런치 | https://brunch.co.kr/@378c0b30b2fb4b1/9 | 2021-07-18 | 영양사 | 알 수 없음 | 알 수 없음 | 대기업영양사로 9년 근무하다 새벽근무에 지쳐 | Q5,기타 | (댓글) 대기업 영양사 9년·직영 1년 후 새벽근무·무보상 야근·갑을 관계·일방 발령·모두의 입맛을 맞춰야 하는 부담으로 영양사를 그만둠 | 갑과 을 사이에서 치여 한없이 작아지며 |  |
+| 38 | 브런치 | https://brunch.co.kr/@378c0b30b2fb4b1/10 | 2021-04-29 | 영양사 | 기타 | 대형 위탁업체 | 실무 영양사가 되어 갖은 고초와 수난을 겪다 | 기타 | 단체급식 회사 본사 팀장이 다른 영양사 대신 먼 사업장 발령을 사실상 일방적으로 밀어붙인 일과 사내 험담을 서술 | 그래서 집 근처로 발령을 내줄까 하는데 거기 들어갈 사람이 잘 없어 | 영양사 직업 관련 구체 의견 댓글 없음 |
+| 39 | 브런치 | https://brunch.co.kr/@378c0b30b2fb4b1/11 | 2021-05-06 | 영양사 | 알 수 없음 | 대형 위탁업체 | 영양사로 근무한 1년 반 동안 | 기타 | 대기업 영양사 퇴사 후 단체급식 영양사는 다시 하기 싫어 다른 직무·대학원을 준비, 대기업 영양사 급여가 낮다고 강조 | 단체급식 영양사는 하기 싫으니 |  |
+| 40 | 브런치 | https://brunch.co.kr/@161fd36b63764e4/76 | 2026-04-20 | 급식 이용자 | 학교 | 알 수 없음 | 초등영어전공 교사맘입니다 | Q2,Q4,Q6 | 알레르기 아동 학부모가 학교 식단표의 알레르기 표시가 실제 납품 식품과 다를 수 있다는 영양사 설명(급식시스템으로 식단표 작성)에 개선을 요구 | 알레르기 표시가 실제 납품되는 음식과 다를 수 있다고 |  |
+| 41 | 브런치 | https://brunch.co.kr/@dudnwl/162 | 2023-05-15 | 영양사 | 학교 | 알 수 없음 | 영양사인 나는 사지가 찢겨 나가는 것 같다 | Q5,기타 | 학교급식 조리 인력 결원·잦은 퇴사로 반제품·가공품에 의존하고 대체인력 채용·식단변경을 반복하며 민원까지 받는 현실을 고발 | 대체인력 채용관련 및 식단변경 같은 일을 몇번이나 반복하는지 | 영양교사라고 밝힌 댓글 2건 공감; 다른 댓글은 조리원이 줄면서 반찬 가짓수가 줄었다고 함 |
+| 42 | 브런치 | https://brunch.co.kr/@favorite0801/110 | 2026-04-08 | 알 수 없음 | 학교 | 알 수 없음 | 내가 하는 일은 초등학교 급식 배식 알바이다 | Q5 | 초등학교 배식 알바가 조리사 4명이 하루 400인분을 만드는 업무 강도와 까다로운 영양사를 언급 | 조리사가 4명인데(조리장 포함) 하루에 400인분을 만든다 |  |
+| 43 | 브런치 | https://brunch.co.kr/@favorite0801/113 | 2026-04-17 | 알 수 없음 | 학교 | 알 수 없음 |  | Q5 | 학교 급식실에서 메인 반찬 담당 순환, 영양사의 잦은 배치 변경, 조리장 산재 공석으로 대체 알바를 매번 새로 가르치는 어려움 | 그때마다 일을 다시 가르쳐야 해서 주방에서 아주 힘들다고 한다. |  |
+| 44 | 브런치 | https://brunch.co.kr/@kshno1/27 | 2026-10-27 | 알 수 없음 | 학교 | 알 수 없음 | 이 학교에 더 근무하고 싶다는 생각까지 들게 만든다 | Q5 | 학교 교직원 시선에서 한 끼 3천원 남짓 예산·배분량 계산·민원 속에서 일하는 영양사·조리사의 어려움 | 한 끼에 3,000원 남짓한 예산으로 |  |
+| 45 | 브런치 | https://brunch.co.kr/@jooyunha/222 | 2025-08-15 | 알 수 없음 | 기타 | 알 수 없음 |  | Q5,Q6,기타 | 영양사 직군별 역량교육을 준비한 강사가 영양사 업무가 1인 원맨팀으로 기획·조율·행정·민원까지 떠안는다고 정리(산업체 3식 메뉴, 조리인력 스케줄, 민원 등) | 겉으로는 ‘메뉴를 화려하게 잘 짜는지 아닌지’로만 평가받지만 |  |
+| 46 | 브런치 | https://brunch.co.kr/@1089db72a24e488/322 | 2024-11-10 | 영양사 | 알 수 없음 | 알 수 없음 | 얼떨결에 영양사가 되어 18년간 근무하고 있다 | Q5 | 매달 4번 이벤트 메뉴를 해야 했고 산업체 영양사는 늘 예산이 문제인데 고객은 새롭고 맛있는 음식을 원한다고 회고 | 산업체 영양사들은 늘 돈이 문제다. |  |
+| 47 | 브런치 | https://brunch.co.kr/@1089db72a24e488/238 | 2024-05-03 | 영양사 | 산업체 위탁 | 알 수 없음 | 얼떨결에 영양사가 되어 18년간 근무하고 있다 | Q2,Q5 | 고객사 클레임 중 "메뉴가 맨날 똑같다"가 가장 듣기 싫어 주1회 일품을 넣었고, 선호 특식은 단가 때문에 자주 못 낸다고 회고 | 제일 많이 들어오는 클레임 중 하나가 메뉴가 맨날 똑같다는 것이다 |  |
+| 48 | 브런치 | https://brunch.co.kr/@1089db72a24e488/58 | 2022-09-25 | 영양사 | 산업체 직영 | 직영 | 얼떨결에 영양사가 되어 18년간 근무하고 있다 | Q5,Q6,기타 | 케이터링 회사의 팀 경쟁·외모/결혼 차별 발언으로 이직 후, 위탁에서 직영으로 바뀐 회사 구내식당을 처음부터 세팅하며 조리원 구인·PPT 보고까지 맡은 경험 | 다 완성된 엑셀에 숫자만 넣으면 되는 일만 했었는데 PPT라니! |  |
+| 49 | 브런치 | https://brunch.co.kr/@5c4222dd359241b/110 | 2022-03-24 | 영양사 | 학교 | 알 수 없음 | 초보 영양사인 저는 | Q5,Q6,기타 | 위탁업체 소속 학교 영양사로 식자재 품질·단가 결정권이 없었고, 조리원 관리·서류·품의/결재 등 막대한 업무에 비해 보수가 낮다고 토로 | 식자재의 품질과 단가에 아무런 결정권이 없었다 |  |
+| 50 | 브런치 | https://brunch.co.kr/@lemon153/66 | 2026-07-12 | 알 수 없음 | 알 수 없음 | 알 수 없음 |  | Q5,기타 | 직업상담사가 전한 사내 구내식당 영양사 사례: 대체 불가·휴가 곤란·조리사 이탈로 혼자 감당하다 지쳐 퇴사 의사를 밝힘 | 누가 대체할 수 없는 일이라 휴가도 어려웠고 |  |
+| 51 | 브런치 | https://brunch.co.kr/@05cad5fbbbfc46c/13 | 2024-11-07 | 조리사·조리원 | 기타 | 알 수 없음 | 대학교 구내식당 여사님 | Q5 | 대학교 구내식당 조리원이 점심메뉴를 조리실장과 의논하되 영양사 뜻대로 움직이고 잔소리가 심한 현장 분위기를 서술 | 대부분 영양사의 뜻대로 움직인다. |  |
+| 52 | 브런치 | https://brunch.co.kr/@tibia-femur/15 | 2026-05-10 | 영양사 | 알 수 없음 | 알 수 없음 | 영양사로 2년 근무했다 | Q5,기타 | 박봉과 연상 조리사 인력관리 스트레스로 영양사 2년 만에 이직 | 인력관리에 극심한 스트레스를 받았다 |  |
+| 53 | 브런치 | https://brunch.co.kr/@moara/110 | 2026-10-29 | 알 수 없음 | 알 수 없음 | 알 수 없음 |  | Q2,Q5 | 회계 담당자가 식재료비를 적게 써 수익이 좋던 영양사가 실제로는 고객사 평가·위생 점수가 낮았다는 사례를 전함 | 돈은 잘 남길지 몰라도 고객사 평가는 안 좋아요. |  |
+| 54 | 브런치 | https://brunch.co.kr/@mari/5 | 2018-09-07 | 영양사 | 알 수 없음 | 알 수 없음 | 나의 전 직업은 영양사다. | Q1,Q2,Q5 | 담당자의 추상적 요구와 식자재 중복 클레임 때문에 식단 작성 시간이 늘고 매주 식자재 겹침 확인이 어렵다고 토로 | 다수인 고객들의 요구사항보다 한 명인 담당자의 요구사항이다 | 현직 12년차 영양사 댓글이 공감(별도 행) |
+| 55 | 브런치 | https://brunch.co.kr/@mari/5 | 2018-09-10 | 영양사 | 알 수 없음 | 알 수 없음 | 현직 12년차 영양사로써 매우 공감해요. | 기타 | (댓글) 피급식자에게 친절하면 오히려 요구가 늘어 거리를 두게 됐지만 안전한 먹거리 제공 소명은 지키겠다는 현직 영양사 의견 | 어느순간 빙썅이 더 편한 상태가 되어버린 지금이 참 웃픕니다 |  |
+| 56 | 브런치 | https://brunch.co.kr/@senses/209 | 2024-09-16 | 알 수 없음 | 알 수 없음 | 알 수 없음 |  | Q2,Q5 | 대기업 직원 시선: 연수원에서 저염 식단을 냈다가 맛없다는 반찬 투정으로 소금·후추를 비치하고 고염·고탄수 메뉴로 돌아섬 | 건강한 저염 식단을 선보였는데 |  |
+| 57 | 브런치 | https://brunch.co.kr/@denase/124 | 2025-05-03 | 알 수 없음 | 학교 | 알 수 없음 |  | Q5,Q6,기타 | 보건교사가 전한 대규모 학교 영양교사의 고충: 조리종사원 10명 이상 관리, 복잡한 조리·전처리에 반발, 초과근무, 행정실과 업무 갈등 | 업무가 너무 많아 3월 내내 끝없이 매일 초과근무하고 |  |
+| 58 | 브런치 | https://brunch.co.kr/@banghr/18 | 2024-11-08 | 영양사 | 산업체 직영 | 직영 | 글 쓰는 영양사입니다 | Q5,기타 | 백화점 직영 직원식당(중식 1300식) 메인 영양사로 메뉴플랜·발주·검수 외 식권·매점 판매, 조리원 갈등 중재, 직원 불만 건의에 시달리다 퇴직 | 1300명의 기호를 어느 누가 만족시킬 수 있으랴? |  |
+| 59 | 브런치 | https://brunch.co.kr/@9b39f0e36015406/106 | 2026-04-05 | 영양사 | 알 수 없음 | 알 수 없음 | 26년차 영양사 엄마의 육아와 요리 이야기 | Q5 | 근무인원 절반이 신규입사자라 바쁜 와중에 이벤트 메뉴(화분케이크 150여 개)를 직접 만든 경험 | 요즘 근무인원의 절반이 한 달도 안 된 신규입사자라 |  |
+| 60 | 브런치 | https://brunch.co.kr/@nabii29/194 | 2025-08-01 | 알 수 없음 | 알 수 없음 | 알 수 없음 |  | Q5 | 영양실에서 일한 작성자가 휴무 조정 번복·근무일수 체크 누락 등 영양사의 인력 관리 방식에 실망해 퇴사 | 영양사가 내 B반 근무일수를 체크하지 않은 거였다 |  |
+| 61 | 브런치 | https://brunch.co.kr/@dudnwl/328 | 2023-07-25 | 알 수 없음 | 학교 | 알 수 없음 |  | Q2,Q3,Q5 | 학교급식 단백질 20% 이하 지침·채식의 날 권장과 감사는 영양사에게만 부담되고 학생은 채소를 버려 잔반이 쌓인다는 비판 | 없는 돈에 메론 발주했는데 은근 많이 잔반통에 | 작성자 답글: 반찬 4가지 이상 남김없이 먹으면 잔반 스티커를 주는 방식으로 지도 중 |
+| 62 | 브런치 | https://brunch.co.kr/@you9888/51 | 2022-05-06 | 영양사 | 어린이집·복지시설 | 알 수 없음 | 나는 '어린이급식관리지원센터'에서 근무하는 영양사다. | Q4 | 어린이급식관리지원센터 영양사가 중앙센터의 통합정보시스템·식단작성프로그램의 불편한 UX(메뉴 등록 후 불필요한 알림)를 지적 | 사용자가 자동으로 넘어가는 것이 아니라, 한번 더 읽어보고 불편하게 |  |
+Thinking: I'm confirming the artifact markdown is updated with the corrected rows, and that CSV line 63 checks out. The opened counts come to 84 across the three sites, with Nate Pann at 36, Jobkorea at 16 and Brunch at 32, while Theqoo and Instiz have none. Next I'm pulling the top five complaints with their row numbers, starting with the first, about fitting meals within the food budget and ingredient costs.
+
+Now I'm listing the remaining complaint groups with their row numbers, covering the reporting and paperwork load, the menu repetition issues, and the nutrition-related rows like calories, the elementary meal range, and the low-salt and protein notes.
+
+I'm tallying the topic counts, with Q5 at 48, the uncategorized group at 37, and Q2, Q6, Q1, Q3 and Q4 trailing behind. Next I'm noting the job-by-setting breakdown in compact form, then checking the facts-versus-guesses section, where a few judgments like the large outsourcing classifications are inferences I should flag.
+
+I'm verifying 16 of the 62 rows, about 26%, checking the evidence, quote, and date for each, plus the URL for the Brunch entries. Row 6 needed whitespace-insensitive matching because of HTML spans, though the text is identical. I haven't re-checked the summaries or comments against the sources myself, so I'll note that. For the searches, Theqoo had no usable search without logging in, Instiz returned a member-only message for the queries I tried, Nate Pann was covered by all ten terms without re-searching, and Jobkorea was run with all ten terms in 취업톡톡 plus the 기업리뷰 searches.
+
+I'm noting the search coverage for the remaining sites: Brunch was searched with all ten terms through its search API, while the Instiz and Theqoo limits are already covered. I also want to mention that the Nate Pann subagent ran ten extra searches that went nowhere, and that no site reached the 40-item target.
+
+
+exit=0

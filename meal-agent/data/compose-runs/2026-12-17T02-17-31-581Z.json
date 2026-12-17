@@ -1,0 +1,119 @@
+{
+ "at": "2026-12-17T02:17:31.581Z",
+ "model": "claude-sonnet-5-5",
+ "seconds": 16.673,
+ "usage": {
+  "input_tokens": 12593,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 12593,
+    "output_tokens": 2144,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2144,
+  "output_tokens_details": {
+   "thinking_tokens": 1562
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0466,
+ "stop": "end_turn",
+ "input": {
+  "round": 2,
+  "issues": [
+   "5일 평균 탄수화물 범위 밖",
+   "금 같은 재료 반찬: 무채국·부추깍두기 (무)",
+   "금 같은 재료 반찬: 영양부추샐러드·부추깍두기 (부추)"
+  ],
+  "mealKo": "중식",
+  "week": "1월 3주차",
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "cand": 147
+ },
+ "out": {
+  "days": [
+   {
+    "day": "월",
+    "menu": [
+     "현미밥",
+     "아욱된장국",
+     "갈치양념구이",
+     "시금치나물",
+     "청경채겉절이",
+     "열무김치(소)"
+    ],
+    "note": "오곡밥을 현미밥으로 바꿔 탄수화물 비중을 낮추고 지방과 단백질을 보강했다."
+   },
+   {
+    "day": "화",
+    "menu": [
+     "콩나물밥",
+     "쑥두부된장국",
+     "일식달걀찜",
+     "깻잎줄기볶음",
+     "유채겉절이",
+     "총각김치"
+    ],
+    "note": "앞선 구성을 그대로 두어 담백한 달걀찜 중심의 한 끼를 유지했다."
+   },
+   {
+    "day": "수",
+    "menu": [
+     "고구마밥",
+     "시금치조개살국",
+     "쇠고기야채볶음",
+     "파래무침",
+     "느타리버섯구이",
+     "깍두기"
+    ],
+    "note": "소고기 주찬에 버섯과 해조 반찬을 곁들여 식이섬유를 챙긴 구성이다."
+   },
+   {
+    "day": "목",
+    "menu": [
+     "완두콩옥수수밥",
+     "풋고추호박잎국",
+     "닭가슴살토마토볶음",
+     "냉이나물",
+     "시금치들깨무침",
+     "열무김치"
+    ],
+    "note": "닭고기 주찬에 나물 반찬을 맞춘 기존 구성을 유지했다."
+   },
+   {
+    "day": "금",
+    "menu": [
+     "—",
+     "봄배추들깨국",
+     "저당 로제 마라샹궈 덮밥 (특식)",
+     "시금치무침",
+     "멸치깻잎볶음",
+     "쑥갓김치"
+    ],
+    "note": "특식 덮밥에 맞춰 가벼운 배추국을 두고, 겹치던 무와 부추 재료를 없앴으며, 멸치 반찬으로 칼슘과 단백질을 더했다."
+   }
+  ]
+ }
+}

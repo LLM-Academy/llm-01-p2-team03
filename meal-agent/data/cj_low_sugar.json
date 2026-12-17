@@ -1,0 +1,310 @@
+{
+  "설명": "CJ제일제당 저당 제품의 영양성분 표시값. 특식 레시피에서 당이 나오는 양념을 바꿀 때 쓴다.",
+  "확인일": "2026-12-15",
+  "확인방법": "SSG.COM 상품 페이지에 실린 제품 라벨 사진(영양정보 표)을 사람이 화면으로 읽어 옮김. 값은 모두 100 g당 표시값.",
+  "주의": [
+    "소매용 제품의 표시값이다. 급식용 대용량 규격이 있는지는 확인하지 못했다.",
+    "CJ제일제당과 제휴한 자료가 아니다. 공개된 상품 페이지에서 읽은 값이다.",
+    "가격은 넣지 않았다(소매가는 급식 발주가가 아니다).",
+    "'당류 1 g 미만'으로 표시된 제품은 계산에 상한 1 g을 쓴다."
+  ],
+  "보조출처": "CJ제일제당 보도자료: 슈가라이트 제품은 당 함량 100 g당 4 g 미만 https://cjnews.cj.net/?p=67421",
+  "products": [
+    {
+      "id": "cj-allulose",
+      "name": "백설 알룰로스 700g (액상)",
+      "kind": "설탕·물엿 대체",
+      "replaces": "설탕|물엿|올리고당|조청",
+      "kcal": 3.2,
+      "sodiumMg": 0,
+      "carbG": 69.1,
+      "sugarG": 0.3,
+      "alluloseG": 68.3,
+      "fatG": 0,
+      "proteinG": 0,
+      "sweeteners": [
+        "알룰로오스",
+        "효소처리스테비아"
+      ],
+      "note": "라벨에 '1:1 설탕 레시피 그대로'라고 적혀 있다. 액상이라 가루 설탕과 조리 결과가 같은지는 확인하지 못했다.",
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000698195047",
+      "labelImage": "https://sitem.ssgcdn.com/47/50/19/qlty/1000698195047_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40213061",
+      "crossCheck": "같음 (CJ더마켓 영양정보 표는 열량을 3 kcal로 표시, 상세 설명문은 3.2 kcal)",
+      "retail": {
+        "won": 8220,
+        "listWon": 13700,
+        "grams": 700,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-gochujang",
+      "name": "해찬들 저당 고추장 500g",
+      "kind": "고추장",
+      "replaces": "고추장(?!아찌)",
+      "kcal": 130,
+      "sodiumMg": 2640,
+      "carbG": 34,
+      "sugarG": 3.5,
+      "alluloseG": 13.4,
+      "fatG": 2.4,
+      "proteinG": 6,
+      "sweeteners": [
+        "알룰로오스",
+        "수크랄로스"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000724014377",
+      "labelImage": "https://sitem.ssgcdn.com/77/43/01/qlty/1000724014377_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40217138",
+      "crossCheck": "같음",
+      "retail": {
+        "won": 15840,
+        "listWon": null,
+        "grams": 500,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15",
+        "note": "다른 몰 검색 요약문에는 100 g당 1,440원으로 나와 차이가 크다(그 페이지는 확인하지 못함)"
+      }
+    },
+    {
+      "id": "cj-chogochujang",
+      "name": "해찬들 저당 초고추장 280g",
+      "kind": "초고추장",
+      "replaces": "(^|,)초고추장",
+      "kcal": 100,
+      "sodiumMg": 2230,
+      "carbG": 28,
+      "sugarG": 3,
+      "alluloseG": 14,
+      "fatG": 3,
+      "proteinG": 4,
+      "sweeteners": [
+        "알룰로오스",
+        "수크랄로스",
+        "스테비아추출물"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000724014381",
+      "labelImage": "https://sitem.ssgcdn.com/81/43/01/qlty/1000724014381_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40217139",
+      "crossCheck": "다름: CJ더마켓 영양정보 표는 100 g당 75 kcal·나트륨 1,980 mg·탄수화물 28 g·당류 2 g. 같은 페이지 상세 이미지는 100 kcal·당류 3 g(SSG 라벨 사진과 같음). 어느 쪽이 지금 파는 제품의 라벨인지 확인하지 못했다. 계산에는 당류가 더 큰 쪽(3 g)을 그대로 쓴다.",
+      "retail": {
+        "won": 7980,
+        "listWon": null,
+        "grams": 280,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-oyster",
+      "name": "백설 저당 굴소스 350g",
+      "kind": "굴소스",
+      "replaces": "굴소스",
+      "kcal": 30,
+      "sodiumMg": 4270,
+      "carbG": 20,
+      "sugarG": 1,
+      "sugarNote": "표시는 '1 g 미만'. 계산에는 상한 1 g을 쓴다",
+      "alluloseG": 12.4,
+      "erythritolG": 2.6,
+      "fatG": 0,
+      "proteinG": 3,
+      "sweeteners": [
+        "알룰로오스",
+        "에리스리톨"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000722871295",
+      "labelImage": "https://sitem.ssgcdn.com/95/12/87/qlty/1000722871295_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40215889",
+      "crossCheck": "같음 (CJ더마켓 표는 당류 1 g, 설명문은 '1 g 미만')",
+      "retail": {
+        "won": 5443,
+        "listWon": 6480,
+        "grams": 350,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-bulgogi",
+      "name": "백설 저당 소불고기양념 490g",
+      "kind": "불고기양념",
+      "replaces": "불고기양념",
+      "kcal": 75,
+      "sodiumMg": 2160,
+      "carbG": 24,
+      "sugarG": 3,
+      "alluloseG": 9,
+      "fatG": 0,
+      "proteinG": 4,
+      "sweeteners": [
+        "알룰로오스",
+        "스테비올배당체",
+        "감초추출물",
+        "수크랄로스"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000719699796",
+      "labelImage": "https://sitem.ssgcdn.com/96/97/69/qlty/1000719699796_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40215887",
+      "crossCheck": "같음",
+      "retail": {
+        "won": 5480,
+        "listWon": null,
+        "grams": 490,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-galbi",
+      "name": "백설 저당 소갈비양념 480g",
+      "kind": "갈비양념",
+      "replaces": "갈비양념",
+      "kcal": 80,
+      "sodiumMg": 2040,
+      "carbG": 23,
+      "sugarG": 3,
+      "alluloseG": 6.6,
+      "fatG": 0,
+      "proteinG": 3,
+      "sweeteners": [
+        "알룰로오스",
+        "스테비올배당체",
+        "수크랄로스",
+        "감초추출물"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000719699782",
+      "labelImage": "https://sitem.ssgcdn.com/82/97/69/qlty/1000719699782_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40215888",
+      "crossCheck": "같음",
+      "retail": {
+        "won": 5480,
+        "listWon": null,
+        "grams": 480,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-lagalbi",
+      "name": "백설 저당 LA갈비양념 460g",
+      "kind": "갈비양념",
+      "replaces": "LA갈비양념",
+      "kcal": 65,
+      "sodiumMg": 1370,
+      "carbG": 18,
+      "sugarG": 2,
+      "alluloseG": 6.9,
+      "fatG": 0.8,
+      "proteinG": 3,
+      "sweeteners": [
+        "알룰로오스",
+        "수크랄로스"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000776766367",
+      "labelImage": "https://sitem.ssgcdn.com/67/63/76/qlty/1000776766367_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40222447",
+      "crossCheck": "같음",
+      "retail": {
+        "won": 5480,
+        "listWon": null,
+        "grams": 460,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-sweetchili",
+      "name": "백설 저당 스위트칠리소스 255g",
+      "kind": "칠리소스",
+      "replaces": "칠리소스",
+      "kcal": 30,
+      "sodiumMg": 1450,
+      "carbG": 12,
+      "sugarG": 2,
+      "alluloseG": 4.5,
+      "fatG": 0,
+      "proteinG": 0,
+      "sweeteners": [
+        "알룰로오스",
+        "스테비아",
+        "수크랄로스"
+      ],
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000890525024",
+      "labelImage": "https://sitem.ssgcdn.com/24/50/52/qlty/1000890525024_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40238818",
+      "crossCheck": "같음",
+      "retail": {
+        "won": 4780,
+        "listWon": 4980,
+        "grams": 255,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "cj-oriental",
+      "name": "백설 저당 오리엔탈 드레싱 245g",
+      "kind": "드레싱",
+      "replaces": "오리엔탈|드레싱",
+      "kcal": 65,
+      "sodiumMg": 1170,
+      "carbG": 21,
+      "sugarG": 0,
+      "alluloseG": 5,
+      "erythritolG": 9,
+      "fatG": 3.2,
+      "proteinG": 2,
+      "sweeteners": [
+        "알룰로오스",
+        "에리스리톨",
+        "스테비올배당체"
+      ],
+      "note": "상품명은 245g, 라벨 사진의 총 내용량은 250 g으로 적혀 있다.",
+      "source": "https://www.ssg.com/item/itemView.ssg?itemId=1000718364447",
+      "labelImage": "https://sitem.ssgcdn.com/47/44/36/qlty/1000718364447_q1.jpg",
+      "secondSource": "https://www.cjthemarket.com/the/product/product-main?prdCd=40215582",
+      "crossCheck": "값은 같음. 용량은 CJ더마켓이 250 g(상품명 '백설 슈가라이트 저당 오리엔탈 드레싱 250g')",
+      "retail": {
+        "won": 3934,
+        "listWon": 4980,
+        "grams": 250,
+        "seller": "CJ더마켓",
+        "checked": "2026-12-15"
+      }
+    }
+  ],
+  "못찾은것": [
+    "해찬들 저당 쌈장: 묶음 상품만 있어 라벨 사진을 확인하지 못함",
+    "백설 저당 제육볶음양념: 판매자 상품만 있어 라벨 사진을 확인하지 못함",
+    "저당 케첩·돈가스소스: CJ 제품을 찾지 못함",
+    "백설 알룰로스 분말·스테비아: 라벨 사진을 확인하지 못함",
+    "해찬들 저당 초고추장의 지금 라벨 값(100 kcal·당류 3 g 인지 75 kcal·당류 2 g 인지)",
+    "CJ더마켓 밖 판매처의 가격, 급식 납품 단가"
+  ],
+  "교차확인": {
+    "확인일": "2026-12-15",
+    "방법": "CJ더마켓(제조사 직영몰) 상품 페이지의 '영양성분' 표(100 g당)와 견줌. 고추장·초고추장 2개는 Claude가 화면에서 직접 읽었고, 나머지 7개는 하위 에이전트가 같은 표의 데이터를 읽어 보고한 값이다.",
+    "결과": "9개 중 8개는 열량·나트륨·탄수화물·당류가 같음. 초고추장 1개는 다름(제품 항목의 crossCheck 참고)."
+  },
+  "소매가주의": "retail 은 CJ더마켓 소매 판매가(쿠폰·회원 혜택 제외, 2026-12-15)다. 급식 납품(B2B) 단가가 아니다. 통과 판정과 단가 합계에는 쓰지 않고 참고 값으로만 보여 준다.",
+  "표시기준": {
+    "출처1": "식품등의 표시기준 [별지 1] 영양성분 함량강조표시 세부기준 (국가법령정보센터, 식품의약품안전처고시 제2026-37호 본) https://www.law.go.kr/행정규칙/식품등의표시기준",
+    "출처2": "식약처 「한눈에 보는 영양표시 가이드라인(민원인 안내서)」 2024.12 (지자체 사이트에 올라온 사본) https://business.jangseong.go.kr/file/wsboard/data/www_notice/1742287310.pdf/%ED%95%9C%EB%88%88%EC%97%90%2B%EB%B3%B4%EB%8A%94%2B%EC%98%81%EC%96%91%ED%91%9C%EC%8B%9C%2B%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8%282024.12.%29.pdf?idx=78778",
+    "당류 저": "식품 100g당 5g미만 또는 식품 100㎖당 2.5g미만일 때",
+    "당류 무": "식품 100g당 또는 식품 100㎖당 0.5g미만일 때",
+    "비교 표시": "다른 제품의 표준값(같은 식품유형 중 시장점유율이 높은 3개 이상 유사식품)과 견주어 최소 25% 이상 차이가 있어야 함",
+    "주의": [
+      "하위 에이전트가 원문을 열어 옮긴 문구이며 Claude가 원문을 다시 열어 보지는 않았다.",
+      "law.go.kr 이 보여 준 본은 시행일이 2028-01-01인 개정본이다. 오늘 효력이 있는 고시 번호는 확인하지 못했다. 당류 기준 문구는 2024.12 안내서와 같았다.",
+      "우리 에이전트의 '일반 레시피(AI 작성) 대비 25% 감소'는 이 고시의 비교 표시 요건(시장 제품 3개 이상의 표준값 대비)과 다른 비교다. 이 고시를 근거로 '저당 표시 기준을 충족한다'고 말할 수 없다."
+    ]
+  },
+  "알룰로스 조리 특성": {
+    "감미도": "설탕의 70% (부산대 논문 J East Asian Soc Diet Life 26(5):450-456, 2016 https://koreascience.or.kr/article/JAKO201632740904781.pdf / 미국 FDA GRAS Notice No. 647 https://www.fda.gov/media/99100/download)",
+    "갈변": "쿠키 실험에서 알룰로스 쿠키가 설탕 쿠키보다 색이 짙었음(위 부산대 논문). 볶음·조림 같은 조리 조건에서 잰 자료와 수치는 확인하지 못함",
+    "주의": "하위 에이전트가 조사한 내용이며 Claude가 원문을 다시 열어 보지는 않았다."
+  }
+}

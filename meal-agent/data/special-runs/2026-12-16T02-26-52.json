@@ -1,0 +1,1226 @@
+{
+  "startedAt": "2026-12-16T02:26:52.967Z",
+  "seconds": 52,
+  "model": "claude-sonnet-5-5",
+  "refCount": 1849,
+  "queries": [
+    "2026년 12월 요즘 유행하는 음식 트렌드",
+    "2026 겨울 외식 신메뉴 유행 식사 메뉴",
+    "편의점 신상 도시락 간편식 인기 2026년 12월",
+    "제육볶음 덮밥 비빔밥 신메뉴 출시 인기 11월",
+    "닭강정 인기 신메뉴 출시 12월"
+  ],
+  "hits": [
+    {
+      "url": "https://en.wikipedia.org/wiki/2026_is_the_new_2016",
+      "title": "2026 is the new 2016",
+      "pageAge": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music",
+      "title": "2026 in South Korean music",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.tastingtable.com/2344602/best-food-trends-2026/",
+      "title": "The Best Food Trends Of 2026 - Tasting Table",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bake_Your_Dream",
+      "title": "Bake Your Dream",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.yahoo.com/lifestyle/food-drink/articles/best-food-trends-2026-102000674.html",
+      "title": "The Best Food Trends Of 2026",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://www.yahoo.com/lifestyle/food-drink/articles/best-worst-restaurant-trends-2026-193720569.html",
+      "title": "The Best and Worst Restaurant Trends of 2026",
+      "pageAge": "5 days ago"
+    },
+    {
+      "url": "https://sunset.com/food-wine/outdated-food-trends-2027",
+      "title": "The Food Trends Chefs Are Ready to Leave Behind in 2026 - Sunset Magazine",
+      "pageAge": "1 days ago"
+    },
+    {
+      "url": "https://tastewise.io/foodtrends",
+      "title": "Food Trends - Current, Rising, Falling (December 2026)",
+      "pageAge": "92 days ago"
+    },
+    {
+      "url": "https://www.creators.com/special-sections/christmas-2026/423561",
+      "title": "Today's Christmas Food Trends",
+      "pageAge": "92 days ago"
+    },
+    {
+      "url": "https://www.segye.com/newsView/20261014505236",
+      "title": "찬바람 불자 굴국밥·굴칼국수 돌아왔다…외식업계 겨울 메뉴 경쟁",
+      "pageAge": "63 days ago"
+    },
+    {
+      "url": "https://www.segye.com/newsView/20261216503435",
+      "title": "새해엔 떡국, 여름엔 반계탕…176만 그릇에 드러난 외식 소비의 변화",
+      "pageAge": "0 days ago"
+    },
+    {
+      "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96342",
+      "title": "세대 아우르는 세계 미식 코스 구현…이랜드이츠 애슐리퀸즈, 겨울 시즌 신메뉴 선봬 < 생활경제 < 경제 < 기사본문 - 더페어",
+      "pageAge": "13 days ago"
+    },
+    {
+      "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7197645",
+      "title": "조선호텔앤리조트, 겨울 제철 식재료 활용한 시즌 메뉴 출시 < 생활경제 < 생활·문화 < 기사본문 - 주간한국",
+      "pageAge": "8 days ago"
+    },
+    {
+      "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96785",
+      "title": "방어·굴·참복으로 겨울 바다의 풍미 담았다…조선호텔앤리조트, 외식 레스토랑 시즌 메뉴 개편 < 생활경제 < 경제 < 기사본문 - 더페어",
+      "pageAge": "8 days ago"
+    },
+    {
+      "url": "http://www.e2news.com/news/articleView.html?idxno=336180",
+      "title": "김복남맥주, 화덕피자부터 얼큰한 국물까지… 2026 겨울 신메뉴 8종 출시 < 생활/문화 < 경제속보 < 기사본문 - 이투뉴스",
+      "pageAge": "29 days ago"
+    },
+    {
+      "url": "https://www.enetnews.co.kr/news/articleView.html?idxno=56468",
+      "title": "김복남맥주, 2026 겨울 신메뉴 8종 선보여···\"화덕피자부터 국물안주까지\" < 소비자 < 산업 < 기사본문 - 이넷뉴스",
+      "pageAge": "29 days ago"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Oricon_number-one_singles_of_2026",
+      "title": "List of Oricon number-one singles of 2026",
+      "pageAge": null
+    },
+    {
+      "url": "https://cjnews.cj.net/%EC%97%B0%EB%A7%90%EB%AA%A8%EC%9E%84%EC%9D%84-%ED%92%8D%EC%84%B1%ED%95%98%EA%B2%8C-%EB%B9%95%EC%8A%A4-%EA%B2%A8%EC%9A%B8-%EC%8B%A0%EB%A9%94%EB%89%B4-%EC%B6%9C%EC%8B%9C/",
+      "title": "“연말모임을 풍성하게” 빕스, 겨울 신메뉴 출시…수도권에 그릴다이닝 매장 추가 개점",
+      "pageAge": "20 days ago"
+    },
+    {
+      "url": "https://www.ntoday.co.kr/news/articleView.html?idxno=129327",
+      "title": "명절 음식도 편의점에서...‘혼명족’ 겨냥 간편식 확대 < 유통/생활경제/서비스 < 경제 < 기사본문 - 투데이신문",
+      "pageAge": "95 days ago"
+    },
+    {
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950050.html",
+      "title": "외식 대신 집에서 … 편의점업계, 연말 홈파티 수요 잡는다",
+      "pageAge": "6 days ago"
+    },
+    {
+      "url": "https://www.ddolmang.com/1354/",
+      "title": "세븐일레븐 신상 추천 TOP4 (생초코파이·맛장우·말차하이볼·딸기샌드) - 트래블 앤 테이스트",
+      "pageAge": "196 days ago"
+    },
+    {
+      "url": "https://www.plus-read.com/new",
+      "title": "편의점 신상 총정리 (2026년 12월) — CU·GS25·세븐일레븐",
+      "pageAge": null
+    },
+    {
+      "url": "https://pyakmi.com/new-products/monthly/2026-11/category/1",
+      "title": "편의점 11월 신상 총정리",
+      "pageAge": "45 days ago"
+    },
+    {
+      "url": "https://www.plus-read.com/cu/new/c/dosirak",
+      "title": "CU 신상 도시락 (2026년 12월)",
+      "pageAge": null
+    },
+    {
+      "url": "https://garosero.net/3487",
+      "title": "CU 편의점 도시락 추천 신상품 인기 메뉴 가격",
+      "pageAge": "105 days ago"
+    },
+    {
+      "url": "https://m.news.nate.com/view/20261020n21823",
+      "title": "\"간편하지만 맛은 특별하게\"…편의점 간편식 경쟁 '후끈' : 네이트 뉴스",
+      "pageAge": "56 days ago"
+    },
+    {
+      "url": "https://m.news.nate.com/view/20261202n12781",
+      "title": "\"점심값이라도 아끼자\" 편의점들 연말 한끼 경쟁 치열하네 : 네이트 뉴스",
+      "pageAge": "14 days ago"
+    },
+    {
+      "url": "https://www.newstap.co.kr/news/articleView.html?idxno=336971",
+      "title": "제육볶음에 잡채를 더했다… 한솥도시락, 이색 조합 ‘제육 잡채밥’ 출시 < 식품/외식 < 신상품뉴스 < 기사본문 - 뉴스탭",
+      "pageAge": "43 days ago"
+    },
+    {
+      "url": "https://foodbank.co.kr/news/articleView.html?idxno=65888",
+      "title": "한솥도시락, K-소울푸드 제육덮밥 신메뉴 ‘제.많.덮’ 2종 출시 - 식품외식경제",
+      "pageAge": "679 days ago"
+    },
+    {
+      "url": "http://www.worktoday.co.kr/news/articleView.html?idxno=90635",
+      "title": "세븐일레븐, 성시경 협업 비빔밥 흥행 잇는다 … ‘꿀배추제육비빔밥’ 출시 - 워크투데이",
+      "pageAge": "57 days ago"
+    },
+    {
+      "url": "https://www.lawissue.co.kr/view.php?ud=202611021528157259204ead0791_12",
+      "title": "한솥도시락, 대중적 메뉴 조합한 제육 잡채 덮밥 라인업 도입",
+      "pageAge": "43 days ago"
+    },
+    {
+      "url": "https://namu.wiki/w/%ED%95%9C%EC%86%A5/%EB%A9%94%EB%89%B4",
+      "title": "한솥/메뉴 - 나무위키",
+      "pageAge": "98 days ago"
+    },
+    {
+      "url": "http://www.dailysmart.co.kr/news/articleView.html?idxno=131814",
+      "title": "한솥도시락, K-푸드 재해석한 신메뉴 선봬…‘제육 잡채밥’ 출시 < 식품 < 산업 < 기사본문 - 스마트경제",
+      "pageAge": "44 days ago"
+    },
+    {
+      "url": "https://www.newswhoplus.com/news/articleView.html?idxno=72009",
+      "title": "세븐일레븐, 가을 배추 담은 '시경 pick 꿀배추제육비빔밥' 출시 < 보도자료 < 경제 < 기사본문 - 뉴스후플러스",
+      "pageAge": "58 days ago"
+    },
+    {
+      "url": "https://franchise.hsd.co.kr/food_magazine/?bmode=view&idx=168493013",
+      "title": "11월 한솥도시락 신메뉴! 돌아온 김피탕부터 든든한 김치 덮밥까지🥬🌶️ : 푸드 매거진",
+      "pageAge": "404 days ago"
+    },
+    {
+      "url": "https://m.news.nate.com/view/20261202n10271",
+      "title": "'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부 : 네이트 뉴스",
+      "pageAge": "14 days ago"
+    },
+    {
+      "url": "https://www.ddaily.co.kr/page/view/2026120114092176908",
+      "title": "치킨보다 많이 팔린 닭강정…롯데마트, 이번엔 3990원 초밥 띄운다 - 디지털데일리",
+      "pageAge": "14 days ago"
+    },
+    {
+      "url": "http://www.segyebiz.com/newsView/20241216511339",
+      "title": "돈치킨, ‘K-닭강정’ 신메뉴 출시…오리지널·김치·고추 3가지 맛 - 세계일보",
+      "pageAge": "729 days ago"
+    },
+    {
+      "url": "http://www.shinailbo.co.kr/news/articleView.html?idxno=1977992",
+      "title": "돈치킨, 한국의 맛을 담은 ‘K-닭강정’ 신메뉴 선봬 - 신아일보",
+      "pageAge": "729 days ago"
+    },
+    {
+      "url": "https://sports.khan.co.kr/article/202412161507003/",
+      "title": "돈치킨, 한국의 맛 담은 ‘K-닭강정’ 신메뉴 선보여 - 스포츠경향",
+      "pageAge": "729 days ago"
+    },
+    {
+      "url": "https://www.donchicken.co.kr/new/m/html/media.php?bbs_data=aWR4PTU1Mjgmc3RhcnRQYWdlPTI2MCZsaXN0Tm89MTYmdGFibGU9Y3NfYmJzX2RhdGEmY29kZT1hX2FubG9uJnNlYXJjaF9pdGVtPSZzZWFyY2hfb3JkZXI9%7C%7C&bgu=view",
+      "title": "돈치킨 대한민국 치킨 맛의 돈키호테의 열정을 닮아서 돈 ...",
+      "pageAge": null
+    },
+    {
+      "url": "https://www.donchicken.co.kr/new/m/html/media.php?code=a_anlon&idx=5528&bbs_data=aWR4PTU1Mjgmc3RhcnRQYWdlPTI0MCZsaXN0Tm89MzYmdGFibGU9JmNvZGU9YV9hbmxvbiZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPQ%3D%3D%7C%7C&bgu=view",
+      "title": "돈치킨, 'K-닭강정' 신메뉴 출시",
+      "pageAge": null
+    },
+    {
+      "url": "https://donchicken.co.kr/hw/html/event/news.php?bbs_data=aWR4PTU1Mjgmc3RhcnRQYWdlPTAmbGlzdE5vPTI3OCZ0YWJsZT1jc19iYnNfZGF0YSZjb2RlPWFfYW5sb24mc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0%3D%7C%7C&bgu=view",
+      "title": "돈치킨",
+      "pageAge": null
+    },
+    {
+      "url": "https://tnnews.co.kr/archives/300829",
+      "title": "롯데마트, '시그니처 델리' 가동… 그로서리 시장 선점 - 테넌트뉴스",
+      "pageAge": "15 days ago"
+    },
+    {
+      "url": "https://news.nate.com/view/20241216n23483",
+      "title": "돈치킨, 'K-닭강정' 신메뉴 출시…오리지널·김치·고추 3가지 맛 : 네이트 뉴스",
+      "pageAge": "730 days ago"
+    }
+  ],
+  "candidates": [
+    {
+      "food": {
+        "name": "제육 덮밥(제육 잡채밥)",
+        "reason": "한솥도시락이 11월 초에 제육볶음과 잡채를 합친 '제육 잡채밥'을 출시했고, 세븐일레븐도 12월 초에 한돈 제육덮밥을 대용량으로 내놨습니다. 제육 덮밥류가 외식·편의점 식사 메뉴로 계속 나오고 있습니다. 급식에서는 대형 팬에 제육을 볶아 밥 위에 얹고 잡채를 곁들이는 형태로 만들 수 있습니다.",
+        "keywords": [
+          "돼지고기",
+          "고추장",
+          "양파",
+          "양배추",
+          "당면"
+        ],
+        "sources": [
+          {
+            "url": "https://www.newstap.co.kr/news/articleView.html?idxno=336971",
+            "title": "제육볶음에 잡채를 더했다… 한솥도시락, 이색 조합 ‘제육 잡채밥’ 출시"
+          },
+          {
+            "url": "https://m.news.nate.com/view/20261202n10271",
+            "title": "'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부"
+          }
+        ]
+      },
+      "refs": [
+        "김치잡채밥",
+        "잡채밥",
+        "미역줄기돈육잡채",
+        "쇠고기잡채밥",
+        "제육김치덮밥/달걀후라이"
+      ],
+      "candidate": {
+        "dishName": "제육 잡채 덮밥",
+        "foodName": "제육 덮밥(제육 잡채밥)",
+        "baseRecipe": "제육김치덮밥/달걀후라이",
+        "cookType": "밥",
+        "reason": "한솥도시락이 11월 초에 제육볶음과 잡채를 합친 '제육 잡채밥'을 출시했고, 세븐일레븐도 12월 초에 한돈 제육덮밥을 대용량으로 내놨습니다. 제육 덮밥류가 외식·편의점 식사 메뉴로 계속 나오고 있습니다. 급식에서는 대형 팬에 제육을 볶아 밥 위에 얹고 잡채를 곁들이는 형태로 만들 수 있습니다.",
+        "sources": [
+          {
+            "url": "https://www.newstap.co.kr/news/articleView.html?idxno=336971",
+            "title": "제육볶음에 잡채를 더했다… 한솥도시락, 이색 조합 ‘제육 잡채밥’ 출시"
+          },
+          {
+            "url": "https://m.news.nate.com/view/20261202n10271",
+            "title": "'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부"
+          }
+        ],
+        "regular": [
+          {
+            "name": "쌀,일반미",
+            "grams": 110
+          },
+          {
+            "name": "돼지고기,등심",
+            "grams": 30
+          },
+          {
+            "name": "순창고추장,명품,청정원",
+            "grams": 8
+          },
+          {
+            "name": "고운고추가루,씨포함",
+            "grams": 3
+          },
+          {
+            "name": "백설탕",
+            "grams": 2
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 8
+          },
+          {
+            "name": "깐마늘(대)",
+            "grams": 2
+          },
+          {
+            "name": "흙생강,국산",
+            "grams": 0.5
+          },
+          {
+            "name": "피양파",
+            "grams": 20
+          },
+          {
+            "name": "대파",
+            "grams": 5
+          },
+          {
+            "name": "양반당면, 동원",
+            "grams": 20
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 15
+          },
+          {
+            "name": "시금치,하우스",
+            "grams": 15
+          },
+          {
+            "name": "느타리버섯",
+            "grams": 15
+          },
+          {
+            "name": "청피망",
+            "grams": 10
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 1
+          },
+          {
+            "name": "볶은참깨,수입",
+            "grams": 1
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 10
+          },
+          {
+            "name": "재렴,가는소금",
+            "grams": 1
+          }
+        ],
+        "lowSugar": [
+          {
+            "name": "쌀,일반미",
+            "grams": 110
+          },
+          {
+            "name": "돼지고기,등심",
+            "grams": 30
+          },
+          {
+            "name": "해찬들 저당 고추장 500g",
+            "grams": 8
+          },
+          {
+            "name": "고운고추가루,씨포함",
+            "grams": 3
+          },
+          {
+            "name": "백설 알룰로스 700g (액상)",
+            "grams": 2
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 8
+          },
+          {
+            "name": "깐마늘(대)",
+            "grams": 2
+          },
+          {
+            "name": "흙생강,국산",
+            "grams": 0.5
+          },
+          {
+            "name": "피양파",
+            "grams": 20
+          },
+          {
+            "name": "대파",
+            "grams": 5
+          },
+          {
+            "name": "양반당면, 동원",
+            "grams": 20
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 15
+          },
+          {
+            "name": "시금치,하우스",
+            "grams": 15
+          },
+          {
+            "name": "느타리버섯",
+            "grams": 15
+          },
+          {
+            "name": "청피망",
+            "grams": 10
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 1
+          },
+          {
+            "name": "볶은참깨,수입",
+            "grams": 1
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 10
+          },
+          {
+            "name": "재렴,가는소금",
+            "grams": 1
+          }
+        ],
+        "steps": [
+          "돼지고기는 생고기용 칼·도마로 손질하고, 채소와 해산물은 따로 씻어 칼·도마도 따로 쓴다. 익힌 음식이 익히지 않은 재료와 닿지 않게 한다.",
+          "쌀을 씻어 30분 이상 불린 뒤 물을 빼고, 밥물은 따로 재어 넣은 다음 취반기나 대형 솥에서 밥을 짓는다.",
+          "돼지고기 등심을 얇게 썰어 고추장, 고춧가루, 설탕(저당 레시피는 알룰로스 제품), 진간장, 다진 마늘, 다진 생강을 넣고 버무려 재운다. 양파와 대파는 채 썰고, 당근과 느타리버섯, 청피망은 가늘게 썬다. 시금치는 먹기 좋은 길이로 자른다.",
+          "잡채용 당면은 끓는 물에 삶아 건져 물기를 빼고, 간장 일부와 참기름으로 밑간해 둔다.",
+          "대형 팬에 식용유를 두르고 재운 돼지고기를 한 번에 다 넣지 않고 여러 번에 나눠 볶는다. 가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다. 다 볶은 고기에 양파와 대파를 넣고 마무리한다.",
+          "다른 대형 팬에서 잡채 채소를 여러 번에 나눠 볶는다. 익는 데 오래 걸리는 당근을 먼저 넣고, 이어서 양파와 느타리버섯을 넣는다. 빨리 익는 청피망과 시금치는 마지막에 넣는다.",
+          "볶은 채소에 삶아 둔 당면을 넣어 섞고, 소금으로 간을 맞춘 뒤 참깨를 뿌린다.",
+          "밥을 담고 제육볶음을 얹은 뒤 잡채를 곁들여 배식한다. 조리 후 바로 내지 않으면 따뜻한 음식은 60°C 이상으로 보관하고, 온도를 관리하지 않으면 조리 뒤 2시간 안에 배식을 마친다."
+        ],
+        "equipment": [
+          "취반기 또는 대형 솥",
+          "대형 볶음 팬",
+          "면 삶는 솥",
+          "중심온도계",
+          "생고기용 칼·도마",
+          "채소용 칼·도마",
+          "보온 배식대"
+        ],
+        "note": "저당 레시피는 단맛 양념과 고추장만 바뀌므로 첫 조리 때 간을 보고 간장과 소금으로 맞추세요. 간장, 참깨, 대두, 밀 등 알레르기 유발 재료 표시를 확인해 주세요."
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "sources",
+            "label": "출처 2곳 이상 (최근 3개월)",
+            "status": "통과",
+            "detail": "사이트 2곳(newstap.co.kr, nate.com) · 게시일 확인된 곳 2곳"
+          },
+          {
+            "id": "trend",
+            "label": "출처 제목에 음식 이름이 있음 (표시만)",
+            "status": "확인 필요",
+            "detail": "제목에 음식 낱말(제육, 덮밥, 잡채밥)이 있는 출처 1곳 / 인정된 출처 2곳 · 이 음식을 다룬 글인지 사람이 확인해야 함"
+          },
+          {
+            "id": "catalog",
+            "label": "재료가 목록 안",
+            "status": "통과",
+            "detail": "일반 19가지 · 저당 19가지"
+          },
+          {
+            "id": "grams",
+            "label": "1인 재료량이 급식 범위 안",
+            "status": "통과",
+            "detail": "한 접시 일반 276.5 g · 저당 276.5 g"
+          },
+          {
+            "id": "cj",
+            "label": "당 양념을 CJ 저당 제품으로 교체",
+            "status": "통과",
+            "detail": "쓴 제품: 해찬들 저당 고추장 500g, 백설 알룰로스 700g (액상)"
+          },
+          {
+            "id": "seasoning",
+            "label": "일반 레시피의 당 양념이 급식에서 쓰는 양 안",
+            "status": "통과",
+            "detail": "순창고추장,명품,청정원 8 g ≤ 20 g · 비슷한 5건에 없어 \"밥\" 유형 급식 레시피 24건 중 최대(참치회덮밥) / 백설탕 2 g ≤ 2 g · 비슷한 급식 레시피 최대(김치잡채밥)"
+          },
+          {
+            "id": "base",
+            "label": "급식 레시피 1건을 바탕으로 씀",
+            "status": "통과",
+            "detail": "바탕: 제육김치덮밥/달걀후라이(밥) · 고른 조리 유형: 밥 · 일반 레시피 재료 19가지 중 9가지가 바탕 레시피에 있음(47%) · 조리 가능 여부는 승인 때 사람이 확인"
+          },
+          {
+            "id": "same",
+            "label": "당 양념 외 재료는 두 레시피가 같음",
+            "status": "통과",
+            "detail": "같음"
+          },
+          {
+            "id": "sugar",
+            "label": "일반 레시피(AI 작성) 대비 당류 25% 이상 감소",
+            "status": "통과",
+            "detail": "1인분 당류 6.9 g → 3.3 g (52.3% 감소) · 줄어든 양: 순창고추장,명품,청정원 → 해찬들 저당 고추장 500g 1.6 g, 백설탕 → 백설 알룰로스 700g (액상) 2 g"
+          },
+          {
+            "id": "wording",
+            "label": "혈당·건강 효과 문구 없음",
+            "status": "통과",
+            "detail": "없음"
+          },
+          {
+            "id": "sodium",
+            "label": "나트륨 (표시만)",
+            "status": "확인 필요",
+            "detail": "1인분 987 mg → 1057 mg (늘어남)"
+          },
+          {
+            "id": "price",
+            "label": "재료 단가 (표시만)",
+            "status": "판정 불가",
+            "detail": "일반 850원 · 저당 판정 불가 (가격 없는 재료: 해찬들 저당 고추장 500g, 백설 알룰로스 700g (액상) · 나머지 합 825원 · CJ 제품을 소매가로 치면 약 1102원, 급식 납품 단가 아님)"
+          }
+        ],
+        "pass": true,
+        "regular": {
+          "grams": 276.5,
+          "kcal": 723.0600000000001,
+          "sodiumMg": 986.7699999999999,
+          "sugarG": 6.8616,
+          "priceWon": 849.6006500000003,
+          "pricePartialWon": 849.6006500000003,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": []
+        },
+        "lowSugar": {
+          "grams": 276.5,
+          "kcal": 708.9440000000001,
+          "sodiumMg": 1056.9099999999999,
+          "sugarG": 3.2736,
+          "priceWon": null,
+          "pricePartialWon": 824.7150500000001,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": [
+            "해찬들 저당 고추장 500g",
+            "백설 알룰로스 700g (액상)"
+          ]
+        },
+        "sugarCutPct": 52.3,
+        "swaps": [
+          {
+            "from": "순창고추장,명품,청정원",
+            "to": "해찬들 저당 고추장 500g"
+          },
+          {
+            "from": "백설탕",
+            "to": "백설 알룰로스 700g (액상)"
+          }
+        ],
+        "cutBy": [
+          {
+            "from": "순창고추장,명품,청정원",
+            "to": "해찬들 저당 고추장 500g",
+            "cutG": 1.6
+          },
+          {
+            "from": "백설탕",
+            "to": "백설 알룰로스 700g (액상)",
+            "cutG": 2
+          }
+        ],
+        "needsReview": 2
+      }
+    },
+    {
+      "food": {
+        "name": "소고기 비빔밥(고추장 비빔밥)",
+        "reason": "세븐일레븐이 10월 중순에 낸 비빔밥 시리즈는 누적 50만 개를 넘겼고, 대표 상품인 전주식소고기비빔밥은 전체 도시락 판매 1위를 유지하고 있습니다. 이후 제육 비빔밥도 새로 나왔습니다. 급식에서는 나물 고명을 미리 볶아 두고 고추장 양념과 함께 배식하는 방식으로 만들 수 있습니다.",
+        "keywords": [
+          "소고기",
+          "고추장",
+          "밥",
+          "콩나물",
+          "당근",
+          "표고버섯"
+        ],
+        "sources": [
+          {
+            "url": "https://m.news.nate.com/view/20261020n21823",
+            "title": "\"간편하지만 맛은 특별하게\"…편의점 간편식 경쟁 '후끈'"
+          },
+          {
+            "url": "http://www.worktoday.co.kr/news/articleView.html?idxno=90635",
+            "title": "세븐일레븐, 성시경 협업 비빔밥 흥행 잇는다 … ‘꿀배추제육비빔밥’ 출시"
+          }
+        ]
+      },
+      "refs": [
+        "쇠고기김치비빔밥/달걀후라이",
+        "김치비빔밥/달걀후라이",
+        "김치야채비빔밥",
+        "나물비빔밥",
+        "닭살콩나물비빔밥"
+      ],
+      "candidate": {
+        "dishName": "소고기 고추장 비빔밥",
+        "foodName": "소고기 비빔밥(고추장 비빔밥)",
+        "baseRecipe": "나물비빔밥",
+        "cookType": "밥",
+        "reason": "세븐일레븐이 10월 중순에 낸 비빔밥 시리즈는 누적 50만 개를 넘겼고, 대표 상품인 전주식소고기비빔밥은 전체 도시락 판매 1위를 유지하고 있습니다. 이후 제육 비빔밥도 새로 나왔습니다. 급식에서는 나물 고명을 미리 볶아 두고 고추장 양념과 함께 배식하는 방식으로 만들 수 있습니다.",
+        "sources": [
+          {
+            "url": "https://m.news.nate.com/view/20261020n21823",
+            "title": "\"간편하지만 맛은 특별하게\"…편의점 간편식 경쟁 '후끈'"
+          },
+          {
+            "url": "http://www.worktoday.co.kr/news/articleView.html?idxno=90635",
+            "title": "세븐일레븐, 성시경 협업 비빔밥 흥행 잇는다 … ‘꿀배추제육비빔밥’ 출시"
+          }
+        ],
+        "regular": [
+          {
+            "name": "쌀,일반미",
+            "grams": 110
+          },
+          {
+            "name": "말린고사리,삶은것",
+            "grams": 20
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 20
+          },
+          {
+            "name": "깐도라지채,국산",
+            "grams": 20
+          },
+          {
+            "name": "깐마늘(소)",
+            "grams": 2
+          },
+          {
+            "name": "볶은참깨,수입",
+            "grams": 1
+          },
+          {
+            "name": "대파",
+            "grams": 3
+          },
+          {
+            "name": "쥬키니호박",
+            "grams": 20
+          },
+          {
+            "name": "느타리버섯",
+            "grams": 20
+          },
+          {
+            "name": "생취나물",
+            "grams": 20
+          },
+          {
+            "name": "콩나물",
+            "grams": 30
+          },
+          {
+            "name": "수입쇠고기민찌",
+            "grams": 30
+          },
+          {
+            "name": "계란,중란,달걀",
+            "grams": 43
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 3
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 1
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 7
+          },
+          {
+            "name": "실속고추장,삼원",
+            "grams": 15
+          },
+          {
+            "name": "백설탕",
+            "grams": 1
+          }
+        ],
+        "lowSugar": [
+          {
+            "name": "쌀,일반미",
+            "grams": 110
+          },
+          {
+            "name": "말린고사리,삶은것",
+            "grams": 20
+          },
+          {
+            "name": "깐당근,씻은당근",
+            "grams": 20
+          },
+          {
+            "name": "깐도라지채,국산",
+            "grams": 20
+          },
+          {
+            "name": "깐마늘(소)",
+            "grams": 2
+          },
+          {
+            "name": "볶은참깨,수입",
+            "grams": 1
+          },
+          {
+            "name": "대파",
+            "grams": 3
+          },
+          {
+            "name": "쥬키니호박",
+            "grams": 20
+          },
+          {
+            "name": "느타리버섯",
+            "grams": 20
+          },
+          {
+            "name": "생취나물",
+            "grams": 20
+          },
+          {
+            "name": "콩나물",
+            "grams": 30
+          },
+          {
+            "name": "수입쇠고기민찌",
+            "grams": 30
+          },
+          {
+            "name": "계란,중란,달걀",
+            "grams": 43
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 3
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 1
+          },
+          {
+            "name": "식용유, 대두유, 동원",
+            "grams": 7
+          },
+          {
+            "name": "해찬들 저당 고추장 500g",
+            "grams": 15
+          },
+          {
+            "name": "백설 알룰로스 700g (액상)",
+            "grams": 1
+          }
+        ],
+        "steps": [
+          "쇠고기, 달걀, 채소는 따로 씻고 칼과 도마도 따로 쓴다. 익힌 음식이 익히지 않은 재료와 닿지 않게 한다.",
+          "쌀을 씻어 30분 이상 불린 뒤 물을 빼고, 밥물은 따로 재어 넣어 취반기나 회전솥에서 밥을 짓는다.",
+          "콩나물은 씻어 끓는 물에 데친 뒤 찬물에 식혀 물기를 빼고, 소금 없이 참기름과 다진 파로 가볍게 무친다. 식힌 나물은 10°C 이하로 보관한다.",
+          "고추장, 다진 마늘, 간장, 단맛 양념, 참기름, 볶은 참깨를 섞어 비빔 고추장 양념을 만들어 따로 담는다.",
+          "대형 볶음팬에 식용유를 두르고 익는 데 오래 걸리는 당근, 도라지채, 고사리를 먼저 볶는다. 한 번에 다 넣지 않고 여러 번에 나눠 볶는다.",
+          "같은 팬에서 쥬키니호박과 느타리버섯을 나중에 넣어 나눠 볶고, 마지막에 생취나물을 살짝 볶아 소금과 간장으로 간한다.",
+          "쇠고기민찌는 다진 마늘, 간장과 함께 대형 팬에서 나눠 볶는다. 가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다.",
+          "달걀은 철판이나 대형 팬에서 나눠 부쳐 후라이를 만든다. 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다.",
+          "밥 위에 나물 고명, 쇠고기, 달걀후라이를 얹고 비빔 고추장 양념은 따로 담아 함께 배식한다.",
+          "조리한 따뜻한 음식은 60°C 이상으로 보관하고, 온도를 관리하지 않으면 조리 뒤 2시간 안에 배식을 마친다. 찬 나물은 10°C 이하로 보관한다."
+        ],
+        "equipment": [
+          "취반기 또는 회전솥",
+          "대형 볶음팬",
+          "데침용 국솥",
+          "철판 또는 대형 팬",
+          "중심온도계",
+          "배식용 보온통"
+        ],
+        "note": "달걀, 대두, 참깨, 쇠고기 알레르기 표시를 배식대에 붙이고, 나물과 쇠고기, 달걀은 따로 담아 두었다가 배식 직전에 올린다."
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "sources",
+            "label": "출처 2곳 이상 (최근 3개월)",
+            "status": "통과",
+            "detail": "사이트 2곳(nate.com, worktoday.co.kr) · 게시일 확인된 곳 2곳"
+          },
+          {
+            "id": "trend",
+            "label": "출처 제목에 음식 이름이 있음 (표시만)",
+            "status": "확인 필요",
+            "detail": "제목에 음식 낱말(소고기, 비빔밥, 고추장)이 있는 출처 1곳 / 인정된 출처 2곳 · 이 음식을 다룬 글인지 사람이 확인해야 함"
+          },
+          {
+            "id": "catalog",
+            "label": "재료가 목록 안",
+            "status": "통과",
+            "detail": "일반 18가지 · 저당 18가지"
+          },
+          {
+            "id": "grams",
+            "label": "1인 재료량이 급식 범위 안",
+            "status": "통과",
+            "detail": "한 접시 일반 366 g · 저당 366 g"
+          },
+          {
+            "id": "cj",
+            "label": "당 양념을 CJ 저당 제품으로 교체",
+            "status": "통과",
+            "detail": "쓴 제품: 해찬들 저당 고추장 500g, 백설 알룰로스 700g (액상)"
+          },
+          {
+            "id": "seasoning",
+            "label": "일반 레시피의 당 양념이 급식에서 쓰는 양 안",
+            "status": "통과",
+            "detail": "실속고추장,삼원 15 g ≤ 15 g · 비슷한 급식 레시피 최대(쇠고기김치비빔밥/달걀후라이) / 백설탕 1 g ≤ 1 g · 비슷한 급식 레시피 최대(쇠고기김치비빔밥/달걀후라이)"
+          },
+          {
+            "id": "base",
+            "label": "급식 레시피 1건을 바탕으로 씀",
+            "status": "통과",
+            "detail": "바탕: 나물비빔밥(밥) · 고른 조리 유형: 밥 · 일반 레시피 재료 18가지 중 16가지가 바탕 레시피에 있음(89%) · 조리 가능 여부는 승인 때 사람이 확인"
+          },
+          {
+            "id": "same",
+            "label": "당 양념 외 재료는 두 레시피가 같음",
+            "status": "통과",
+            "detail": "같음"
+          },
+          {
+            "id": "sugar",
+            "label": "일반 레시피(AI 작성) 대비 당류 25% 이상 감소",
+            "status": "통과",
+            "detail": "1인분 당류 7.1 g → 3.1 g (56% 감소) · 줄어든 양: 실속고추장,삼원 → 해찬들 저당 고추장 500g 3 g, 백설탕 → 백설 알룰로스 700g (액상) 1 g"
+          },
+          {
+            "id": "wording",
+            "label": "혈당·건강 효과 문구 없음",
+            "status": "통과",
+            "detail": "없음"
+          },
+          {
+            "id": "sodium",
+            "label": "나트륨 (표시만)",
+            "status": "확인 필요",
+            "detail": "1인분 555 mg → 686 mg (늘어남)"
+          },
+          {
+            "id": "price",
+            "label": "재료 단가 (표시만)",
+            "status": "판정 불가",
+            "detail": "일반 1051원 · 저당 판정 불가 (가격 없는 재료: 해찬들 저당 고추장 500g, 백설 알룰로스 700g (액상) · 나머지 합 1005원 · CJ 제품을 소매가로 치면 약 1491원, 급식 납품 단가 아님)"
+          }
+        ],
+        "pass": true,
+        "regular": {
+          "grams": 366,
+          "kcal": 769.3850000000001,
+          "sodiumMg": 554.8599999999999,
+          "sugarG": 7.1288,
+          "priceWon": 1051.0068,
+          "pricePartialWon": 1051.0068,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": []
+        },
+        "lowSugar": {
+          "grams": 366,
+          "kcal": 753.4720000000001,
+          "sodiumMg": 686.4,
+          "sugarG": 3.1348,
+          "priceWon": null,
+          "pricePartialWon": 1004.5568000000002,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": [
+            "해찬들 저당 고추장 500g",
+            "백설 알룰로스 700g (액상)"
+          ]
+        },
+        "sugarCutPct": 56,
+        "swaps": [
+          {
+            "from": "실속고추장,삼원",
+            "to": "해찬들 저당 고추장 500g"
+          },
+          {
+            "from": "백설탕",
+            "to": "백설 알룰로스 700g (액상)"
+          }
+        ],
+        "cutBy": [
+          {
+            "from": "실속고추장,삼원",
+            "to": "해찬들 저당 고추장 500g",
+            "cutG": 3
+          },
+          {
+            "from": "백설탕",
+            "to": "백설 알룰로스 700g (액상)",
+            "cutG": 1
+          }
+        ],
+        "needsReview": 2
+      }
+    },
+    {
+      "food": {
+        "name": "닭강정",
+        "reason": "롯데마트의 '갱엿 꾸덕 닭강정'은 출시 첫 달에 치킨 전 품목보다 많이 팔렸고, 누적 26만 개를 넘겼습니다. 편의점 도시락에서도 닭강정류가 계속 신제품으로 나오고 있습니다. 급식에서는 튀김기나 오븐으로 닭을 익힌 뒤 대형 팬에서 양념에 버무리는 방식으로 만들 수 있습니다.",
+        "keywords": [
+          "닭고기",
+          "물엿",
+          "고추장",
+          "간장",
+          "마늘"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ddaily.co.kr/page/view/2026120114092176908",
+            "title": "치킨보다 많이 팔린 닭강정…롯데마트, 이번엔 3990원 초밥 띄운다"
+          },
+          {
+            "url": "https://tnnews.co.kr/archives/300829",
+            "title": "롯데마트, '시그니처 델리' 가동… 그로서리 시장 선점"
+          }
+        ]
+      },
+      "refs": [
+        "닭강정",
+        "떡강정",
+        "고구마돈육강정",
+        "닭고기버섯찌개",
+        "닭고기오징어찌개"
+      ],
+      "candidate": {
+        "dishName": "닭강정",
+        "foodName": "닭강정",
+        "baseRecipe": "닭강정",
+        "cookType": "튀김,구이",
+        "reason": "롯데마트의 '갱엿 꾸덕 닭강정'은 출시 첫 달에 치킨 전 품목보다 많이 팔렸고, 누적 26만 개를 넘겼습니다. 편의점 도시락에서도 닭강정류가 계속 신제품으로 나오고 있습니다. 급식에서는 튀김기나 오븐으로 닭을 익힌 뒤 대형 팬에서 양념에 버무리는 방식으로 만들 수 있습니다.",
+        "sources": [
+          {
+            "url": "https://www.ddaily.co.kr/page/view/2026120114092176908",
+            "title": "치킨보다 많이 팔린 닭강정…롯데마트, 이번엔 3990원 초밥 띄운다"
+          },
+          {
+            "url": "https://tnnews.co.kr/archives/300829",
+            "title": "롯데마트, '시그니처 델리' 가동… 그로서리 시장 선점"
+          }
+        ],
+        "regular": [
+          {
+            "name": "튀김가루",
+            "grams": 4.5
+          },
+          {
+            "name": "밀가루(중력분)",
+            "grams": 18
+          },
+          {
+            "name": "이온물엿,투명물엿",
+            "grams": 4.5
+          },
+          {
+            "name": "간마늘,다진마늘",
+            "grams": 2.7
+          },
+          {
+            "name": "볶은참깨,깨소금",
+            "grams": 0.3
+          },
+          {
+            "name": "간생강,다진생강",
+            "grams": 0.5
+          },
+          {
+            "name": "닭가슴살",
+            "grams": 90
+          },
+          {
+            "name": "계란,대란,달걀",
+            "grams": 9.8
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 5
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 0.4
+          },
+          {
+            "name": "재렴,가는소금",
+            "grams": 1.8
+          }
+        ],
+        "lowSugar": [
+          {
+            "name": "튀김가루",
+            "grams": 4.5
+          },
+          {
+            "name": "밀가루(중력분)",
+            "grams": 18
+          },
+          {
+            "name": "백설 알룰로스 700g (액상)",
+            "grams": 4.5
+          },
+          {
+            "name": "간마늘,다진마늘",
+            "grams": 2.7
+          },
+          {
+            "name": "볶은참깨,깨소금",
+            "grams": 0.3
+          },
+          {
+            "name": "간생강,다진생강",
+            "grams": 0.5
+          },
+          {
+            "name": "닭가슴살",
+            "grams": 90
+          },
+          {
+            "name": "계란,대란,달걀",
+            "grams": 9.8
+          },
+          {
+            "name": "왜간장,진간장,삼원",
+            "grams": 5
+          },
+          {
+            "name": "향이진한참기름, 동원",
+            "grams": 0.4
+          },
+          {
+            "name": "재렴,가는소금",
+            "grams": 1.8
+          }
+        ],
+        "steps": [
+          "닭가슴살은 냉장 상태에서 꺼내 한입 크기로 썬다. 생닭을 다루는 칼과 도마는 채소용과 따로 쓰고, 생닭이 닿은 도구와 작업대는 씻고 소독한 뒤 다른 재료에 쓴다.",
+          "썬 닭가슴살에 다진마늘, 다진생강, 소금을 넣고 버무려 잠시 재운 뒤 계란을 넣어 고루 섞는다.",
+          "튀김가루와 밀가루를 섞어 바트에 담고, 재운 닭고기에 고르게 입힌다. 남은 가루는 털어 낸다.",
+          "튀김기를 달군 뒤 입힌 닭고기를 한 번에 다 넣지 않고 여러 번에 나눠 튀긴다. 오븐을 쓸 때도 팬에 겹치지 않게 펼쳐 나눠 굽는다.",
+          "튀긴 닭고기마다 가장 두꺼운 곳의 중심온도가 75°C 이상으로 1분 이상 유지됐는지 온도계로 확인한다. 기준에 못 미치면 더 익힌다.",
+          "익힌 닭고기는 기름을 빼 두고, 날닭이나 날계란이 닿은 바트와 도구에는 닿지 않게 깨끗한 바트에 옮긴다.",
+          "대형 팬에 진간장과 단맛 양념(이온물엿, 저당 레시피는 알룰로스 제품)을 넣고 약불에서 살짝 끓여 소스를 만든다. 불을 끄고 참기름을 넣는다.",
+          "소스에 익힌 닭고기를 여러 번에 나눠 넣고 고루 버무린 뒤 깨소금을 뿌린다.",
+          "바로 배식하지 않으면 따뜻한 음식은 60°C 이상 보온고에서 보관한다. 온도를 관리하지 못하면 조리 후 2시간 안에 배식을 마친다. 가열 온도 75°C를 보온 온도로 쓰지 않는다."
+        ],
+        "equipment": [
+          "튀김기",
+          "오븐",
+          "대형 팬",
+          "스테인리스 바트",
+          "음식용 중심온도계",
+          "보온고",
+          "생닭 전용 칼과 도마"
+        ],
+        "note": "계란, 밀, 대두 알레르기 표시를 확인하고, 튀긴 뒤에는 양념에 오래 두지 말고 배식 시간에 맞춰 나눠 버무린다."
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "sources",
+            "label": "출처 2곳 이상 (최근 3개월)",
+            "status": "통과",
+            "detail": "사이트 2곳(ddaily.co.kr, tnnews.co.kr) · 게시일 확인된 곳 2곳"
+          },
+          {
+            "id": "trend",
+            "label": "출처 제목에 음식 이름이 있음 (표시만)",
+            "status": "확인 필요",
+            "detail": "제목에 음식 낱말(닭강정)이 있는 출처 1곳 / 인정된 출처 2곳 · 이 음식을 다룬 글인지 사람이 확인해야 함"
+          },
+          {
+            "id": "catalog",
+            "label": "재료가 목록 안",
+            "status": "통과",
+            "detail": "일반 11가지 · 저당 11가지"
+          },
+          {
+            "id": "grams",
+            "label": "1인 재료량이 급식 범위 안",
+            "status": "통과",
+            "detail": "한 접시 일반 137.5 g · 저당 137.5 g"
+          },
+          {
+            "id": "cj",
+            "label": "당 양념을 CJ 저당 제품으로 교체",
+            "status": "통과",
+            "detail": "쓴 제품: 백설 알룰로스 700g (액상)"
+          },
+          {
+            "id": "seasoning",
+            "label": "일반 레시피의 당 양념이 급식에서 쓰는 양 안",
+            "status": "통과",
+            "detail": "이온물엿,투명물엿 4.5 g ≤ 4.5 g · 비슷한 급식 레시피 최대(닭강정)"
+          },
+          {
+            "id": "base",
+            "label": "급식 레시피 1건을 바탕으로 씀",
+            "status": "통과",
+            "detail": "바탕: 닭강정(튀김,구이) · 고른 조리 유형: 튀김,구이 · 일반 레시피 재료 11가지 중 11가지가 바탕 레시피에 있음(100%) · 조리 가능 여부는 승인 때 사람이 확인"
+          },
+          {
+            "id": "same",
+            "label": "당 양념 외 재료는 두 레시피가 같음",
+            "status": "통과",
+            "detail": "같음"
+          },
+          {
+            "id": "sugar",
+            "label": "일반 레시피(AI 작성) 대비 당류 25% 이상 감소",
+            "status": "통과",
+            "detail": "1인분 당류 2.1 g → 0.1 g (93.7% 감소) · 줄어든 양: 이온물엿,투명물엿 → 백설 알룰로스 700g (액상) 2 g"
+          },
+          {
+            "id": "wording",
+            "label": "혈당·건강 효과 문구 없음",
+            "status": "통과",
+            "detail": "없음"
+          },
+          {
+            "id": "sodium",
+            "label": "나트륨 (표시만)",
+            "status": "통과",
+            "detail": "1인분 974 mg → 974 mg"
+          },
+          {
+            "id": "price",
+            "label": "재료 단가 (표시만)",
+            "status": "판정 불가",
+            "detail": "일반 463원 · 저당 판정 불가 (가격 없는 재료: 백설 알룰로스 700g (액상) · 나머지 합 459원 · CJ 제품을 소매가로 치면 약 512원, 급식 납품 단가 아님)"
+          }
+        ],
+        "pass": true,
+        "regular": {
+          "grams": 137.50000000000003,
+          "kcal": 210.3475,
+          "sodiumMg": 973.6875,
+          "sugarG": 2.09924,
+          "priceWon": 462.98781,
+          "pricePartialWon": 462.98781,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": []
+        },
+        "lowSugar": {
+          "grams": 137.50000000000003,
+          "kcal": 195.91150000000002,
+          "sodiumMg": 973.6875,
+          "sugarG": 0.13274000000000002,
+          "priceWon": null,
+          "pricePartialWon": 458.81406000000004,
+          "noValue": [],
+          "noSugar": [],
+          "noPrice": [
+            "백설 알룰로스 700g (액상)"
+          ]
+        },
+        "sugarCutPct": 93.7,
+        "swaps": [
+          {
+            "from": "이온물엿,투명물엿",
+            "to": "백설 알룰로스 700g (액상)"
+          }
+        ],
+        "cutBy": [
+          {
+            "from": "이온물엿,투명물엿",
+            "to": "백설 알룰로스 700g (액상)",
+            "cutG": 2
+          }
+        ],
+        "needsReview": 1
+      }
+    }
+  ],
+  "passed": 3,
+  "meetsGoal": true,
+  "usage": {
+    "calls": 4,
+    "inputTokens": 85043,
+    "outputTokens": 12676,
+    "cacheWriteTokens": 48741,
+    "cacheReadTokens": 0,
+    "webSearches": 5
+  },
+  "raw": {
+    "searchText": "세 가지를 골랐습니다. 제육 덮밥, 소고기 비빔밥, 닭강정입니다. 굴국밥과 굴칼국수도 겨울 외식 유행이지만, 당이 든 양념이 핵심이 아니라서 뺐습니다.\n\n```json\n{\"foods\":[{\"name\":\"제육 덮밥(제육 잡채밥)\",\"reason\":\"한솥도시락이 11월 초에 제육볶음과 잡채를 합친 '제육 잡채밥'을 출시했고, 세븐일레븐도 12월 초에 한돈 제육덮밥을 대용량으로 내놨습니다. 제육 덮밥류가 외식·편의점 식사 메뉴로 계속 나오고 있습니다. 급식에서는 대형 팬에 제육을 볶아 밥 위에 얹고 잡채를 곁들이는 형태로 만들 수 있습니다.\",\"keywords\":[\"돼지고기\",\"고추장\",\"양파\",\"양배추\",\"당면\"],\"sources\":[{\"url\":\"https://www.newstap.co.kr/news/articleView.html?idxno=336971\",\"title\":\"제육볶음에 잡채를 더했다… 한솥도시락, 이색 조합 ‘제육 잡채밥’ 출시\"},{\"url\":\"https://m.news.nate.com/view/20261202n10271\",\"title\":\"'런치플레이션'에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부\"}]},{\"name\":\"소고기 비빔밥(고추장 비빔밥)\",\"reason\":\"세븐일레븐이 10월 중순에 낸 비빔밥 시리즈는 누적 50만 개를 넘겼고, 대표 상품인 전주식소고기비빔밥은 전체 도시락 판매 1위를 유지하고 있습니다. 이후 제육 비빔밥도 새로 나왔습니다. 급식에서는 나물 고명을 미리 볶아 두고 고추장 양념과 함께 배식하는 방식으로 만들 수 있습니다.\",\"keywords\":[\"소고기\",\"고추장\",\"밥\",\"콩나물\",\"당근\",\"표고버섯\"],\"sources\":[{\"url\":\"https://m.news.nate.com/view/20261020n21823\",\"title\":\"\\\"간편하지만 맛은 특별하게\\\"…편의점 간편식 경쟁 '후끈'\"},{\"url\":\"http://www.worktoday.co.kr/news/articleView.html?idxno=90635\",\"title\":\"세븐일레븐, 성시경 협업 비빔밥 흥행 잇는다 … ‘꿀배추제육비빔밥’ 출시\"}]},{\"name\":\"닭강정\",\"reason\":\"롯데마트의 '갱엿 꾸덕 닭강정'은 출시 첫 달에 치킨 전 품목보다 많이 팔렸고, 누적 26만 개를 넘겼습니다. 편의점 도시락에서도 닭강정류가 계속 신제품으로 나오고 있습니다. 급식에서는 튀김기나 오븐으로 닭을 익힌 뒤 대형 팬에서 양념에 버무리는 방식으로 만들 수 있습니다.\",\"keywords\":[\"닭고기\",\"물엿\",\"고추장\",\"간장\",\"마늘\"],\"sources\":[{\"url\":\"https://www.ddaily.co.kr/page/view/2026120114092176908\",\"title\":\"치킨보다 많이 팔린 닭강정…롯데마트, 이번엔 3990원 초밥 띄운다\"},{\"url\":\"https://tnnews.co.kr/archives/300829\",\"title\":\"롯데마트, '시그니처 델리' 가동… 그로서리 시장 선점\"}]}]}\n```",
+    "searchStops": [
+      "end_turn [server_tool_use,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,code_execution_tool_result,thinking,server_tool_use,code_execution_tool_result,server_tool_use,code_execution_tool_result,thinking,server_tool_use,server_tool_use,web_search_tool_result,server_tool_use,web_search_tool_result,code_execution_tool_result,thinking,text]"
+    ]
+  }
+}

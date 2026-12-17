@@ -1,0 +1,12 @@
+# 배포에 올리지 않는 것 (.gitignore 와 별도로 Vercel CLI 가 읽는다)
+node_modules
+.next
+.env
+.env*.local
+.git
+# AI 허브 데이터는 제3자 제공 금지
+data/foods.local.json
+data/raw
+tests
+*.tsbuildinfo
+기록_버전·실패노트.md

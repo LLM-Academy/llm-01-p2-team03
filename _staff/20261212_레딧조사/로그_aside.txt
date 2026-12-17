@@ -1,0 +1,6 @@
+Aside isn't running. Opening it in the background...
+Waiting for Aside Browser to connect...
+created new session: nCuWneHwX7f3I3FK
+
+ • Error 402 {"error":"Insufficient credits"} | {"error":"Insufficient credits"}
+exit=1
