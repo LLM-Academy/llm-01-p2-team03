@@ -48,3 +48,4 @@ npm run dev                  # http://localhost:3000
 
 - API 키 (`.env.local`)
 - 외부 레시피 원본 데이터 (용량)
+- AI 허브 데이터 (제3자 제공 금지)

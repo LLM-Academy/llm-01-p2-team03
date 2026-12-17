@@ -6,3 +6,4 @@ meal-agent/data/sources/
 meal-agent/data/raw/
 meal-agent/data/foods.local.json
 meal-agent/data/prices.json
+data/aihub/
